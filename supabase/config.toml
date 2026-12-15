@@ -1,2 +1,5 @@
 [functions.ai-consult]
 verify_jwt = false
+
+[functions.username-login]
+verify_jwt = false
