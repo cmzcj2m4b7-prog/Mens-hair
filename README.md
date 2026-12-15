@@ -31,7 +31,7 @@ MEN'S HAIR - 서울·경기 남성 헤어 플랫폼 (HOME / STYLE / SALON / PROD
 - GitHub Pages는 화면만 호스팅합니다. API 키를 `index.html`에 입력하거나 공개 저장소에 커밋하지 마세요.
 
 ## 매일 AI 사이트 빌더
-- `.github/workflows/daily-site-builder.yml`이 매일 09:00 KST에 실행됩니다. Claude가 작은 개선 패치를 만들고 GPT가 검토·수정합니다.
+- `.github/workflows/daily-site-builder.yml`은 현재 자동 예약 실행을 꺼 두었습니다. API 키와 모델 ID를 준비한 뒤 Actions에서 수동 실행할 수 있습니다. 실행 시 Claude가 작은 개선 패치를 만들고 GPT가 검토·수정합니다.
 - 검증 후 `index.html`만 `main`에 직접 커밋합니다. 변경이 없거나 안전 검사·스크립트 구문 검증에 실패하면 커밋하지 않습니다.
 - 실행 횟수는 하루 1회로 제한되며 자동 재시도하지 않습니다. API 호출은 Claude 1회와 GPT 1회 이내입니다.
 - 저장소 Settings → Secrets and variables → Actions에서 `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `OPENAI_API_KEY`, `OPENAI_MODEL`을 등록해야 합니다. 사용 가능한 모델 ID를 각 계정에 맞게 지정하세요.
