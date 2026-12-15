@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MEN'S HAIR</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="남성 헤어스타일, 서울·경기 미용실, 헤어 제품, 매거진을 한곳에 모은 남성 전문 헤어 플랫폼 웹사이트 샘플입니다. 스타일 둘러보기, 지역별 미용실 검색, 제품 카테고리, 매거진 기사를 오가며 볼 수 있습니다. 검정, 아이보리, 차콜 색상의 미니멀한 패션 매거진 분위기입니다. 헤어 살롱 예약 플랫폼이나 남성 그루밍 매거진과 비슷합니다.">
@@ -212,6 +213,52 @@ main:focus{outline:none}
 .foot li a{display:block;padding:5px 0;font-family:var(--f-util);font-size:13px;letter-spacing:.16em}
 @media(min-width:960px){.foot .wrap{grid-template-columns:1.4fr 1fr 1fr}}
 .foot .legal{border-top:1px solid #333;padding-top:20px;grid-column:1/-1}
+@media(max-width:639px){
+  body{font-size:14px;line-height:1.6}
+  .wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .hdr .wrap{height:52px}
+  .logo{font-size:16px}
+  .menu{top:calc(env(safe-area-inset-top,0px) + 53px)}
+  .menu a{padding:16px 0;font-size:28px}
+  .hero-img{aspect-ratio:1/1.12}
+  .hero-copy{padding-bottom:36px}
+  .hero h1{font-size:clamp(40px,11vw,100px);margin:8px 0 10px}
+  .hero .lede{font-size:13px}
+  .search{margin-top:-22px}
+  .search input{height:48px;padding-inline:12px;font-size:15px}
+  .search button{padding-inline:18px}
+  .pop{gap:6px;padding-top:10px}
+  .sec{padding-block:40px}
+  .sec+.sec{padding-top:6px}
+  .sec-h{gap:10px;margin-bottom:16px}
+  .sec-h h2{font-size:clamp(24px,6vw,32px)}
+  .g{gap:24px 12px}
+  .rail{gap:12px}
+  .card-b{padding-top:9px}
+  .card h3{font-size:16px}
+  .video-frame{aspect-ratio:16/9}
+  .chip{padding:7px 11px;font-size:12px}
+  .filters{gap:10px;padding-block:16px}
+  .product-controls{grid-template-columns:1fr!important}
+  .fld select,.fld input{height:44px}
+  .count{padding-bottom:12px}
+  .pagehead{padding-block:34px 20px}
+  .pagehead h1{font-size:clamp(34px,9.5vw,68px);margin:6px 0 10px}
+  .crumb{padding-top:16px}
+  .detail{gap:22px}
+  .blk{padding-block:30px 6px}
+  .blk h2{font-size:21px;margin-bottom:12px}
+  .steps li{grid-template-columns:30px 1fr;padding:11px 0}
+  .btn{height:46px;padding-inline:22px}
+  .cta{margin-top:18px;gap:8px}
+  .feat{gap:16px}
+  .row{grid-template-columns:84px minmax(0,1fr);gap:10px;padding:12px 0}
+  .article .dek{font-size:15px;margin-bottom:18px}
+  .art-body p{font-size:15px;line-height:1.8}
+  .empty{padding-block:40px}
+  .foot{margin-top:44px}
+  .foot .wrap{gap:24px;padding-block:36px 28px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -537,7 +584,7 @@ async function viewProducts(cat){
   const draw=()=>{const filtered=searchByKey(all,state.productQ),l=[...filtered].sort((a,b)=>state.sort==='low'?a.price-b.price:state.sort==='high'?b.price-a.price:a.rank-b.rank);$('#count').textContent=`제품 ${l.length}개`;$('#results').innerHTML=l.length?grid(2,3,4,l.map(prodFull)):`<div class="empty"><p>${all.length?'검색 결과가 없습니다.':cat==='all'?'등록된 제품이 없습니다.':'해당 분류에 등록된 제품이 없습니다.'}</p>${all.length?'<div class="chips"><button class="chip" data-product-reset>검색 초기화</button></div>':''}</div>`};
   return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Grooming</p><h1>PRODUCT</h1><p class="lede">스타일을 완성하는 왁스, 컬크림, 헤어오일, 샴푸, 두피관리 제품. 유지력과 사용감을 한눈에 비교하세요.</p></div>
   <div class="filters" style="grid-template-columns:1fr"><nav class="chips" aria-label="제품 분류">${tabs.map(t=>`<a class="chip" href="#${t[0]==='all'?'product':'product-'+t[0]}" ${t[0]===cat?'aria-current="page"':''}>${t[1]}</a>`).join('')}</nav>
-  <div class="filters" style="grid-template-columns:minmax(0,1fr) minmax(180px,220px);padding:0"><label class="fld">제품 검색<input id="productQ" type="search" value="${esc(state.productQ)}" placeholder="제품명, 브랜드, 특징"></label>
+  <div class="filters product-controls" style="grid-template-columns:minmax(0,1fr) minmax(180px,220px);padding:0"><label class="fld">제품 검색<input id="productQ" type="search" value="${esc(state.productQ)}" placeholder="제품명, 브랜드, 특징"></label>
   <label class="fld">정렬<select id="sort">${[['rank','인기순'],['low','낮은 가격순'],['high','높은 가격순']].map(o=>`<option value="${o[0]}" ${o[0]===state.sort?'selected':''}>${o[1]}</option>`).join('')}</select></label></div></div>
   <p class="count" id="count" aria-live="polite"></p><div id="results"></div></div>`,
   mount(){draw();$('#sort').onchange=e=>{state.sort=e.target.value;draw()};$('#productQ').oninput=e=>{state.productQ=e.target.value;draw()};$('#results').addEventListener('click',e=>{if(!e.target.closest('[data-product-reset]'))return;state.productQ='';$('#productQ').value='';draw();$('#productQ').focus()})}};
