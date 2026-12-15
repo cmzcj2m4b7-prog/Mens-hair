@@ -1,54 +1,28 @@
-# MEN'S HAIR product brief
+# MY ID product brief
 
-## Brand and purpose
+## Purpose
 
-Brand line: **Find Your Own Style.**
+Provide a responsive visual prototype of a Korean mobile identity and digital-wallet dashboard, based on the user-supplied screen references.
 
-MEN'S HAIR is a premium, minimal men's-hair platform, initially focused on Seoul and Gyeonggi. It should help visitors explore hairstyles, find real men's salons and designers, learn grooming and hair-care information, and discover products. It should grow from the existing HTML site in small, useful phases.
+## Prototype scope
 
-## Audience
+- Home screen with identity-service cards and a three-item bottom navigation.
+- PIN-screen preview with six static masked indicators and a disabled keypad illustration.
+- Mobile ID-style demo card with a scrolling disclaimer and a 30-second decorative pattern cycle.
+- Enlarged pattern preview screen.
+- Scrollable settings dialog with masked identity fields and password controls.
 
-- Men looking for a new style, salon, stylist, product, or hair-care advice.
-- Men's salon operators seeking an accurate listing and promotion.
-- Begin with Seoul and Gyeonggi; do not imply nationwide coverage before it exists.
+The interface must clearly remain a demo. The changing pattern must not encode a valid identity credential or scannable QR. It does not perform identity verification, QR scanning, authentication, certificate management, or password changes.
 
-## Product areas
+## Privacy and trust
 
-- **HOME:** brand introduction, popular styles, approved salon recommendations, popular products, latest magazine, and clear paths to each area.
-- **STYLE:** explore styles such as parting perm, down perm, Ivy League, see-through perm, leaf cut, crop cut, and others. Details can include real photos, description, traits, and care guidance.
-- **SALON:** region search, salon information, price list, designers, real shop photos, address/location, phone, and hours. Begin with discovery; reservations may come later.
-- **PRODUCT:** shampoo, treatment, curl cream, oil, wax, spray, and scalp care, with descriptions, usage guidance, and purchase links.
-- **MAGAZINE:** trends, styling/care, coloring, perms, scalp care, interviews, and relevant news.
-- **MY PAGE:** later phase for sign-up/login, saved styles/salons/products, and settings.
-- **Salon management:** later phase for owners to update their shop, prices, designers, photos, and notices.
-- **Site administration:** later phase for member, salon approval, editorial, product, advertising, reports, and inquiries management.
+- Do not copy personal details or portrait images from reference screenshots.
+- Use synthetic labels and masked placeholders only.
+- Do not accept, send, persist, or validate PINs or profile details.
+- Do not imply that this prototype is the official app or service of another brand.
 
-## Truth and listing policy
+## Technical constraints
 
-- Never invent salons, designers, shop addresses, prices, phone numbers, photos, reviews, approvals, or advertising.
-- Only salons approved by the site operator may appear in public listings or recommendations.
-- Paid placement must be clearly backed by an actual promotion agreement; never fill ad space with invented sponsors.
-- If no approved salons exist, show no recommendation cards and display: “현재 등록된 미용실이 없습니다. 새로운 미용실이 등록되면 이곳에서 확인할 수 있습니다.”
-- Enforce approval in both the public UI and Supabase SELECT policy; records without an explicit `approved` status remain hidden. Apply the salon-approval migration to Supabase separately from GitHub Pages deployment.
-- Salon applications should collect the shop name, contact person, phone, address, description, and inquiry, then remain hidden until an operator approves them.
-- Treat existing seed/demo salon records as placeholders, not real businesses. Do not present them as genuine listings.
-- Product pages may show editorial product information, but must not publish purchase or affiliate links or sponsored placements until the destination and commercial agreement are verified.
-
-## Design and technology
-
-- Premium, minimal editorial feel; black, white, ivory, and charcoal; clear modern typography.
-- High-quality, authentic hairstyle photography; responsive mobile and desktop layouts; avoid unnecessary decoration.
-- Existing site starts as a single HTML/CSS/JavaScript page. GitHub stores source; Supabase is intended for data, auth, and images; current public site uses GitHub Pages.
-- Do not add a framework or external dependency for a small UI improvement without a clear need.
-
-## Phased roadmap
-
-1. Basic home, style, salon, product, and magazine experiences.
-2. Connect Supabase data; introduce sign-in, persistence, and image uploads.
-3. Add favorites, search/filter, salon details, and My Page.
-4. Add salon-owner and site-admin workflows, including salon review/approval.
-5. Add salon advertising, affiliate products, banners, and paid placement with clear disclosure.
-
-## Autonomous-builder boundaries
-
-The scheduled builder currently may change `index.html` only. It must not pretend that later-phase auth, admin, booking, approval, advertising, or payment features already work. Prefer small reversible UI improvements and accurately represent existing capabilities and data.
+- Keep the implementation as a static, dependency-free `index.html`.
+- Support narrow mobile screens and a centered mobile-app layout on larger viewports.
+- Use accessible labels, keyboard-operable controls, and visible focus states.
