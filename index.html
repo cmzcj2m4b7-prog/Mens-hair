@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>MEN'S HAIR</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="남성 헤어스타일, 서울·경기 미용실, 헤어 제품, 매거진을 한곳에 모은 남성 전문 헤어 플랫폼 웹사이트 샘플입니다. 스타일 둘러보기, 지역별 미용실 검색, 제품 카테고리, 매거진 기사를 오가며 볼 수 있습니다. 검정, 아이보리, 차콜 색상의 미니멀한 패션 매거진 분위기입니다. 헤어 살롱 예약 플랫폼이나 남성 그루밍 매거진과 비슷합니다.">
@@ -300,6 +301,7 @@ const ARTICLES=[
 ];
 
 const norm=s=>String(s).toLowerCase().replace(/\s+/g,'');
+const searchByKey=(items,query)=>{const q=norm(query);return q?items.filter(item=>item._k.includes(q)):items};
 const key=(...p)=>norm(p.flat().join(' '));
 function setKeys(D){
   const nm=Object.fromEntries(D.STYLES.map(x=>[x.id,x.name]));
@@ -414,7 +416,7 @@ function magPlate(a,wide=false){
    ===================================================================== */
 const NAV=[['home','HOME','홈'],['style','STYLE','스타일'],['salon','SALON','미용실'],['product','PRODUCT','제품'],['magazine','MAGAZINE','매거진'],['consult','AI STUDIO','AI 제작 도우미']];
 const EMPTY_SALON_MESSAGE='현재 등록된 미용실이 없습니다. 새로운 미용실이 등록되면 이곳에서 확인할 수 있습니다.';
-const state={q:'',styleCat:'전체',salon:{region:'전체',dist:'전체',style:'전체',q:''},sort:'rank',magCat:'전체'};
+const state={q:'',styleCat:'전체',salon:{region:'전체',dist:'전체',style:'전체',q:''},productQ:'',sort:'rank',magCat:'전체',magQ:''};
 const grid=(cm,ct,cd,items)=>`<div class="g" style="--cm:${cm};--ct:${ct};--cd:${cd}">${items.join('')}</div>`;
 const secH=(eb,t,more,extra='')=>`<div class="sec-h"><div><p class="eyebrow">${eb}</p><h2>${t}</h2></div><div class="sec-r">${extra}${more||''}</div></div>`;
 const more=(href,label='전체 보기')=>`<a class="more" href="${href}">${label} →</a>`;
@@ -524,21 +526,40 @@ async function viewProducts(cat){
   if(cat!=='all'&&!CAT[cat])return notFound();
   const all=await api.products(cat==='all'?null:cat);
   const tabs=[['all','전체'],...Object.entries(CAT)];
-  const draw=()=>{const l=[...all].sort((a,b)=>state.sort==='low'?a.price-b.price:state.sort==='high'?b.price-a.price:a.rank-b.rank);$('#count').textContent=`제품 ${l.length}개`;$('#results').innerHTML=grid(2,3,4,l.map(prodFull))};
+  const draw=()=>{const filtered=searchByKey(all,state.productQ),l=[...filtered].sort((a,b)=>state.sort==='low'?a.price-b.price:state.sort==='high'?b.price-a.price:a.rank-b.rank);$('#count').textContent=`제품 ${l.length}개`;$('#results').innerHTML=l.length?grid(2,3,4,l.map(prodFull)):`<div class="empty"><p>${all.length?'검색 결과가 없습니다.':cat==='all'?'등록된 제품이 없습니다.':'해당 분류에 등록된 제품이 없습니다.'}</p>${all.length?'<div class="chips"><button class="chip" data-product-reset>검색 초기화</button></div>':''}</div>`};
   return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Grooming</p><h1>PRODUCT</h1><p class="lede">스타일을 완성하는 왁스, 컬크림, 헤어오일, 샴푸, 두피관리 제품. 유지력과 사용감을 한눈에 비교하세요.</p></div>
   <div class="filters" style="grid-template-columns:1fr"><nav class="chips" aria-label="제품 분류">${tabs.map(t=>`<a class="chip" href="#${t[0]==='all'?'product':'product-'+t[0]}" ${t[0]===cat?'aria-current="page"':''}>${t[1]}</a>`).join('')}</nav>
-  <label class="fld" style="max-width:220px">정렬<select id="sort">${[['rank','인기순'],['low','낮은 가격순'],['high','높은 가격순']].map(o=>`<option value="${o[0]}" ${o[0]===state.sort?'selected':''}>${o[1]}</option>`).join('')}</select></label></div>
+  <div class="filters" style="grid-template-columns:minmax(0,1fr) minmax(180px,220px);padding:0"><label class="fld">제품 검색<input id="productQ" type="search" value="${esc(state.productQ)}" placeholder="제품명, 브랜드, 특징"></label>
+  <label class="fld">정렬<select id="sort">${[['rank','인기순'],['low','낮은 가격순'],['high','높은 가격순']].map(o=>`<option value="${o[0]}" ${o[0]===state.sort?'selected':''}>${o[1]}</option>`).join('')}</select></label></div></div>
   <p class="count" id="count" aria-live="polite"></p><div id="results"></div></div>`,
-  mount(){draw();$('#sort').onchange=e=>{state.sort=e.target.value;draw()}}};
+  mount(){draw();$('#sort').onchange=e=>{state.sort=e.target.value;draw()};$('#productQ').oninput=e=>{state.productQ=e.target.value;draw()};$('#results').addEventListener('click',e=>{if(!e.target.closest('[data-product-reset]'))return;state.productQ='';$('#productQ').value='';draw();$('#productQ').focus()})}};
 }
 
 async function viewMagazine(){
   const all=await api.articles(),cats=['전체','트렌드','가이드','그루밍','인터뷰'];
-  const draw=()=>{const l=all.filter(a=>state.magCat==='전체'||a.cat===state.magCat);const [f,...r]=l;
-    $('#results').innerHTML=f?`<div class="feat" style="margin-bottom:40px"><a class="card" href="#magazine-${f.id}"><div class="ph r43">${magPlate(f)}</div></a><div><p class="meta">${esc(f.cat)} · ${f.date} · ${f.read}</p><h3 class="ser" style="font-family:var(--f-disp);font-weight:600;font-size:clamp(24px,5vw,34px);line-height:1.35;margin:8px 0"><a href="#magazine-${f.id}">${esc(f.title)}</a></h3><p class="sm" style="font-size:15px">${esc(f.dek)}</p><div class="cta"><a class="btn ghost" href="#magazine-${f.id}">읽어 보기</a></div></div></div>${r.length?grid(1,2,3,r.map(artCard)):''}`:'<div class="empty">기사가 없습니다.</div>'};
+  const draw=()=>{const scoped=all.filter(a=>state.magCat==='전체'||a.cat===state.magCat),l=searchByKey(scoped,state.magQ);const [f,...r]=l;
+    $('#magCount').textContent=`기사 ${l.length}개`;
+    $('#results').innerHTML=f?`<div class="feat" style="margin-bottom:40px"><a class="card" href="#magazine-${f.id}"><div class="ph r43">${magPlate(f)}</div></a><div><p class="meta">${esc(f.cat)} · ${f.date} · ${f.read}</p><h3 class="ser" style="font-family:var(--f-disp);font-weight:600;font-size:clamp(24px,5vw,34px);line-height:1.35;margin:8px 0"><a href="#magazine-${f.id}">${esc(f.title)}</a></h3><p class="sm" style="font-size:15px">${esc(f.dek)}</p><div class="cta"><a class="btn ghost" href="#magazine-${f.id}">읽어 보기</a></div></div></div>${r.length?grid(1,2,3,r.map(artCard)):''}`:`<div class="empty"><p>${scoped.length?'검색 결과가 없습니다.':all.length?'이 분류에 등록된 기사가 없습니다.':'등록된 기사가 없습니다.'}</p>${scoped.length?'<div class="chips"><button class="chip" data-mag-reset>검색 초기화</button></div>':''}</div>`};
   return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Journal</p><h1>MAGAZINE</h1><p class="lede">트렌드와 가이드, 그루밍 팁을 담은 남성 헤어 매거진.</p></div>
-  <div class="filters"><div class="chips" role="group" aria-label="기사 분류">${cats.map(c=>`<button class="chip" data-mc="${c}" aria-pressed="${c===state.magCat}">${c}</button>`).join('')}</div></div><div id="results"></div></div>`,
-  mount(){draw();$('.filters').addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b)return;state.magCat=b.dataset.mc;document.querySelectorAll('[data-mc]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()})}};
+  <div class="filters" style="grid-template-columns:1fr"><div class="chips" role="group" aria-label="기사 분류">${cats.map(c=>`<button class="chip" data-mc="${c}" aria-pressed="${c===state.magCat}">${c}</button>`).join('')}</div>
+  <label class="fld" style="max-width:440px">매거진 검색<input id="magQ" type="search" value="${esc(state.magQ)}" placeholder="제목, 요약, 분류"></label></div><p class="count" id="magCount" aria-live="polite"></p><div id="results"></div></div>`,
+  mount(){
+    draw();
+    $('.filters').addEventListener('click',e=>{
+      const b=e.target.closest('[data-mc]');
+      if(!b)return;
+      state.magCat=b.dataset.mc;
+      document.querySelectorAll('[data-mc]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      draw();
+    });
+    $('#results').addEventListener('click',e=>{
+      if(!e.target.closest('[data-mag-reset]'))return;
+      state.magQ='';state.magCat='전체';$('#magQ').value='';
+      document.querySelectorAll('[data-mc]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mc==='전체'));
+      draw();$('#magQ').focus();
+    });
+    $('#magQ').oninput=e=>{state.magQ=e.target.value;draw()};
+  }};
 }
 
 function viewConsult(){
