@@ -191,11 +191,31 @@ main:focus{outline:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 28px;border:1px solid var(--ink);background:var(--ink);color:var(--ink-fg);font-family:var(--f-util);font-size:13px;letter-spacing:.2em}
 .btn.ghost{background:none;color:var(--fg)}
 .cta{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
-.ai-consult{max-width:760px;margin:0 auto}
-.ai-consult textarea{display:block;width:100%;min-height:180px;border:1px solid var(--line);background:var(--bg);padding:14px;font:inherit;resize:vertical}
-.ai-answer{margin-top:32px;padding:24px;border:1px solid var(--line);white-space:pre-wrap}
-.ai-answer h2{font-family:var(--f-disp);font-size:20px;margin-bottom:12px}
-.ai-consult button:disabled{opacity:.55;cursor:wait}
+.style-card{display:flex;flex-direction:column}
+.style-card>a{display:block;color:inherit}
+.style-card .ph{position:relative}
+.photo-note{position:absolute;left:8px;bottom:8px;padding:3px 7px;background:rgba(18,18,18,.78);color:#fff;font:10px var(--f-util);letter-spacing:.1em}
+.card-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px}
+.save-btn{border:1px solid var(--line);background:transparent;padding:7px 10px;font-size:12px}
+.save-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ink-fg)}
+.style-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.style-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.style-gallery .ph:first-child{grid-column:1/-1}
+.style-gallery .ph{aspect-ratio:4/5}
+.style-gallery .ph:not(:first-child){aspect-ratio:1}
+.share-card{border:1px solid var(--line);padding:20px;background:var(--bg)}
+.share-card h3{font-family:var(--f-disp);font-size:24px;margin:6px 0}
+.share-card dl{display:grid;grid-template-columns:100px 1fr;margin-top:12px}
+.share-card dt,.share-card dd{padding:9px 0;border-top:1px solid var(--line)}
+.share-card dd{margin:0}
+.share-card .share-note{margin-top:14px;white-space:pre-wrap}
+.share-form{display:grid;gap:12px}
+@media(min-width:640px){.style-filter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media print{
+  body *{visibility:hidden!important}
+  #printStyleCard,#printStyleCard *{visibility:visible!important}
+  #printStyleCard{position:absolute;inset:0 auto auto 0;width:100%;padding:28px;background:#fff;color:#111;border:0}
+}
 .specs{display:grid;gap:4px;margin-top:8px}
 .sp{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);gap:8px}
 .meter{display:inline-flex;gap:3px}
@@ -329,7 +349,7 @@ const STYLES=[
  desc:['앞머리를 얇게 덜어 내고 약한 컬을 넣어 이마가 살짝 비치게 만드는 펌입니다. 머리가 무거워 보이는 분이나 답답한 인상을 풀고 싶은 분께 알맞습니다.','모량이 많으면 효과가 크고, 가는 모발은 컬이 빨리 풀릴 수 있어 상담에서 모질을 먼저 확인합니다. 유지 기간은 2~3개월입니다.'],
  ask:['앞머리는 눈썹 위로 얇게, 컬은 약하게 넣어 주세요.','이마가 너무 드러나지 않을 정도로 숱을 정리해 주세요.','옆머리는 컬 없이 가볍게 눌러 주세요.'],
  steps:['샴푸 후 앞머리에 물기를 남기고 타월 드라이합니다.','컬 크림을 소량 덜어 앞머리를 손으로 쥐어 컬을 살립니다.','드라이어 약풍으로 모양을 고정하고 오일을 끝에만 바릅니다.'],products:['curl-cream','wave-cream']},
-{id:'parting-perm',rank:4,cat:'펌',name:'가르마펌',en:'Parting Perm',hair:'part',tone:'light',tagline:'한쪽으로 넘겨 깔끔하게 정리되는 웨이브',length:'미디엄',time:'약 2시간 30분',care:'보통',price:'110,000 – 150,000원',face:'계란형 · 둥근형',tags:['펌','가르마','볼륨','클래식'],
+{id:'parting-perm',rank:4,cat:'펌',name:'가르마펌',en:'Parting Perm',hair:'part',tone:'light',tagline:'한쪽으로 넘겨 깔끔하게 정리되는 웨이브',length:'미디엄',time:'약 2시간 30분',care:'보통',price:'110,000 – 150,000원',face:'계란형 · 둥근형',tags:['펌','가르마','볼륨','클래식','내추럴'],
  desc:['앞머리를 한쪽으로 넘기도록 방향을 잡고 윗머리에 웨이브를 넣는 펌입니다. 가르마가 처지지 않아 아침 손질이 짧아집니다.','가르마 위치는 6대4, 7대3처럼 비율로 정하는 것이 쉽습니다. 이마 모양과 평소 습관에 맞춰 위치를 잡아야 자연스럽습니다.'],
  ask:['6대4 가르마, 볼륨은 약하게 부탁드립니다.','귀 옆은 눌러 주고 윗머리에만 웨이브를 넣어 주세요.','정면과 측면 참고 사진을 함께 보여 주세요.'],
  steps:['젖은 상태에서 가르마를 먼저 나누고 그 방향으로 드라이합니다.','왁스나 로션을 손바닥에 펴 바르고 윗머리에 가볍게 바릅니다.','가르마 라인을 빗으로 정리하고 마무리 바람으로 고정합니다.'],products:['shine-pomade','matte-clay']},
@@ -342,14 +362,14 @@ const SALONS=[];
 const CAT={wax:'왁스',curl:'컬크림',oil:'헤어오일',shampoo:'샴푸',scalp:'두피관리'};
 const PRODUCTS=[];
 const ARTICLES=[
-{id:'spring-2027-light-hair',cat:'트렌드',title:'2027 봄, 남자 헤어는 가벼워진다',dek:'무거운 볼륨 대신 가벼운 질감으로. 올봄 미용실에서 가장 많이 나올 키워드를 정리했습니다.',date:'2026.12.12',read:'5분',hair:'see',tone:'dark',styles:['see-through','leaf-cut'],products:['light-oil'],
- body:['다음 시즌 남성 헤어의 중심은 가벼움입니다. 이마를 살짝 덮는 시스루 앞머리와 옆선을 정돈한 실루엣이 함께 제안되고 있습니다.','볼륨을 크게 만들기보다 모근 쪽만 살리고 끝은 흩어지게 두는 방식이 늘고 있습니다. 그래서 컷의 층이 얼마나 정교한지가 완성도를 좌우합니다.','집에서는 드라이 단계가 전부입니다. 80% 정도 말린 뒤 가벼운 크림이나 오일을 소량만 쓰면 무게감 없이 모양이 유지됩니다.']},
+{id:'spring-2027-light-hair',cat:'가이드',title:'가벼운 질감 스타일링 가이드',dek:'앞머리와 끝선의 무게를 덜어 내는 스타일을 볼 때 확인할 점을 정리했습니다.',date:'2026.12.12',read:'5분',hair:'see',tone:'dark',styles:['see-through','leaf-cut'],products:['light-oil'],
+ body:['가벼운 인상의 스타일은 앞머리의 숱과 끝선의 층을 어떻게 정리하는지에 따라 분위기가 달라집니다. 사진을 고를 때는 정면뿐 아니라 옆선도 함께 확인해 보세요.','볼륨을 원하는 위치와 앞머리가 이마를 덮는 정도를 정리해 두면 디자이너와 상담하기 쉽습니다. 모질과 모량에 따라 같은 사진도 결과가 달라질 수 있습니다.','집에서 손질할 때는 제품 설명을 확인하고 적은 양부터 사용하세요. 두피 자극이나 손상이 계속되면 제품 사용을 중단하고 전문가에게 문의하세요.']},
 {id:'parting-perm-guide',cat:'가이드',title:'가르마펌 처음이라면, 미용실에서 이렇게 말하세요',dek:'길이, 가르마 위치, 볼륨 정도. 세 가지만 정해 가면 상담이 훨씬 쉬워집니다.',date:'2026.12.10',read:'4분',hair:'part',tone:'light',styles:['parting-perm'],products:['shine-pomade'],
  body:['가르마펌은 앞머리를 한쪽으로 넘겨 정리하는 펌입니다. 평소 가르마 방향과 이마 모양을 기준으로 위치를 잡아야 자연스럽습니다.','상담에서는 “6대4 가르마, 볼륨은 약하게”처럼 비율과 강도로 말하면 전달이 정확합니다. 참고 사진은 정면과 측면 두 장이면 충분합니다.','시술 후 2~3일은 강하게 묶거나 젖은 채로 자는 것을 피하세요. 첫 샴푸는 하루 이상 지난 뒤가 좋습니다.']},
 {id:'down-perm-care',cat:'그루밍',title:'다운펌 주기와 관리, 정확히 알려드립니다',dek:'옆머리가 뜨는 시점이 다시 받을 때입니다. 유지 기간을 늘리는 습관을 모았습니다.',date:'2026.12.08',read:'4분',hair:'down',tone:'dark',styles:['down-perm'],products:['light-oil','daily-shampoo'],
  body:['다운펌의 유지 기간은 모질에 따라 다르지만 보통 한 달 반에서 두 달 사이입니다. 옆머리가 다시 들뜨기 시작하면 재시술 시기입니다.','시술 직후에는 머리를 위로 쓸어 올리는 습관을 피하는 것이 좋습니다. 드라이할 때는 위에서 아래로 바람을 보내 결을 눌러 주세요.','두피가 예민하다면 시술 전 상담에서 꼭 알려 주세요. 약제 선택과 방치 시간이 달라질 수 있습니다.']},
-{id:'seongsu-designer-talk',cat:'인터뷰',title:'성수동 디자이너와 나눈 좋은 컷의 기준',dek:'컷은 꾸미기보다 설계에 가깝다는 이야기를 정리했습니다.',date:'2026.12.05',read:'6분',hair:'leaf',tone:'light',styles:['leaf-cut'],products:['curl-cream'],
- body:['성수동에서 남성 컷을 하는 디자이너는 좋은 컷의 시작을 두상 읽기라고 말합니다. 정수리 높이와 옆선의 각도를 먼저 보고 길이를 정한다는 설명입니다.','유행하는 사진을 가져와도 같은 결과가 나오지 않는 이유는 모량과 모질이 다르기 때문입니다. 그래서 사진은 방향을 알려 주는 용도로 쓰고 세부는 상담에서 조정합니다.','마지막 질문은 관리였습니다. 자기 전에 모양을 확인하고 한 달에 한 번 끝선만 정리하는 것이 가장 경제적이라는 답이 돌아왔습니다.']},
+{id:'seongsu-designer-talk',cat:'가이드',title:'좋은 컷을 고를 때 확인할 것',dek:'사진에서 앞머리, 옆선, 뒷머리를 함께 살펴보는 방법을 소개합니다.',date:'2026.12.05',read:'4분',hair:'leaf',tone:'light',styles:['leaf-cut'],products:[],
+ body:['마음에 드는 스타일을 찾았다면 정면 사진만 보지 말고 옆선과 뒷머리의 길이도 확인해 보세요. 여러 각도가 있으면 원하는 실루엣을 전달하기 쉽습니다.','같은 스타일 이름이라도 모질, 모량, 두상에 따라 결과가 달라집니다. 사진은 방향을 공유하는 참고 자료로 사용하고, 세부 길이는 디자이너와 상담하세요.','평소 손질에 쓸 수 있는 시간과 사용하는 제품을 미리 이야기하면 관리하기 쉬운 형태로 조정하는 데 도움이 됩니다.']},
 {id:'wax-guide',cat:'가이드',title:'왁스 고르는 법, 유지력과 광택의 균형',dek:'매트냐 광택이냐. 스타일과 모질에 맞는 왁스를 고르는 기준입니다.',date:'2026.12.02',read:'4분',hair:'ivy',tone:'dark',styles:['ivy-league','parting-perm'],products:['matte-clay','shine-pomade'],
  body:['왁스는 유지력과 광택 두 가지로 나눠 보면 쉽습니다. 단정한 출근 스타일에는 광택이 낮은 클레이 타입, 클래식한 포마드 스타일에는 광택이 높은 타입이 어울립니다.','모량이 많고 굵은 머리는 유지력이 높은 제품이, 가늘고 힘이 없는 머리는 가벼운 제품이 맞습니다. 처음에는 콩알 크기만 덜어 쓰세요.','손바닥에서 충분히 데워 편 뒤 뿌리부터 결을 따라 발라야 뭉치지 않습니다. 저녁에는 샴푸로 꼼꼼히 씻어내야 두피 부담이 줄어듭니다.']},
 {id:'winter-scalp-routine',cat:'그루밍',title:'두피가 먼저다, 겨울철 두피 루틴',dek:'건조한 계절에는 두피 컨디션이 스타일을 좌우합니다.',date:'2026.11.28',read:'5분',hair:'ivy',tone:'light',styles:['down-perm'],products:['scalp-tonic','scalp-scrub'],
@@ -358,6 +378,34 @@ const ARTICLES=[
 
 const norm=s=>String(s).toLowerCase().replace(/\s+/g,'');
 const searchByKey=(items,query)=>{const q=norm(query);return q?items.filter(item=>item._k.includes(q)):items};
+const normalizeStyleQuery=query=>{
+  const q=norm(query),aliases=[
+    ['직모에어울리는스타일','직모'],
+    ['손질이쉬운머리','쉬움'],
+    ['손질쉬운머리','쉬움'],
+    ['손질이쉬운','쉬움'],
+    ['짧은머리','숏'],
+    ['자연스러운펌','내추럴펌'],
+    ['옆머리가짧은스타일','옆머리'],
+    ['옆머리가짧은','옆머리']
+  ];
+  const match=aliases.find(([from])=>q.includes(from));
+  return match?q.replace(match[0],match[1]):q;
+};
+const filterStyles=(styles,filters)=>styles.filter(s=>(filters.category==='전체'||s.cat===filters.category)&&
+  (filters.length==='전체'||s.length===filters.length)&&
+  (filters.care==='전체'||s.care===filters.care)&&
+  (filters.tag==='전체'||(s.tags||[]).includes(filters.tag))&&
+  (filters.hair==='전체'||(s.hairTypes||[]).includes(filters.hair))&&
+  (!filters.query||s._k.includes(normalizeStyleQuery(filters.query))));
+const similarStyles=(style,styles,limit=4)=>{
+  const tags=new Set(style.tags||[]);
+  return styles.filter(candidate=>candidate.id!==style.id).map(candidate=>{
+    const shared=(candidate.tags||[]).filter(tag=>tags.has(tag)).length;
+    const score=shared*3+(style.cat&&candidate.cat===style.cat?2:0)+(style.length&&candidate.length===style.length?1:0);
+    return{candidate,score};
+  }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||(a.candidate.rank||0)-(b.candidate.rank||0)).slice(0,limit).map(item=>item.candidate);
+};
 const key=(...p)=>norm(p.flat().join(' '));
 const VIDEO_GUIDES=[
   {id:'diy-dye',category:'셀프 염색',title:'셀프 염색',videoId:'Qh6FK_GThNw',url:'https://youtube.com/shorts/Qh6FK_GThNw',summary:'집에서 염색할 때의 기본 순서를 확인하는 영상입니다.',steps:['제품 설명서의 알레르기 패치 테스트와 가닥 테스트를 먼저 확인합니다.','장갑을 착용하고 피부와 주변을 보호한 뒤 모발을 나누어 준비합니다.','제품 설명서에 적힌 도포 순서와 권장 시간을 그대로 따릅니다.','정해진 시간이 지나면 충분히 헹구고 모발과 두피 상태를 확인합니다.'],safety:'제품마다 성분과 사용법이 다릅니다. 영상의 혼합 비율이나 시간을 그대로 따라 하지 말고 제품 설명서를 우선하세요. 통증, 심한 따가움, 발진이 있으면 즉시 헹구고 중단하세요.'},
@@ -366,7 +414,7 @@ const VIDEO_GUIDES=[
 ].map(g=>({...g,_k:key(g.title,g.category,g.summary)}));
 function setKeys(D){
   const nm=Object.fromEntries(D.STYLES.map(x=>[x.id,x.name]));
-  D.STYLES.forEach(s=>s._k=key(s.name,s.en,s.tagline,s.tags,s.face,s.cat,s.length));
+  D.STYLES.forEach(s=>s._k=key(s.name,s.en,s.tagline,s.tags,s.hairTypes,s.face,s.cat,s.length,s.care,s.cat==='펌'&&(s.tags||[]).includes('내추럴')?'내추럴펌':''));
   D.SALONS.forEach(s=>s._k=key(s.name,s.region,s.district,s.area,s.blurb,s.styles.map(i=>nm[i]||'')));
   D.PRODUCTS.forEach(p=>p._k=key(p.name,CAT[p.cat],p.brand,p.desc));
   D.ARTICLES.forEach(a=>a._k=key(a.title,a.dek,a.cat));
@@ -379,7 +427,7 @@ const SAMPLE=setKeys({STYLES,SALONS,PRODUCTS,ARTICLES});
    RLS가 켜져 있어 select만 허용됩니다. 연결에 실패하면 위 SAMPLE 데이터로 자동 전환됩니다. */
 const SB={url:'https://ntroibxitnpeyspephjs.supabase.co',key:'sb_publishable_Gm5UB-EewZogG89CJOle7A_NUMbz84s'};
 const rest=async(t,qs='select=*')=>{const r=await fetch(`${SB.url}/rest/v1/${t}?${qs}`,{headers:{apikey:SB.key,Authorization:'Bearer '+SB.key}});if(!r.ok)throw new Error(t+' '+r.status);return r.json()};
-const mapStyle=r=>({id:r.id,rank:r.rank,cat:r.cat,name:r.name,en:r.en,hair:r.hair,tone:r.tone,tagline:r.tagline,length:r.length,time:r.duration,care:r.care,price:r.price_range,face:r.face,tags:r.tags||[],desc:r.description||[],ask:r.ask||[],steps:r.steps||[],products:r.product_ids||[],image:r.image_url});
+const mapStyle=r=>({id:r.id,rank:r.rank,cat:r.cat,name:r.name,en:r.en,hair:r.hair,tone:r.tone,tagline:r.tagline,length:r.length,time:r.duration,care:r.care,face:r.face,tags:r.tags||[],hairTypes:r.hair_types||[],images:r.images||[],desc:r.description||[],ask:r.ask||[],steps:r.steps||[],products:r.product_ids||[],image:r.image_url});
 const mapSalon=r=>({id:r.id,featured:r.featured,approvalStatus:r.approval_status||'pending',name:r.name,region:r.region,district:r.district,area:r.area,blurb:r.blurb,intro:r.intro,hours:r.hours,closed:r.closed,parking:r.parking,styles:r.style_ids||[],base:r.base_price,designers:r.designers||[],prices:r.prices||[],image:r.image_url});
 const isApprovedSalon=s=>Boolean(s)&&s.approvalStatus==='approved';
 const approvedSalons=list=>Array.isArray(list)?list.filter(isApprovedSalon):[];
@@ -400,7 +448,7 @@ const api={
   products:async()=>[],
   articles:async()=>(await load()).ARTICLES,
   article:async id=>(await load()).ARTICLES.find(a=>a.id===id)||null,
-  search:async q=>{const D=await load(),n=norm(q);const f=l=>n?l.filter(x=>x._k.includes(n)):[];return{styles:f(D.STYLES),salons:f(approvedSalons(D.SALONS)),products:f(D.PRODUCTS),articles:f(D.ARTICLES),videos:f(VIDEO_GUIDES)}}
+  search:async q=>{const D=await load(),n=norm(q),f=l=>n?l.filter(x=>x._k.includes(n)):[],styles=n?filterStyles(D.STYLES,{category:'전체',length:'전체',care:'전체',tag:'전체',hair:'전체',query:q}):[];return{styles,salons:f(approvedSalons(D.SALONS)),products:f(D.PRODUCTS),articles:f(D.ARTICLES),videos:f(VIDEO_GUIDES)}}
 };
 
 /* =====================================================================
@@ -434,10 +482,36 @@ function figure(kind,tone,cx,cy,s){
 const bgOf=(w,h,tone)=>`<rect width="${w}" height="${h}" fill="url(#bg${tone==='dark'?'D':'L'})"/><rect width="${w}" height="${h}" fill="url(#spot)"/>`;
 const inkOf=t=>t==='dark'?'#e8e2d6':'#1a1a1a';
 
-function imgTag(u,alt){return `<img src="${esc(u)}" alt="${esc(alt)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`}
+function safeImageUrl(value){
+  if(typeof value!=='string'||!value.trim())return null;
+  try{
+    const url=new URL(value,location.origin);
+    if(url.protocol==='https:'||(url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname)))return url.href;
+    return null;
+  }catch{return null}
+}
+function imgTag(u,alt){
+  const src=safeImageUrl(u);
+  return src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:'<span class="photo-note">이미지 준비 중</span>';
+}
 function stylePlate(s,tone=s.tone){
-  if(s.image)return imgTag(s.image,s.name);
+  const cover=styleCoverUrl(s);
+  if(cover)return imgTag(cover,s.name);
   return svg('0 0 400 500',bgOf(400,500,tone)+figure(s.hair,tone,200,236,.92)+`<text x="20" y="36" class="pl-tx" fill="${inkOf(tone)}" opacity=".7">${esc(s.en.toUpperCase())}</text>`,s.name+' 스타일 일러스트');
+}
+function styleCoverUrl(s){
+  const front=Array.isArray(s.images)?s.images.find(image=>image?.angle==='front'&&safeImageUrl(image.url)):null;
+  const first=Array.isArray(s.images)?s.images.find(image=>safeImageUrl(image?.url)):null;
+  return safeImageUrl(front?.url||s.image||first?.url);
+}
+function styleGallery(s){
+  const angles={front:'정면',side:'측면',back:'후면'};
+  const images=Array.isArray(s.images)?s.images.filter(image=>angles[image?.angle]&&safeImageUrl(image.url)):[],
+    cover=styleCoverUrl(s);
+  const ordered=[...images].sort((a,b)=>['front','side','back'].indexOf(a.angle)-['front','side','back'].indexOf(b.angle));
+  if(cover&&!ordered.some(image=>safeImageUrl(image.url)===cover))ordered.unshift({angle:'cover',url:cover});
+  if(!ordered.length)return `<div class="style-gallery"><div class="ph r45">${stylePlate(s)}<span class="photo-note">스타일 일러스트 · 실제 사진 준비 중</span></div></div>`;
+  return `<div class="style-gallery">${ordered.map(image=>{const label=angles[image.angle]||'대표';return `<div class="ph"><img src="${esc(safeImageUrl(image.url))}" alt="${esc(s.name)} ${label} 사진" loading="lazy"><span class="photo-note">${label}</span></div>`}).join('')}</div>`;
 }
 const heroPortrait=()=>svg('0 0 800 1000',bgOf(800,1000,'dark')+figure('part','dark',400,430,1.75),'가르마 스타일의 남성 일러스트');
 const heroWide=()=>svg('0 0 1600 800',bgOf(1600,800,'dark')+figure('part','dark',1130,330,1.6),'가르마 스타일의 남성 일러스트');
@@ -474,15 +548,44 @@ function magPlate(a,wide=false){
 /* =====================================================================
    VIEWS
    ===================================================================== */
-const NAV=[['home','HOME','홈'],['style','STYLE','스타일'],['salon','SALON','미용실'],['product','PRODUCT','제품'],['magazine','MAGAZINE','매거진'],['consult','AI STUDIO','AI 제작 도우미']];
+const NAV=[['home','HOME','홈'],['style','STYLE','스타일'],['salon','SALON','미용실'],['product','PRODUCT','제품'],['magazine','MAGAZINE','매거진'],['my','MY PAGE','저장한 스타일']];
 const EMPTY_SALON_MESSAGE='현재 등록된 미용실이 없습니다. 새로운 미용실이 등록되면 이곳에서 확인할 수 있습니다.';
-const state={q:'',styleCat:'전체',salon:{region:'전체',dist:'전체',style:'전체',q:''},magCat:'전체',magQ:''};
+const STORAGE_KEYS={favorites:'mens-hair:favorite-styles',recent:'mens-hair:recent-styles'};
+const parseStoredIds=raw=>{
+  try{
+    const ids=JSON.parse(raw);
+    if(!Array.isArray(ids))return null;
+    return [...new Set(ids.filter(id=>typeof id==='string'&&/^[a-z0-9-]+$/i.test(id)))];
+  }catch{return null}
+};
+function readStoredIds(key){
+  try{
+    const raw=localStorage.getItem(key);
+    if(raw===null)return [];
+    const ids=parseStoredIds(raw);
+    if(ids===null){toast('저장된 스타일 정보가 올바르지 않습니다.');return []}
+    return ids;
+  }catch{toast('브라우저 저장 공간에 접근할 수 없습니다.');return []}
+}
+function writeStoredIds(key,ids){
+  try{localStorage.setItem(key,JSON.stringify(ids));return true}
+  catch{toast('브라우저 저장 공간에 기록할 수 없습니다.');return false}
+}
+function markRecentStyle(id){
+  const ids=readStoredIds(STORAGE_KEYS.recent).filter(saved=>saved!==id);
+  writeStoredIds(STORAGE_KEYS.recent,[id,...ids].slice(0,12));
+}
+function stateFavorite(id){return readStoredIds(STORAGE_KEYS.favorites).includes(id)}
+const state={q:'',styleCat:'전체',styleLength:'전체',styleCare:'전체',styleTag:'전체',styleHair:'전체',styleQ:'',salon:{region:'전체',dist:'전체',style:'전체',q:''},magCat:'전체',magQ:''};
 const grid=(cm,ct,cd,items)=>`<div class="g" style="--cm:${cm};--ct:${ct};--cd:${cd}">${items.join('')}</div>`;
 const secH=(eb,t,more,extra='')=>`<div class="sec-h"><div><p class="eyebrow">${eb}</p><h2>${t}</h2></div><div class="sec-r">${extra}${more||''}</div></div>`;
 const more=(href,label='전체 보기')=>`<a class="more" href="${href}">${label} →</a>`;
 const meter=(l,v)=>`<span class="sp"><span>${esc(l)}</span><span class="meter" role="img" aria-label="${esc(l)} 5점 중 ${v}점">${[1,2,3,4,5].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</span></span>`;
 
-const styleCard=s=>`<a class="card" href="#style-${s.id}"><div class="ph r45">${stylePlate(s)}</div><div class="card-b"><span class="rk">NO.${s.rank}</span><h3>${esc(s.name)}</h3><p class="en">${esc(s.en)}</p><p class="sm">${esc(s.tagline)}</p></div></a>`;
+function styleCard(s){
+  const saved=stateFavorite(s.id);
+  return `<article class="card style-card"><a href="#style-${esc(s.id)}"><div class="ph r45">${stylePlate(s)}${styleCoverUrl(s)?'':'<span class="photo-note">스타일 일러스트</span>'}</div><div class="card-b"><p class="meta">${esc(s.cat)} · ${esc(s.length||'')}</p><h3>${esc(s.name)}</h3><p class="en">${esc(s.en)}</p><p class="sm">${esc(s.tagline)}</p></div></a><div class="card-actions"><span class="sm">${s.care?`손질 ${esc(s.care)}`:'스타일 가이드'}</span><button type="button" class="save-btn" data-fav="${esc(s.id)}" aria-pressed="${saved}" aria-label="${esc(s.name)} ${saved?'저장 해제':'저장'}">${saved?'저장됨':'♡ 저장'}</button></div></article>`;
+}
 const lowest=sa=>Math.min(...sa.prices.map(p=>p.price));
 const salonCard=(sa,sm)=>`<a class="card" href="#salon-${sa.id}"><div class="ph r43">${salonPlate(sa)}</div><div class="card-b"><p class="meta">${esc(sa.region)} · ${esc(sa.district)}</p><h3>${esc(sa.name)}</h3><p class="sm">${esc(sa.blurb)}</p><p class="sm">${sa.styles.map(i=>esc(sm[i].name)).join(' · ')}</p><p class="price">컷 ${lowest(sa).toLocaleString('ko-KR')}원~</p></div></a>`;
 const prodInner=(p,full)=>`<div class="ph r11">${prodPlate(p)}</div><div class="card-b"><p class="meta">${CAT[p.cat]} · ${esc(p.brand)}</p><h3>${esc(p.name)}</h3>${full?`<p class="sm">${esc(p.desc)}</p><div class="specs">${p.specs.map(s=>meter(s[0],s[1])).join('')}</div>`:''}<p class="price">${won(p.price)}<span>${esc(p.volume)}</span></p></div>`;
@@ -491,7 +594,7 @@ const prodFull=p=>`<article class="card">${prodInner(p,true)}</article>`;
 const artCard=a=>`<a class="card" href="#magazine-${a.id}"><div class="ph r43">${magPlate(a)}</div><div class="card-b"><p class="meta">${esc(a.cat)} · ${a.date}</p><h3>${esc(a.title)}</h3><p class="sm">${esc(a.dek)}</p></div></a>`;
 const artRow=a=>`<a class="row" href="#magazine-${a.id}"><div class="ph r43">${magPlate(a)}</div><div><p class="meta">${esc(a.cat)} · ${a.date}</p><h3 class="ser">${esc(a.title)}</h3></div></a>`;
 const videoGuideCard=g=>`<article class="card video-guide"><div class="video-frame"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${esc(g.videoId)}" title="${esc(g.title)} 영상" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="card-b"><p class="meta">VIDEO GUIDE · ${esc(g.category)}</p><h3>${esc(g.title)}</h3><p class="sm">${esc(g.summary)}</p><ol class="steps">${g.steps.map(step=>`<li><span>${esc(step)}</span></li>`).join('')}</ol><p class="sm"><strong>안전 안내:</strong> ${esc(g.safety)}</p><div class="cta"><a class="btn ghost" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">YouTube 원본 보기 ↗</a></div></div></article>`;
-const POP=['아이비리그컷','가르마펌','시스루펌','강남','경기','왁스'];
+const POP=['아이비리그컷','가르마펌','시스루펌','숏컷','미디엄','다운펌'];
 const popChips=()=>POP.map(w=>`<button class="chip" data-q="${w}">${w}</button>`).join('');
 const searchForm=(val='')=>`<form class="search" role="search" autocomplete="off"><label class="sr" for="q-input">스타일, 지역, 매거진 검색</label><input id="q-input" name="q" type="search" value="${esc(val)}" placeholder="스타일, 지역, 매거진 검색 (예: 가르마펌, 강남)" enterkeyhint="search"><button type="submit">검색</button><div class="sugg" hidden></div></form>`;
 const notFound=()=>({html:`<div class="wrap"><div class="empty"><p class="eyebrow">404</p><h2 style="font-family:var(--f-disp);font-weight:500;font-size:30px;margin:8px 0">페이지를 찾을 수 없습니다</h2><p>주소가 바뀌었거나 삭제된 페이지예요.</p><p style="margin-top:20px"><a class="btn" href="#home">홈으로</a></p></div></div>`});
@@ -506,9 +609,9 @@ async function viewHome(){
   <div class="hp-p">${heroPortrait()}</div><div class="hp-w">${heroWide()}</div><div class="hero-shade"></div>
   <div class="hero-copy"><div class="wrap"><p class="eyebrow">2027 S/S · HAIR EDIT</p><h1>Find<br>your style</h1><p class="lede">서울·경기 남성을 위한 헤어스타일 가이드. 어울리는 스타일을 찾고, 잘하는 미용실을 만나 보세요.</p></div></div>
 </div>
-<div class="wrap">${searchForm()}<div class="pop"><span class="eyebrow">인기 검색어</span>${popChips()}</div></div></section>
-<section class="sec"><div class="wrap">${secH('Popular Style','인기 헤어스타일',more('#style'),'<div class="rail-ctl"><button data-rail="-1" aria-label="이전 스타일">←</button><button data-rail="1" aria-label="다음 스타일">→</button></div>')}
-  <div class="rail" tabindex="0" aria-label="인기 헤어스타일 목록">${top.map(styleCard).join('')}</div></div></section>
+<div class="wrap">${searchForm()}<div class="pop"><span class="eyebrow">빠른 검색</span>${popChips()}</div></div></section>
+<section class="sec"><div class="wrap">${secH('STYLE EDIT','헤어스타일 탐색',more('#style'),'<div class="rail-ctl"><button data-rail="-1" aria-label="이전 스타일">←</button><button data-rail="1" aria-label="다음 스타일">→</button></div>')}
+  <div class="rail" tabindex="0" aria-label="헤어스타일 둘러보기">${top.map(styleCard).join('')}</div></div></section>
 <section class="sec"><div class="wrap">${secH('Recommended Salon','추천 미용실',more('#salon'))}${fs.length?grid(1,2,3,fs.map(s=>salonCard(s,sm))):`<div class="empty"><p>${approved.length? '등록된 미용실 중 추천 매장이 아직 없습니다.':EMPTY_SALON_MESSAGE}</p></div>`}</div></section>
 <section class="sec"><div class="wrap"><div class="product-status"><div><p class="eyebrow">PRODUCT · 준비 중</p><h2>현재 판매 중인 제품이 없습니다.</h2><p>판매가 시작되면 실제 상품 정보와 함께 안내하겠습니다.</p></div><a href="#product">PRODUCT 페이지 ↗</a></div></div></section>
 <section class="sec"><div class="wrap">${secH('Latest Magazine','최신 헤어 매거진',more('#magazine'))}
@@ -518,29 +621,141 @@ async function viewHome(){
 
 async function viewStyles(){
   const styles=[...await api.styles()].sort((a,b)=>a.rank-b.rank);
-  const cats=['전체','컷','펌'];
-  const draw=()=>{const l=styles.filter(s=>state.styleCat==='전체'||s.cat===state.styleCat);$('#results').innerHTML=grid(2,3,5,l.map(styleCard));$('#count').textContent=`스타일 ${l.length}개`;};
-  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Style Guide</p><h1>STYLE</h1><p class="lede">얼굴형과 모질, 관리 시간에 맞춰 고르는 남성 헤어스타일. 스타일마다 미용실에서 쓰는 요청 문구와 집에서 하는 스타일링을 정리했습니다.</p></div>
-  <div class="filters"><div class="chips" role="group" aria-label="스타일 분류">${cats.map(c=>`<button class="chip" data-sc="${c}" aria-pressed="${c===state.styleCat}">${c}</button>`).join('')}</div></div>
+  const cats=['전체',...new Set(styles.map(s=>s.cat).filter(Boolean))],
+    lengths=['전체',...new Set(styles.map(s=>s.length).filter(Boolean))],
+    cares=['전체',...new Set(styles.map(s=>s.care).filter(Boolean))],
+    tags=['전체',...new Set(styles.flatMap(s=>s.tags||[]))],
+    hairTypes=[...new Set(styles.flatMap(s=>s.hairTypes||[]))];
+  const options=items=>items.map(item=>`<option value="${esc(item)}">${esc(item)}</option>`).join('');
+  const draw=()=>{
+    const l=filterStyles(styles,{category:state.styleCat,length:state.styleLength,care:state.styleCare,tag:state.styleTag,hair:state.styleHair,query:state.styleQ.trim()});
+    $('#results').innerHTML=l.length?grid(2,3,5,l.map(styleCard)):`<div class="empty"><p>조건에 맞는 스타일이 없습니다.</p><div class="chips"><button class="chip" data-style-reset="1">필터 초기화</button></div></div>`;
+    $('#count').textContent=`스타일 ${l.length}개`;
+  };
+  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Style Guide</p><h1>STYLE</h1><p class="lede">사진과 태그로 둘러보고, 길이와 손질 난이도에 맞춰 다음 스타일을 찾아보세요. 실제 사진이 없는 스타일은 일러스트로 표시합니다.</p></div>
+  <div class="filters">
+    <div class="chips" role="group" aria-label="스타일 분류">${cats.map(c=>`<button class="chip" data-sc="${esc(c)}" aria-pressed="${c===state.styleCat}">${esc(c)}</button>`).join('')}</div>
+    <label class="fld">스타일 검색<input id="styleQ" type="search" value="${esc(state.styleQ)}" placeholder="예: 직모, 짧은 머리, 손질 쉬운"></label>
+    <div class="style-filter-grid">
+      <label class="fld">길이<select id="styleLength">${options(lengths)}</select></label>
+      <label class="fld">손질 난이도<select id="styleCare">${options(cares)}</select></label>
+      <label class="fld">태그<select id="styleTag">${options(tags)}</select></label>
+      ${hairTypes.length?`<label class="fld">모질<select id="styleHair"><option>전체</option>${options(hairTypes)}</select></label>`:''}
+    </div>
+  </div>
   <p class="count" id="count" aria-live="polite"></p><div id="results"></div></div>`,
-  mount(){draw();$('.filters').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;state.styleCat=b.dataset.sc;document.querySelectorAll('[data-sc]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();})}};
+  mount(){
+    draw();
+    $('#styleLength').value=state.styleLength;
+    $('#styleCare').value=state.styleCare;
+    $('#styleTag').value=state.styleTag;
+    if($('#styleHair'))$('#styleHair').value=state.styleHair;
+    $('.filters').addEventListener('click',e=>{
+      const b=e.target.closest('[data-sc]');
+      if(!b)return;
+      state.styleCat=b.dataset.sc;
+      document.querySelectorAll('[data-sc]').forEach(button=>button.setAttribute('aria-pressed',button===b));
+      draw();
+    });
+    $('#results').addEventListener('click',e=>{
+      if(!e.target.closest('[data-style-reset]'))return;
+      Object.assign(state,{styleCat:'전체',styleLength:'전체',styleCare:'전체',styleTag:'전체',styleHair:'전체',styleQ:''});
+      $('#styleQ').value='';$('#styleLength').value='전체';$('#styleCare').value='전체';$('#styleTag').value='전체';
+      if($('#styleHair'))$('#styleHair').value='전체';
+      document.querySelectorAll('[data-sc]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.sc==='전체'));
+      draw();
+    });
+    $('#styleQ').addEventListener('input',e=>{state.styleQ=e.target.value;draw()});
+    $('#styleLength').addEventListener('change',e=>{state.styleLength=e.target.value;draw()});
+    $('#styleCare').addEventListener('change',e=>{state.styleCare=e.target.value;draw()});
+    $('#styleTag').addEventListener('change',e=>{state.styleTag=e.target.value;draw()});
+    if($('#styleHair'))$('#styleHair').addEventListener('change',e=>{state.styleHair=e.target.value;draw()});
+  }};
 }
 
 async function viewStyle(id){
   const s=await api.style(id);if(!s)return notFound();
+  markRecentStyle(s.id);
   const [salons,products,styles]=await Promise.all([api.salons(),api.products(),api.styles()]);
   const sm=Object.fromEntries(styles.map(x=>[x.id,x]));
-  const sl=salons.filter(x=>x.styles.includes(id)).slice(0,3),pr=s.products.map(i=>products.find(p=>p.id===i)).filter(Boolean),ot=styles.filter(x=>x.id!==id).slice(0,4);
+  const saved=stateFavorite(s.id);
+  const sl=salons.filter(x=>x.styles.includes(id)).slice(0,3),pr=s.products.map(i=>products.find(p=>p.id===i)).filter(Boolean),ot=similarStyles(s,styles);
   return{html:`<div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#style">Style</a> / ${esc(s.en)}</nav>
-  <div class="detail"><div class="ph r45">${stylePlate(s)}</div><div>
-    <p class="eyebrow">NO.${s.rank} · ${esc(s.cat)}</p><h1>${esc(s.name)}</h1><p class="en">${esc(s.en)}</p><p class="tag">${esc(s.tagline)}</p>
-    <dl class="facts"><dt>길이</dt><dd>${esc(s.length)}</dd><dt>소요 시간</dt><dd>${esc(s.time)}</dd><dt>관리 난이도</dt><dd>${esc(s.care)}</dd><dt>예상 비용</dt><dd>${esc(s.price)}</dd><dt>어울리는 얼굴형</dt><dd>${esc(s.face)}</dd></dl>
-    <div class="cta"><a class="btn" href="#salon">이 스타일 잘하는 미용실</a></div></div></div>
+  <div class="detail"><div>${styleGallery(s)}</div><div>
+    <p class="eyebrow">${esc(s.cat)} · ${esc(s.length||'')}</p><h1>${esc(s.name)}</h1><p class="en">${esc(s.en)}</p><p class="tag">${esc(s.tagline)}</p>
+    <dl class="facts">${s.length?`<dt>추천 길이</dt><dd>${esc(s.length)}</dd>`:''}${s.care?`<dt>손질 난이도</dt><dd>${esc(s.care)}</dd>`:''}${s.time?`<dt>시술 참고 시간</dt><dd>${esc(s.time)}</dd>`:''}${s.face?`<dt>어울리는 얼굴형</dt><dd>${esc(s.face)}</dd>`:''}</dl>
+    <div class="chips" style="margin-top:16px">${(s.tags||[]).map(tag=>`<span class="chip">${esc(tag)}</span>`).join('')}</div>
+    <div class="cta"><button type="button" class="btn ghost" data-fav="${esc(s.id)}" aria-pressed="${saved}">${saved?'저장됨':'♡ 스타일 저장'}</button><a class="btn" href="#salon">미용실 정보 보기</a></div></div></div>
   <div class="blk two"><div><h2>스타일 소개</h2>${s.desc.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><h2>미용실에서 이렇게 요청하세요</h2><ul class="asks">${s.ask.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div>
   <div class="blk"><h2>집에서 스타일링하기</h2><ol class="steps">${s.steps.map(a=>`<li><span>${esc(a)}</span></li>`).join('')}</ol></div>
-  <div class="blk">${secH('With','함께 쓰기 좋은 제품',more('#product'))}${grid(2,4,4,pr.map(prodLink))}</div>
+  <div class="blk"><h2>미용실 전달용 스타일 카드</h2><p class="sm">원하는 길이와 시술 방향을 적어 디자이너에게 공유하세요. 입력한 내용은 이 기기에 저장하지 않습니다.</p>
+    <div class="share-form" style="margin-top:16px">
+      <div class="style-filter-grid">
+        <label class="fld">앞머리 길이<select name="frontLength" form="styleRequestForm"><option>스타일 가이드 기준</option><option>눈썹 위</option><option>눈썹 아래</option><option>이마가 보이게</option></select></label>
+        <label class="fld">옆·뒷머리<select name="sideBack" form="styleRequestForm"><option>스타일 가이드 기준</option><option>짧게 정리</option><option>길이 유지</option><option>디자이너와 상담</option></select></label>
+        <label class="fld">펌<select name="perm" form="styleRequestForm"><option>스타일 가이드 기준</option><option>펌 원함</option><option>펌 없이</option><option>디자이너와 상담</option></select></label>
+      </div>
+      <form id="styleRequestForm"><label class="fld">추가 요청 사항<textarea name="notes" maxlength="240" rows="3" placeholder="예: 평소 손질 시간이 짧았으면 좋겠어요."></textarea></label></form>
+      <article class="share-card" id="printStyleCard"><p class="eyebrow">MEN’S HAIR · STYLE REQUEST</p><div class="ph r43" style="max-width:320px;margin-block:12px">${stylePlate(s)}${styleCoverUrl(s)?'':'<span class="photo-note">스타일 일러스트</span>'}</div><h3>${esc(s.name)}</h3><p class="en">${esc(s.en)}</p><p>${esc(s.tagline)}</p><dl><dt>앞머리</dt><dd data-request-value="frontLength">스타일 가이드 기준</dd><dt>옆·뒷머리</dt><dd data-request-value="sideBack">스타일 가이드 기준</dd><dt>펌</dt><dd data-request-value="perm">스타일 가이드 기준</dd></dl><p class="share-note" data-request-value="notes"></p><p class="sm" style="margin-top:14px">참고 카드입니다. 실제 시술 전 모발·두피 상태와 디자인을 디자이너와 상담하세요.</p></article>
+      <div class="cta"><button type="button" class="btn" data-share-style="${esc(s.id)}">카드 공유 / 복사</button><button type="button" class="btn ghost" data-print-style="1">인쇄 / PDF 저장</button></div>
+    </div>
+  </div>
+  ${pr.length?`<div class="blk">${secH('With','관련 제품',more('#product'))}${grid(2,4,4,pr.map(prodLink))}</div>`:''}
   <div class="blk">${secH('Salon',`${esc(s.name)} 잘하는 미용실`,more('#salon'))}${sl.length?grid(1,2,3,sl.map(x=>salonCard(x,sm))):'<p class="sm">등록된 미용실이 아직 없습니다.</p>'}</div>
-  <div class="blk">${secH('More','다른 스타일',more('#style'))}${grid(2,4,4,ot.map(styleCard))}</div></div>`};
+  ${ot.length?`<div class="blk">${secH('Similar Styles','비슷한 스타일',more('#style'))}${grid(2,4,4,ot.map(styleCard))}</div>`:''}</div>`,
+  mount(){bindStyleRequest(s)}};
+}
+
+function bindStyleRequest(style){
+  const form=$('#styleRequestForm');
+  form.dataset.styleId=style.id;
+  const fields=[...document.querySelectorAll('[form="styleRequestForm"]'),...form.querySelectorAll('[name]')];
+  const value=name=>fields.find(field=>field.name===name)?.value?.trim()||(name==='notes'?'':'스타일 가이드 기준');
+  const update=()=>{
+    document.querySelectorAll('[data-request-value]').forEach(node=>{
+      node.textContent=node.dataset.requestValue==='notes'?value('notes')||'추가 요청 사항 없음':value(node.dataset.requestValue);
+    });
+  };
+  fields.forEach(field=>field.addEventListener(field.tagName==='SELECT'?'change':'input',update));
+  update();
+}
+
+async function shareStyleRequest(id){
+  const style=await api.style(id);
+  if(!style){toast('스타일 정보를 찾을 수 없습니다.');return}
+  const form=$('#styleRequestForm');
+  const fields=[...document.querySelectorAll('[form="styleRequestForm"]'),...form.querySelectorAll('[name]')],
+    value=name=>fields.find(field=>field.name===name)?.value?.trim()||(name==='notes'?'':'스타일 가이드 기준'),
+    notes=value('notes'),
+    url=`${location.origin}${location.pathname}#style-${encodeURIComponent(id)}`,
+    text=[
+      `MEN’S HAIR 미용실 전달 카드 · ${style.name}`,
+      `앞머리: ${value('frontLength')}`,
+      `옆·뒷머리: ${value('sideBack')}`,
+      `펌: ${value('perm')}`,
+      `추가 요청: ${notes||'없음'}`,
+      '시술 전 모발·두피 상태와 디자인을 디자이너와 상담해 주세요.',
+      url
+    ].join('\n');
+  try{
+    if(navigator.share){await navigator.share({title:`${style.name} 스타일 카드`,text});return}
+    if(!navigator.clipboard?.writeText)throw new Error('이 브라우저에서는 공유나 복사를 지원하지 않습니다.');
+    await navigator.clipboard.writeText(text);
+    toast('스타일 카드 내용을 복사했습니다.');
+  }catch(error){
+    if(error instanceof Error&&error.name==='AbortError')return;
+    toast(error instanceof Error?error.message:'스타일 카드를 공유하지 못했습니다.');
+  }
+}
+
+async function viewMyPage(){
+  const [styles]=await Promise.all([api.styles()]);
+  const byId=new Map(styles.map(style=>[style.id,style]));
+  const favorites=readStoredIds(STORAGE_KEYS.favorites).map(id=>byId.get(id)).filter(Boolean),
+    recent=readStoredIds(STORAGE_KEYS.recent).map(id=>byId.get(id)).filter(Boolean);
+  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Saved on this device</p><h1>MY PAGE</h1><p class="lede">계정 없이 이 기기에 스타일을 저장하고 최근 본 목록을 확인할 수 있습니다. 다른 기기와 동기화되지는 않습니다.</p></div>
+    <section class="blk"><h2>저장한 스타일 <span class="sm">${favorites.length}</span></h2>${favorites.length?grid(2,3,5,favorites.map(styleCard)):'<div class="empty"><p>아직 저장한 스타일이 없습니다.</p><div class="chips"><a class="chip" href="#style">스타일 둘러보기</a></div></div>'}</section>
+    <section class="blk"><h2>최근 본 스타일 <span class="sm">${recent.length}</span></h2>${recent.length?grid(2,3,5,recent.map(styleCard)):'<div class="empty"><p>확인한 스타일이 여기에 표시됩니다.</p></div>'}</section></div>`};
 }
 
 function salonFilter(all){
@@ -623,38 +838,6 @@ async function viewMagazine(){
   }};
 }
 
-function viewConsult(){
-  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Claude × GPT</p><h1>AI STUDIO</h1><p class="lede">사이트에 추가하고 싶은 기능이나 개선할 점을 적어 주세요. Claude가 초안을 만들고 GPT가 실행 가능한 제안과 예시 코드를 정리합니다.</p></div>
-  <section class="ai-consult" aria-labelledby="consult-title"><h2 id="consult-title" class="sr">사이트 제작 제안</h2>
-    <form id="consultForm"><label class="fld" for="consultQuestion">어떤 부분을 함께 만들까요?<textarea id="consultQuestion" name="question" maxlength="1000" required placeholder="예: 모바일에서 스타일을 비교하고 찜할 수 있게 해줘. 화면 구성, 바뀔 파일, 예시 코드도 제안해줘."></textarea></label>
-      <p class="sm" style="margin-top:10px">질문은 답변 생성을 위해 Anthropic과 OpenAI로 전송됩니다. 이 도구는 제안과 코드 예시만 제공하며 사이트 파일을 직접 수정하거나 배포하지 않습니다. 접속 IP는 요청 제한을 위해 해시 처리됩니다.</p>
-      <div class="cta"><button class="btn" type="submit">Claude × GPT에 제안 요청</button></div>
-    </form>
-    <p id="consultStatus" class="sm" role="status" aria-live="polite" style="margin-top:16px"></p>
-    <section id="consultAnswer" class="ai-answer" aria-live="polite" hidden><h2>제작 제안</h2><p id="consultAnswerText"></p></section>
-  </section></div>`,
-  mount(){bindConsult($('#consultForm'))}};
-}
-function bindConsult(form){
-  if(!form)return;
-  const button=$('button[type="submit"]',form),status=$('#consultStatus'),answer=$('#consultAnswer'),answerText=$('#consultAnswerText');
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();
-    const question=$('#consultQuestion',form).value.trim();
-    if(!question)return;
-    button.disabled=true;status.textContent='Claude가 초안을 만들고 GPT가 개선안을 정리하고 있습니다.';answer.hidden=true;
-    try{
-      const response=await fetch(`${SB.url}/functions/v1/ai-consult`,{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},body:JSON.stringify({question})});
-      const data=await response.json();
-      if(!response.ok)throw new Error(response.status===429?'요청이 많습니다. 잠시 후 다시 시도해 주세요.':(typeof data.error==='string'?data.error:'AI 제작 제안에 실패했습니다. 잠시 후 다시 시도해 주세요.'));
-      if(typeof data.answer!=='string'||!data.answer.trim())throw new Error('제안 결과를 읽을 수 없습니다. 잠시 후 다시 시도해 주세요.');
-      answerText.textContent=data.answer;answer.hidden=false;status.textContent='Claude와 GPT가 함께 정리한 제작 제안입니다.';
-    }catch(error){
-      status.textContent=error instanceof Error?error.message:'AI 제작 제안에 실패했습니다. 잠시 후 다시 시도해 주세요.';
-    }finally{button.disabled=false}
-  });
-}
-
 async function viewArticle(id){
   const a=await api.article(id);if(!a)return notFound();
   const [articles,styles,products]=await Promise.all([api.articles(),api.styles(),api.products()]);
@@ -672,7 +855,7 @@ async function viewSearch(){
   const q=state.q.trim(),r=await api.search(q),n=r.styles.length+r.salons.length+r.products.length+r.articles.length+r.videos.length;
   const [styles]=[await api.styles()],sm=Object.fromEntries(styles.map(s=>[s.id,s]));
   const grp=(t,items,html)=>items.length?`<div class="blk"><h2>${t} <span class="sm">${items.length}</span></h2>${html}</div>`:'';
-  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Search</p><h1>SEARCH</h1>${searchForm(q)}<div class="pop"><span class="eyebrow">인기 검색어</span>${popChips()}</div></div>
+  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Search</p><h1>SEARCH</h1>${searchForm(q)}<div class="pop"><span class="eyebrow">빠른 검색</span>${popChips()}</div></div>
   ${!q?'<div class="empty"><p>검색어를 입력하면 스타일, 미용실, 제품, 매거진, 시술 영상 가이드를 함께 찾아 드립니다.</p></div>':n===0?`<div class="empty"><p>‘${esc(q)}’에 대한 결과가 없습니다. 다른 검색어를 입력해 보세요.</p></div>`:`<p class="count" style="padding-top:18px" aria-live="polite">‘${esc(q)}’ 검색 결과 ${n}건</p>`
    +grp('스타일',r.styles,grid(2,3,5,r.styles.map(styleCard)))+grp('미용실',r.salons,grid(1,2,3,r.salons.map(s=>salonCard(s,sm))))+grp('제품',r.products,grid(2,3,4,r.products.map(prodFull)))+grp('매거진',r.articles,grid(1,2,3,r.articles.map(artCard)))+grp('시술 영상 가이드',r.videos,grid(1,2,3,r.videos.map(videoGuideCard)))}</div>`,
   mount(){bindSearch($('.search'))}};
@@ -703,7 +886,7 @@ async function route(keepScroll){
   try{
     if(h==='home')v=await viewHome();
     else if(h==='search')v=await viewSearch();
-    else if(h==='consult')v=viewConsult();
+    else if(sec==='my')v=await viewMyPage();
     else if(sec==='style')v=rest?await viewStyle(rest):await viewStyles();
     else if(sec==='salon')v=rest?await viewSalon(rest):await viewSalons();
     else if(sec==='product')v=await viewProducts(rest||'all');
@@ -735,8 +918,24 @@ mbtn.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;mbtn
 matchMedia('(min-width:960px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
 
 let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},2600)}
+function toggleFavorite(id){
+  if(!/^[a-z0-9-]+$/i.test(id))return;
+  const ids=readStoredIds(STORAGE_KEYS.favorites),saved=ids.includes(id);
+  if(!writeStoredIds(STORAGE_KEYS.favorites,saved?ids.filter(item=>item!==id):[id,...ids]))return;
+  if(location.hash==='#my'){route(true);return}
+  document.querySelectorAll('[data-fav]').forEach(button=>{
+    if(button.dataset.fav!==id)return;
+    button.setAttribute('aria-pressed',String(!saved));
+    button.textContent=!saved?'저장됨':button.classList.contains('save-btn')?'♡ 저장':'♡ 스타일 저장';
+    button.setAttribute('aria-label',`${button.closest('.style-card')?.querySelector('h3')?.textContent||'스타일'} ${!saved?'저장 해제':'저장'}`);
+  });
+  toast(saved?'저장한 스타일에서 제거했습니다.':'스타일을 이 기기에 저장했습니다.');
+}
 document.addEventListener('click',e=>{
   const q=e.target.closest('[data-q]');if(q){e.preventDefault();goSearch(q.dataset.q);return}
+  const favorite=e.target.closest('[data-fav]');if(favorite){toggleFavorite(favorite.dataset.fav);return}
+  const share=e.target.closest('[data-share-style]');if(share){shareStyleRequest(share.dataset.shareStyle);return}
+  if(e.target.closest('[data-print-style]')){window.print();return}
   const t=e.target.closest('[data-toast]');if(t){toast(t.dataset.toast);return}
   const r=e.target.closest('[data-rail]');if(r){const rl=$('.rail');rl.scrollBy({left:Number(r.dataset.rail)*rl.clientWidth*.7,behavior:'smooth'})}
 });
