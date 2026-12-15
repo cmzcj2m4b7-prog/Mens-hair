@@ -14,10 +14,10 @@ MEN'S HAIR is a premium, minimal men's-hair platform, initially focused on Seoul
 
 ## Product areas
 
-- **HOME:** brand introduction, popular styles, approved salon recommendations, popular products, latest magazine, and clear paths to each area.
+- **HOME:** brand introduction, popular styles, approved salon recommendations, a clear product-coming-soon notice, latest magazine, and clear paths to each area.
 - **STYLE:** explore styles such as parting perm, down perm, Ivy League, see-through perm, leaf cut, crop cut, and others. Details can include real photos, description, traits, and care guidance.
 - **SALON:** region search, salon information, price list, designers, real shop photos, address/location, phone, and hours. Begin with discovery; reservations may come later.
-- **PRODUCT:** shampoo, treatment, curl cream, oil, wax, spray, and scalp care, with descriptions, usage guidance, and purchase links.
+- **PRODUCT:** show real items only after MEN'S HAIR actually offers them for sale and verifies their names, prices, availability, and purchase details. Until then, show an explicit no-products/coming-soon state with no mock listings or purchase controls.
 - **MAGAZINE:** trends, styling/care, coloring, perms, scalp care, interviews, and relevant news.
 - **MY PAGE:** later phase for sign-up/login, saved styles/salons/products, and settings.
 - **Salon management:** later phase for owners to update their shop, prices, designers, photos, and notices.
@@ -32,12 +32,12 @@ MEN'S HAIR is a premium, minimal men's-hair platform, initially focused on Seoul
 - Enforce approval in both the public UI and Supabase SELECT policy; records without an explicit `approved` status remain hidden. Apply the salon-approval migration to Supabase separately from GitHub Pages deployment.
 - Salon applications should collect the shop name, contact person, phone, address, description, and inquiry, then remain hidden until an operator approves them.
 - Treat existing seed/demo salon records as placeholders, not real businesses. Do not present them as genuine listings.
-- Product pages may show editorial product information, but must not publish purchase or affiliate links or sponsored placements until the destination and commercial agreement are verified.
+- The current site has no products for sale. Do not display sample products as inventory, prices, purchase controls, affiliate links, or sponsored placements. Product listings can return only after real sale availability and the associated details are verified.
 - Video guides must link to the original YouTube source, avoid unverified creator claims, and provide product-label and scalp-safety guidance for chemical services without inventing universal mix ratios or processing times.
 
 ## Design and technology
 
-- Premium, minimal editorial feel; black, white, ivory, and charcoal; clear modern typography.
+- Keep category links hidden in a minimal header until the hamburger menu opens a navigation panel with aligned links and original feature illustrations. Use original MEN'S HAIR content and assets rather than another brand's logo or imagery. Keep black, white, ivory, and charcoal with clear modern typography.
 - High-quality, authentic hairstyle photography; responsive mobile and desktop layouts; avoid unnecessary decoration.
 - Existing site starts as a single HTML/CSS/JavaScript page. GitHub stores source; Supabase is intended for data, auth, and images; current public site uses GitHub Pages.
 - Do not add a framework or external dependency for a small UI improvement without a clear need.

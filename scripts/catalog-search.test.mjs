@@ -26,12 +26,18 @@ test("catalog search normalizes case and whitespace", () => {
   assert.strictEqual(searchByKey(items, "  "), items);
 });
 
-test("product and magazine pages expose search and empty-state recovery", () => {
-  assert.match(html, /id="productQ"/);
+test("product catalog stays empty until real items are offered", () => {
+  assert.match(html, /const PRODUCTS=\[\];/);
+  assert.match(html, /products:async\(\)=>\[\]/);
+  assert.doesNotMatch(html, /rest\('products'/);
+  assert.match(html, /현재 판매 중인 제품이 없습니다\./);
+  assert.match(html, /상품 판매가 준비되기 전까지 가격이나 구매 정보를 표시하지 않습니다\./);
+  assert.doesNotMatch(html, /id="productQ"|id="sort"|NOIR LAB|IVORY STUDIO/);
+});
+
+test("magazine pages expose search and empty-state recovery", () => {
   assert.match(html, /id="magQ"/);
-  assert.match(html, /searchByKey\(all,state\.productQ\)/);
   assert.match(html, /searchByKey\(scoped,state\.magQ\)/);
-  assert.match(html, /data-product-reset/);
   assert.match(html, /data-mag-reset/);
   assert.match(html, /#results'\)\.addEventListener\('click'/);
 });

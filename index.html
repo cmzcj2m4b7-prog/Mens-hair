@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MEN'S HAIR</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="남성 헤어스타일, 서울·경기 미용실, 헤어 제품, 매거진을 한곳에 모은 남성 전문 헤어 플랫폼 웹사이트 샘플입니다. 스타일 둘러보기, 지역별 미용실 검색, 제품 카테고리, 매거진 기사를 오가며 볼 수 있습니다. 검정, 아이보리, 차콜 색상의 미니멀한 패션 매거진 분위기입니다. 헤어 살롱 예약 플랫폼이나 남성 그루밍 매거진과 비슷합니다.">
+<meta name="claude:search" content="남성 헤어스타일과 미용실, 매거진을 둘러보는 MEN'S HAIR 웹사이트입니다. 현재 판매 중인 제품은 없으며 스타일 가이드와 헤어 케어 콘텐츠를 제공합니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
 <style>
 /* Layout: 매거진형 단일 컬럼 흐름. 모바일은 큰 이미지 카드와 가로 레일, 960px 이상은 5열 그리드와 상단 내비게이션.
@@ -38,24 +38,32 @@ main:focus{outline:none}
 
 /* header */
 .hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.hdr .wrap{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;height:56px;gap:12px}
 .logo{font-family:var(--f-disp);font-weight:600;font-size:17px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
 .logo i{font-weight:400}
 .nav{display:none}
 .hright{display:flex;align-items:center}
+.hdr .logo{justify-self:center}
+.hright{justify-content:flex-end}
 .hbtn{width:44px;height:44px;display:grid;place-items:center;background:none;border:0}
 .hbtn svg{display:block}
-.menu{position:fixed;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 57px);background:var(--bg);z-index:15;overflow:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
-.menu a{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);font-family:var(--f-disp);font-size:32px;letter-spacing:.04em;line-height:1.2}
-.menu a small{font-family:var(--f-body);font-size:13px;color:var(--mute);letter-spacing:0}
-.menu a[aria-current="page"]{font-style:italic}
-@media(min-width:960px){
-  .nav{display:flex;gap:40px}
-  .nav a{font-family:var(--f-util);font-size:12px;letter-spacing:.24em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent}
-  .nav a:hover,.nav a[aria-current="page"]{border-color:var(--fg)}
-  .hbtn.mb{display:none}
-}
-
+.menu{position:fixed;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 57px);background:#fff;color:#121212;z-index:15;overflow:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
+.menu-categories{display:flex;gap:24px;overflow-x:auto;border-bottom:1px solid var(--line);white-space:nowrap;scrollbar-width:none}
+.menu-categories::-webkit-scrollbar{display:none}
+.menu-categories a{flex:0 0 auto;padding:15px 0 13px;font-family:var(--f-util);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.menu-categories a[aria-current="page"]{color:#d8192b;border-bottom:2px solid #d8192b}
+.menu-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:20px 0 30px}
+.menu-feature{display:block}
+.menu-feature .ph{aspect-ratio:4/3}
+.menu-feature-label{display:flex;justify-content:space-between;gap:8px;padding-top:8px;font-family:var(--f-util);font-size:11px;letter-spacing:.14em}
+.menu-list>p{padding:0 0 8px}
+.menu-list a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:15px 0;border-top:1px solid var(--line);font-family:var(--f-util);font-size:clamp(21px,6vw,30px);letter-spacing:.04em;line-height:1.2}
+.menu-list a small{grid-column:1;font-family:var(--f-body);font-size:12px;color:var(--mute);letter-spacing:0}
+.menu-list a .menu-arrow{grid-column:2;grid-row:1/3;font-size:18px}
+.menu-list a[aria-current="page"]{color:#d8192b}
+.menu-close{display:none}
+#menuBtn[aria-expanded="true"] .menu-open{display:none}
+#menuBtn[aria-expanded="true"] .menu-close{display:block}
 /* type helpers */
 .eyebrow{font-family:var(--f-util);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
 .meta{font-family:var(--f-util);font-size:11px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
@@ -71,7 +79,12 @@ main:focus{outline:none}
 .hero-copy .eyebrow{color:rgba(241,237,228,.72)}
 .hero h1{font-family:var(--f-disp);font-weight:500;font-size:clamp(46px,13vw,124px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase;margin:10px 0 14px}
 .hero .lede{max-width:34ch;font-size:14px;color:rgba(241,237,228,.84)}
+.product-status{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--fg);border-bottom:1px solid var(--line);padding:22px 0}
+.product-status h2{font-family:var(--f-disp);font-size:clamp(22px,5vw,30px);font-weight:500}
+.product-status p{color:var(--mute)}
+.product-status a{font-family:var(--f-util);font-size:12px;letter-spacing:.12em;border-bottom:1px solid var(--fg);white-space:nowrap}
 @media(min-width:960px){
+  .hero-img{height:calc(100vh - 56px);height:calc(100svh - 56px);min-height:640px}
   .hero-img{aspect-ratio:2/1;max-height:640px}
   .hp-p{display:none}.hp-w{display:block}
   .hero-shade{background:linear-gradient(to right,rgba(10,10,10,.9),rgba(10,10,10,0) 62%)}
@@ -211,6 +224,12 @@ main:focus{outline:none}
 .foot p{color:var(--foot-mute);font-size:13px}
 .foot h4{margin:0 0 10px;font-family:var(--f-util);font-weight:400;font-size:11px;letter-spacing:.26em;color:var(--foot-mute)}
 .foot li a{display:block;padding:5px 0;font-family:var(--f-util);font-size:13px;letter-spacing:.16em}
+.contact-area{font-size:12px;color:var(--foot-mute);margin-bottom:8px}
+.contact-list{margin:0;border-bottom:1px solid #333}
+.contact-list>div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid #333}
+.contact-list dt{font-size:12px;color:var(--foot-mute)}
+.contact-list dd{margin:0;font-size:13px;overflow-wrap:anywhere}
+.contact-list a:hover{text-decoration:underline}
 @media(min-width:960px){.foot .wrap{grid-template-columns:1.4fr 1fr 1fr}}
 .foot .legal{border-top:1px solid #333;padding-top:20px;grid-column:1/-1}
 @media(max-width:639px){
@@ -219,11 +238,11 @@ main:focus{outline:none}
   .hdr .wrap{height:52px}
   .logo{font-size:16px}
   .menu{top:calc(env(safe-area-inset-top,0px) + 53px)}
-  .menu a{padding:16px 0;font-size:28px}
   .hero-img{aspect-ratio:1/1.12}
   .hero-copy{padding-bottom:36px}
   .hero h1{font-size:clamp(40px,11vw,100px);margin:8px 0 10px}
   .hero .lede{font-size:13px}
+  .product-status{align-items:flex-start;flex-direction:column;gap:10px;padding:18px 0}
   .search{margin-top:-22px}
   .search input{height:48px;padding-inline:12px;font-size:15px}
   .search button{padding-inline:18px}
@@ -239,7 +258,6 @@ main:focus{outline:none}
   .video-frame{aspect-ratio:16/9}
   .chip{padding:7px 11px;font-size:12px}
   .filters{gap:10px;padding-block:16px}
-  .product-controls{grid-template-columns:1fr!important}
   .fld select,.fld input{height:44px}
   .count{padding-bottom:12px}
   .pagehead{padding-block:34px 20px}
@@ -274,11 +292,11 @@ main:focus{outline:none}
 
 <header class="hdr">
   <div class="wrap">
+    <button class="hbtn mb" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><svg width="22" height="14" viewBox="0 0 22 14" stroke="currentColor" stroke-width="1.4"><g class="menu-open"><path d="M0 1h22M0 13h22"/></g><g class="menu-close"><path d="M2 1l18 12M20 1L2 13"/></g></svg></button>
     <a class="logo" href="#home" aria-label="MEN'S HAIR 홈">MEN’S <i>HAIR</i></a>
     <nav class="nav" id="nav" aria-label="주 메뉴"></nav>
     <div class="hright">
       <a class="hbtn" href="#search" aria-label="검색"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></a>
-      <button class="hbtn mb" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><svg width="22" height="14" viewBox="0 0 22 14" stroke="currentColor" stroke-width="1.4"><path d="M0 1h22M0 13h22"/></svg></button>
     </div>
   </div>
 </header>
@@ -289,9 +307,9 @@ main:focus{outline:none}
 <script>
 /* =====================================================================
    DATA LAYER  (Supabase 연결 지점)
-   지금은 아래 SAMPLE 배열을 사용합니다. Supabase를 붙일 때는 `api` 객체의 함수만
+   제품 판매 전까지 PRODUCT 목록은 비워 둡니다. Supabase 연결 실패 시 다른 콘텐츠는 아래 SAMPLE 배열을 사용합니다. Supabase를 붙일 때는 `api` 객체의 함수만
    교체하면 화면 코드는 그대로 동작합니다. 필드 이름은 테이블 컬럼과 같게 맞춰 두었습니다.
-   권장 테이블: styles, salons(+prices, designers JSON 또는 별도 테이블), products, articles
+   권장 테이블: styles, salons(+prices, designers JSON 또는 별도 테이블), articles
    예)  api.styles = async () => {
           const { data, error } = await sb.from('styles').select('*').order('rank');
           if (error) throw error; return data.map(withKey);
@@ -322,18 +340,7 @@ const STYLES=[
 ];
 const SALONS=[];
 const CAT={wax:'왁스',curl:'컬크림',oil:'헤어오일',shampoo:'샴푸',scalp:'두피관리'};
-const PRODUCTS=[
-{id:'matte-clay',rank:1,cat:'wax',name:'매트 클레이 왁스',brand:'NOIR LAB',price:18000,volume:'80g',code:'MATTE CLAY',desc:'광택 없이 단단하게 고정되는 클레이 타입. 짧은 머리의 질감 연출에 알맞습니다.',specs:[['유지력',5],['광택',1]]},
-{id:'shine-pomade',rank:4,cat:'wax',name:'워터 포마드',brand:'IVORY STUDIO',price:22000,volume:'100g',code:'POMADE',desc:'물로 쉽게 씻기는 수성 포마드. 가르마 스타일에 윤기를 더합니다.',specs:[['유지력',4],['광택',5]]},
-{id:'curl-cream',rank:3,cat:'curl',name:'소프트 컬 크림',brand:'NOIR LAB',price:16000,volume:'150ml',code:'CURL CREAM',desc:'펌 컬을 촉촉하게 정리해 주는 가벼운 크림. 끈적임이 적습니다.',specs:[['컬 정의',4],['보습',3]]},
-{id:'wave-cream',rank:7,cat:'curl',name:'웨이브 에센스 크림',brand:'IVORY STUDIO',price:19000,volume:'120ml',code:'WAVE ESSENCE',desc:'시스루펌과 가르마펌의 결을 자연스럽게 살립니다.',specs:[['컬 정의',3],['보습',4]]},
-{id:'light-oil',rank:2,cat:'oil',name:'라이트 헤어 오일',brand:'CHARCOAL',price:24000,volume:'50ml',code:'LIGHT OIL',desc:'한두 방울이면 충분한 가벼운 오일. 마무리 윤기와 정전기 완화에 씁니다.',specs:[['윤기',4],['가벼움',5]]},
-{id:'argan-oil',rank:8,cat:'oil',name:'아르간 케어 오일',brand:'IVORY STUDIO',price:28000,volume:'80ml',code:'ARGAN OIL',desc:'건조한 모발을 위한 보습 오일. 샤워 후 타월 드라이한 머리에 바릅니다.',specs:[['윤기',5],['가벼움',3]]},
-{id:'daily-shampoo',rank:5,cat:'shampoo',name:'데일리 클렌징 샴푸',brand:'NOIR LAB',price:15000,volume:'400ml',code:'DAILY WASH',desc:'왁스와 유분을 말끔히 씻어내는 매일용 샴푸.',specs:[['세정력',4],['순함',3]]},
-{id:'volume-shampoo',rank:9,cat:'shampoo',name:'볼륨 업 샴푸',brand:'CHARCOAL',price:17000,volume:'400ml',code:'VOLUME UP',desc:'가늘고 힘없는 머리의 모근을 세워 주는 샴푸.',specs:[['세정력',3],['볼륨',4]]},
-{id:'scalp-tonic',rank:6,cat:'scalp',name:'쿨링 스칼프 토닉',brand:'NOIR LAB',price:21000,volume:'100ml',code:'SCALP TONIC',desc:'샴푸 후 두피에 뿌려 청량감을 주는 토닉.',specs:[['청량감',5],['진정',3]]},
-{id:'scalp-scrub',rank:10,cat:'scalp',name:'딥 스칼프 스크럽',brand:'IVORY STUDIO',price:23000,volume:'200ml',code:'SCALP SCRUB',desc:'주 1회 각질 관리용 스크럽. 입자가 부드러워 자극이 적습니다.',specs:[['각질 케어',4],['저자극',4]]}
-];
+const PRODUCTS=[];
 const ARTICLES=[
 {id:'spring-2027-light-hair',cat:'트렌드',title:'2027 봄, 남자 헤어는 가벼워진다',dek:'무거운 볼륨 대신 가벼운 질감으로. 올봄 미용실에서 가장 많이 나올 키워드를 정리했습니다.',date:'2026.12.12',read:'5분',hair:'see',tone:'dark',styles:['see-through','leaf-cut'],products:['light-oil'],
  body:['다음 시즌 남성 헤어의 중심은 가벼움입니다. 이마를 살짝 덮는 시스루 앞머리와 옆선을 정돈한 실루엣이 함께 제안되고 있습니다.','볼륨을 크게 만들기보다 모근 쪽만 살리고 끝은 흩어지게 두는 방식이 늘고 있습니다. 그래서 컷의 층이 얼마나 정교한지가 완성도를 좌우합니다.','집에서는 드라이 단계가 전부입니다. 80% 정도 말린 뒤 가벼운 크림이나 오일을 소량만 쓰면 무게감 없이 모양이 유지됩니다.']},
@@ -376,14 +383,13 @@ const mapStyle=r=>({id:r.id,rank:r.rank,cat:r.cat,name:r.name,en:r.en,hair:r.hai
 const mapSalon=r=>({id:r.id,featured:r.featured,approvalStatus:r.approval_status||'pending',name:r.name,region:r.region,district:r.district,area:r.area,blurb:r.blurb,intro:r.intro,hours:r.hours,closed:r.closed,parking:r.parking,styles:r.style_ids||[],base:r.base_price,designers:r.designers||[],prices:r.prices||[],image:r.image_url});
 const isApprovedSalon=s=>Boolean(s)&&s.approvalStatus==='approved';
 const approvedSalons=list=>Array.isArray(list)?list.filter(isApprovedSalon):[];
-const mapProduct=r=>({id:r.id,rank:r.rank,cat:r.cat,name:r.name,brand:r.brand,price:r.price,volume:r.volume,code:r.code,desc:r.description,specs:r.specs||[],image:r.image_url});
 const mapArticle=r=>({id:r.id,cat:r.cat,title:r.title,dek:r.dek,date:String(r.published_on).replace(/-/g,'.'),read:r.read_time,hair:r.hair,tone:r.tone,styles:r.style_ids||[],products:r.product_ids||[],body:r.body||[],image:r.image_url});
 let remote=null;
 const load=()=>remote||(remote=(async()=>{
   try{
-    const [s,sa,p,a]=await Promise.all([rest('styles','select=*&order=rank'),rest('salons','select=*&order=name'),rest('products','select=*&order=rank'),rest('articles','select=*&order=published_on.desc')]);
+    const [s,sa,a]=await Promise.all([rest('styles','select=*&order=rank'),rest('salons','select=*&order=name'),rest('articles','select=*&order=published_on.desc')]);
     if(!s.length)throw new Error('empty');
-    return setKeys({STYLES:s.map(mapStyle),SALONS:approvedSalons(sa.map(mapSalon)),PRODUCTS:p.map(mapProduct),ARTICLES:a.map(mapArticle)});
+    return setKeys({STYLES:s.map(mapStyle),SALONS:approvedSalons(sa.map(mapSalon)),PRODUCTS:[],ARTICLES:a.map(mapArticle)});
   }catch(e){console.warn('Supabase 연결 실패, 샘플 데이터를 사용합니다.',e);return SAMPLE}
 })());
 const api={
@@ -391,7 +397,7 @@ const api={
   style:async id=>(await load()).STYLES.find(s=>s.id===id)||null,
   salons:async()=>approvedSalons((await load()).SALONS),
   salon:async id=>approvedSalons((await load()).SALONS).find(s=>s.id===id)||null,
-  products:async cat=>{const l=(await load()).PRODUCTS;return cat?l.filter(p=>p.cat===cat):l},
+  products:async()=>[],
   articles:async()=>(await load()).ARTICLES,
   article:async id=>(await load()).ARTICLES.find(a=>a.id===id)||null,
   search:async q=>{const D=await load(),n=norm(q);const f=l=>n?l.filter(x=>x._k.includes(n)):[];return{styles:f(D.STYLES),salons:f(approvedSalons(D.SALONS)),products:f(D.PRODUCTS),articles:f(D.ARTICLES),videos:f(VIDEO_GUIDES)}}
@@ -470,7 +476,7 @@ function magPlate(a,wide=false){
    ===================================================================== */
 const NAV=[['home','HOME','홈'],['style','STYLE','스타일'],['salon','SALON','미용실'],['product','PRODUCT','제품'],['magazine','MAGAZINE','매거진'],['consult','AI STUDIO','AI 제작 도우미']];
 const EMPTY_SALON_MESSAGE='현재 등록된 미용실이 없습니다. 새로운 미용실이 등록되면 이곳에서 확인할 수 있습니다.';
-const state={q:'',styleCat:'전체',salon:{region:'전체',dist:'전체',style:'전체',q:''},productQ:'',sort:'rank',magCat:'전체',magQ:''};
+const state={q:'',styleCat:'전체',salon:{region:'전체',dist:'전체',style:'전체',q:''},magCat:'전체',magQ:''};
 const grid=(cm,ct,cd,items)=>`<div class="g" style="--cm:${cm};--ct:${ct};--cd:${cd}">${items.join('')}</div>`;
 const secH=(eb,t,more,extra='')=>`<div class="sec-h"><div><p class="eyebrow">${eb}</p><h2>${t}</h2></div><div class="sec-r">${extra}${more||''}</div></div>`;
 const more=(href,label='전체 보기')=>`<a class="more" href="${href}">${label} →</a>`;
@@ -487,13 +493,13 @@ const artRow=a=>`<a class="row" href="#magazine-${a.id}"><div class="ph r43">${m
 const videoGuideCard=g=>`<article class="card video-guide"><div class="video-frame"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${esc(g.videoId)}" title="${esc(g.title)} 영상" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="card-b"><p class="meta">VIDEO GUIDE · ${esc(g.category)}</p><h3>${esc(g.title)}</h3><p class="sm">${esc(g.summary)}</p><ol class="steps">${g.steps.map(step=>`<li><span>${esc(step)}</span></li>`).join('')}</ol><p class="sm"><strong>안전 안내:</strong> ${esc(g.safety)}</p><div class="cta"><a class="btn ghost" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">YouTube 원본 보기 ↗</a></div></div></article>`;
 const POP=['아이비리그컷','가르마펌','시스루펌','강남','경기','왁스'];
 const popChips=()=>POP.map(w=>`<button class="chip" data-q="${w}">${w}</button>`).join('');
-const searchForm=(val='')=>`<form class="search" role="search" autocomplete="off"><label class="sr" for="q-input">스타일, 지역, 제품 검색</label><input id="q-input" name="q" type="search" value="${esc(val)}" placeholder="스타일, 지역, 제품 검색 (예: 가르마펌, 강남)" enterkeyhint="search"><button type="submit">검색</button><div class="sugg" hidden></div></form>`;
+const searchForm=(val='')=>`<form class="search" role="search" autocomplete="off"><label class="sr" for="q-input">스타일, 지역, 매거진 검색</label><input id="q-input" name="q" type="search" value="${esc(val)}" placeholder="스타일, 지역, 매거진 검색 (예: 가르마펌, 강남)" enterkeyhint="search"><button type="submit">검색</button><div class="sugg" hidden></div></form>`;
 const notFound=()=>({html:`<div class="wrap"><div class="empty"><p class="eyebrow">404</p><h2 style="font-family:var(--f-disp);font-weight:500;font-size:30px;margin:8px 0">페이지를 찾을 수 없습니다</h2><p>주소가 바뀌었거나 삭제된 페이지예요.</p><p style="margin-top:20px"><a class="btn" href="#home">홈으로</a></p></div></div>`});
 
 async function viewHome(){
-  const [styles,salons,products,articles]=await Promise.all([api.styles(),api.salons(),api.products(),api.articles()]);
+  const [styles,salons,articles]=await Promise.all([api.styles(),api.salons(),api.articles()]);
   const sm=Object.fromEntries(styles.map(s=>[s.id,s]));
-  const top=[...styles].sort((a,b)=>a.rank-b.rank),approved=approvedSalons(salons),fs=approved.filter(s=>s.featured).slice(0,3),tp=[...products].sort((a,b)=>a.rank-b.rank).slice(0,4);
+  const top=[...styles].sort((a,b)=>a.rank-b.rank),approved=approvedSalons(salons),fs=approved.filter(s=>s.featured).slice(0,3);
   const [f,...rest]=articles;
   return{html:`
 <section class="hero"><div class="hero-img">
@@ -504,7 +510,7 @@ async function viewHome(){
 <section class="sec"><div class="wrap">${secH('Popular Style','인기 헤어스타일',more('#style'),'<div class="rail-ctl"><button data-rail="-1" aria-label="이전 스타일">←</button><button data-rail="1" aria-label="다음 스타일">→</button></div>')}
   <div class="rail" tabindex="0" aria-label="인기 헤어스타일 목록">${top.map(styleCard).join('')}</div></div></section>
 <section class="sec"><div class="wrap">${secH('Recommended Salon','추천 미용실',more('#salon'))}${fs.length?grid(1,2,3,fs.map(s=>salonCard(s,sm))):`<div class="empty"><p>${approved.length? '등록된 미용실 중 추천 매장이 아직 없습니다.':EMPTY_SALON_MESSAGE}</p></div>`}</div></section>
-<section class="sec"><div class="wrap">${secH('Best Product','인기 헤어 제품',more('#product'))}${grid(2,4,4,tp.map(prodLink))}</div></section>
+<section class="sec"><div class="wrap"><div class="product-status"><div><p class="eyebrow">PRODUCT · 준비 중</p><h2>현재 판매 중인 제품이 없습니다.</h2><p>판매가 시작되면 실제 상품 정보와 함께 안내하겠습니다.</p></div><a href="#product">PRODUCT 페이지 ↗</a></div></div></section>
 <section class="sec"><div class="wrap">${secH('Latest Magazine','최신 헤어 매거진',more('#magazine'))}
   <div class="feat"><a class="card" href="#magazine-${f.id}"><div class="ph r43">${magPlate(f)}</div><div class="card-b"><p class="meta">${esc(f.cat)} · ${f.date} · ${f.read}</p><h3 class="ser" style="font-size:clamp(22px,5vw,30px)">${esc(f.title)}</h3><p class="sm">${esc(f.dek)}</p></div></a><div>${rest.slice(0,3).map(artRow).join('')}</div></div></div></section>`,
   mount(){bindSearch($('.search'))}};
@@ -579,15 +585,8 @@ async function viewSalon(id){
 
 async function viewProducts(cat){
   if(cat!=='all'&&!CAT[cat])return notFound();
-  const all=await api.products(cat==='all'?null:cat);
-  const tabs=[['all','전체'],...Object.entries(CAT)];
-  const draw=()=>{const filtered=searchByKey(all,state.productQ),l=[...filtered].sort((a,b)=>state.sort==='low'?a.price-b.price:state.sort==='high'?b.price-a.price:a.rank-b.rank);$('#count').textContent=`제품 ${l.length}개`;$('#results').innerHTML=l.length?grid(2,3,4,l.map(prodFull)):`<div class="empty"><p>${all.length?'검색 결과가 없습니다.':cat==='all'?'등록된 제품이 없습니다.':'해당 분류에 등록된 제품이 없습니다.'}</p>${all.length?'<div class="chips"><button class="chip" data-product-reset>검색 초기화</button></div>':''}</div>`};
-  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Grooming</p><h1>PRODUCT</h1><p class="lede">스타일을 완성하는 왁스, 컬크림, 헤어오일, 샴푸, 두피관리 제품. 유지력과 사용감을 한눈에 비교하세요.</p></div>
-  <div class="filters" style="grid-template-columns:1fr"><nav class="chips" aria-label="제품 분류">${tabs.map(t=>`<a class="chip" href="#${t[0]==='all'?'product':'product-'+t[0]}" ${t[0]===cat?'aria-current="page"':''}>${t[1]}</a>`).join('')}</nav>
-  <div class="filters product-controls" style="grid-template-columns:minmax(0,1fr) minmax(180px,220px);padding:0"><label class="fld">제품 검색<input id="productQ" type="search" value="${esc(state.productQ)}" placeholder="제품명, 브랜드, 특징"></label>
-  <label class="fld">정렬<select id="sort">${[['rank','인기순'],['low','낮은 가격순'],['high','높은 가격순']].map(o=>`<option value="${o[0]}" ${o[0]===state.sort?'selected':''}>${o[1]}</option>`).join('')}</select></label></div></div>
-  <p class="count" id="count" aria-live="polite"></p><div id="results"></div></div>`,
-  mount(){draw();$('#sort').onchange=e=>{state.sort=e.target.value;draw()};$('#productQ').oninput=e=>{state.productQ=e.target.value;draw()};$('#results').addEventListener('click',e=>{if(!e.target.closest('[data-product-reset]'))return;state.productQ='';$('#productQ').value='';draw();$('#productQ').focus()})}};
+  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Product · Coming soon</p><h1>PRODUCT</h1><p class="lede">현재 판매 중인 제품은 없습니다. 상품 판매가 준비되기 전까지 가격이나 구매 정보를 표시하지 않습니다.</p></div>
+  <div class="empty product-empty"><p>제품을 준비하고 있습니다.</p><p class="sm">대신 헤어스타일과 관리 팁은 매거진에서 확인해 보세요.</p><div class="chips"><a class="chip" href="#magazine">매거진 가이드 보기 ↗</a></div></div></div>`};
 }
 
 async function viewMagazine(){
@@ -719,11 +718,17 @@ async function route(keepScroll){
   if(!keepScroll&&h!==lastHash){window.scrollTo({top:0,behavior:'instant'});app.focus({preventScroll:true})}
   lastHash=h;
 }
-function footer(){return `<footer class="foot"><div class="wrap"><div><a class="logo" href="#home">MEN’S <i>HAIR</i></a><p style="margin-top:12px;max-width:34ch">서울·경기 남성을 위한 헤어스타일, 미용실, 제품, 매거진 플랫폼.</p></div><nav aria-label="푸터 메뉴"><h4>MENU</h4><ul>${NAV.map(n=>`<li><a href="#${n[0]}">${n[1]}</a></li>`).join('')}</ul></nav><div><h4>SERVICE AREA</h4><p>서울 · 경기</p><p style="margin-top:8px">문의 · 제휴 안내는 준비 중입니다.</p></div><div class="legal"><p>© 2026 MEN’S HAIR. 본 페이지의 스타일, 미용실, 가격, 제품, 기사는 임시 샘플 데이터이며 이미지는 일러스트 자리표시입니다.</p></div></div></footer>`}
+function footer(){return `<footer class="foot"><div class="wrap"><div><a class="logo" href="#home">MEN’S <i>HAIR</i></a><p style="margin-top:12px;max-width:34ch">서울·경기 남성을 위한 헤어스타일과 매거진.</p></div><nav aria-label="푸터 메뉴"><h4>MENU</h4><ul>${NAV.map(n=>`<li><a href="#${n[0]}">${n[1]}</a></li>`).join('')}</ul></nav><div><h4>CONTACT</h4><p class="contact-area">SERVICE AREA · 서울 · 경기</p><dl class="contact-list"><div><dt>담당</dt><dd>박지후</dd></div><div><dt>전화</dt><dd><a href="tel:01044428737">010-4442-8737</a></dd></div><div><dt>이메일</dt><dd><a href="mailto:jihoo5690@naver.com">jihoo5690@naver.com</a></dd></div></dl></div><div class="legal"><p>© 2026 MEN’S HAIR. 현재 판매 중인 제품은 없습니다. 스타일과 매거진 콘텐츠는 참고용으로 제공됩니다.</p></div></div></footer>`}
 
 /* nav + menu */
 $('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav="${n[0]}">${n[1]}</a>`).join('');
-$('#menuList').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav="${n[0]}">${n[1]}<small>${n[2]}</small></a>`).join('');
+$('#menuList').innerHTML=`
+<nav class="menu-categories" aria-label="빠른 메뉴">${NAV.filter(n=>['style','salon','magazine'].includes(n[0])).map(n=>`<a href="#${n[0]}" data-nav="${n[0]}">${n[1]}</a>`).join('')}</nav>
+<div class="menu-features">
+  <a class="menu-feature" href="#style"><div class="ph">${stylePlate(STYLES[0])}</div><span class="menu-feature-label"><span>STYLE EDIT</span><span>↗</span></span></a>
+  <a class="menu-feature" href="#magazine"><div class="ph">${magPlate(ARTICLES[0])}</div><span class="menu-feature-label"><span>JOURNAL</span><span>↗</span></span></a>
+</div>
+<nav class="menu-list" aria-label="전체 메뉴"><p class="eyebrow">Explore</p>${NAV.map(n=>`<a href="#${n[0]}" data-nav="${n[0]}"><span>${n[1]}</span><small>${n[0]==='product'?'판매 준비 중':n[2]}</small><span class="menu-arrow" aria-hidden="true">↗</span></a>`).join('')}</nav>`;
 const menu=$('#menu'),mbtn=$('#menuBtn');
 function closeMenu(){menu.hidden=true;mbtn.setAttribute('aria-expanded','false');mbtn.setAttribute('aria-label','메뉴 열기')}
 mbtn.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;mbtn.setAttribute('aria-expanded',String(open));mbtn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기')});
