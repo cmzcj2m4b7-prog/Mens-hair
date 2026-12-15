@@ -307,20 +307,42 @@ const ARTICLES=[
 
 const norm=s=>String(s).toLowerCase().replace(/\s+/g,'');
 const key=(...p)=>norm(p.flat().join(' '));
-STYLES.forEach(s=>s._k=key(s.name,s.en,s.tagline,s.tags,s.face,s.cat,s.length));
-SALONS.forEach(s=>s._k=key(s.name,s.region,s.district,s.area,s.blurb,s.styles.map(i=>STYLES.find(x=>x.id===i).name)));
-PRODUCTS.forEach(p=>p._k=key(p.name,CAT[p.cat],p.brand,p.desc));
-ARTICLES.forEach(a=>a._k=key(a.title,a.dek,a.cat));
+function setKeys(D){
+  const nm=Object.fromEntries(D.STYLES.map(x=>[x.id,x.name]));
+  D.STYLES.forEach(s=>s._k=key(s.name,s.en,s.tagline,s.tags,s.face,s.cat,s.length));
+  D.SALONS.forEach(s=>s._k=key(s.name,s.region,s.district,s.area,s.blurb,s.styles.map(i=>nm[i]||'')));
+  D.PRODUCTS.forEach(p=>p._k=key(p.name,CAT[p.cat],p.brand,p.desc));
+  D.ARTICLES.forEach(a=>a._k=key(a.title,a.dek,a.cat));
+  return D;
+}
+const SAMPLE=setKeys({STYLES,SALONS,PRODUCTS,ARTICLES});
 
+/* ---- Supabase (읽기 전용, 공개 키) -------------------------------------
+   프로젝트: mens-hair (ap-northeast-2). 아래 키는 publishable 키라 브라우저에 두어도 됩니다.
+   RLS가 켜져 있어 select만 허용됩니다. 연결에 실패하면 위 SAMPLE 데이터로 자동 전환됩니다. */
+const SB={url:'https://ntroibxitnpeyspephjs.supabase.co',key:'sb_publishable_Gm5UB-EewZogG89CJOle7A_NUMbz84s'};
+const rest=async(t,qs='select=*')=>{const r=await fetch(`${SB.url}/rest/v1/${t}?${qs}`,{headers:{apikey:SB.key,Authorization:'Bearer '+SB.key}});if(!r.ok)throw new Error(t+' '+r.status);return r.json()};
+const mapStyle=r=>({id:r.id,rank:r.rank,cat:r.cat,name:r.name,en:r.en,hair:r.hair,tone:r.tone,tagline:r.tagline,length:r.length,time:r.duration,care:r.care,price:r.price_range,face:r.face,tags:r.tags||[],desc:r.description||[],ask:r.ask||[],steps:r.steps||[],products:r.product_ids||[],image:r.image_url});
+const mapSalon=r=>({id:r.id,featured:r.featured,name:r.name,region:r.region,district:r.district,area:r.area,blurb:r.blurb,intro:r.intro,hours:r.hours,closed:r.closed,parking:r.parking,styles:r.style_ids||[],base:r.base_price,designers:r.designers||[],prices:r.prices||[],image:r.image_url});
+const mapProduct=r=>({id:r.id,rank:r.rank,cat:r.cat,name:r.name,brand:r.brand,price:r.price,volume:r.volume,code:r.code,desc:r.description,specs:r.specs||[],image:r.image_url});
+const mapArticle=r=>({id:r.id,cat:r.cat,title:r.title,dek:r.dek,date:String(r.published_on).replace(/-/g,'.'),read:r.read_time,hair:r.hair,tone:r.tone,styles:r.style_ids||[],products:r.product_ids||[],body:r.body||[],image:r.image_url});
+let remote=null;
+const load=()=>remote||(remote=(async()=>{
+  try{
+    const [s,sa,p,a]=await Promise.all([rest('styles','select=*&order=rank'),rest('salons','select=*&order=name'),rest('products','select=*&order=rank'),rest('articles','select=*&order=published_on.desc')]);
+    if(!s.length)throw new Error('empty');
+    return setKeys({STYLES:s.map(mapStyle),SALONS:sa.map(mapSalon),PRODUCTS:p.map(mapProduct),ARTICLES:a.map(mapArticle)});
+  }catch(e){console.warn('Supabase 연결 실패, 샘플 데이터를 사용합니다.',e);return SAMPLE}
+})());
 const api={
-  styles:async()=>STYLES,
-  style:async id=>STYLES.find(s=>s.id===id)||null,
-  salons:async()=>SALONS,
-  salon:async id=>SALONS.find(s=>s.id===id)||null,
-  products:async cat=>cat?PRODUCTS.filter(p=>p.cat===cat):PRODUCTS,
-  articles:async()=>ARTICLES,
-  article:async id=>ARTICLES.find(a=>a.id===id)||null,
-  search:async q=>{const n=norm(q);const f=l=>n?l.filter(x=>x._k.includes(n)):[];return{styles:f(STYLES),salons:f(SALONS),products:f(PRODUCTS),articles:f(ARTICLES)}}
+  styles:async()=>(await load()).STYLES,
+  style:async id=>(await load()).STYLES.find(s=>s.id===id)||null,
+  salons:async()=>(await load()).SALONS,
+  salon:async id=>(await load()).SALONS.find(s=>s.id===id)||null,
+  products:async cat=>{const l=(await load()).PRODUCTS;return cat?l.filter(p=>p.cat===cat):l},
+  articles:async()=>(await load()).ARTICLES,
+  article:async id=>(await load()).ARTICLES.find(a=>a.id===id)||null,
+  search:async q=>{const D=await load(),n=norm(q);const f=l=>n?l.filter(x=>x._k.includes(n)):[];return{styles:f(D.STYLES),salons:f(D.SALONS),products:f(D.PRODUCTS),articles:f(D.ARTICLES)}}
 };
 
 /* =====================================================================
@@ -354,13 +376,16 @@ function figure(kind,tone,cx,cy,s){
 const bgOf=(w,h,tone)=>`<rect width="${w}" height="${h}" fill="url(#bg${tone==='dark'?'D':'L'})"/><rect width="${w}" height="${h}" fill="url(#spot)"/>`;
 const inkOf=t=>t==='dark'?'#e8e2d6':'#1a1a1a';
 
+function imgTag(u,alt){return `<img src="${esc(u)}" alt="${esc(alt)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`}
 function stylePlate(s,tone=s.tone){
+  if(s.image)return imgTag(s.image,s.name);
   return svg('0 0 400 500',bgOf(400,500,tone)+figure(s.hair,tone,200,236,.92)+`<text x="20" y="36" class="pl-tx" fill="${inkOf(tone)}" opacity=".7">${esc(s.en.toUpperCase())}</text>`,s.name+' 스타일 일러스트');
 }
 const heroPortrait=()=>svg('0 0 800 1000',bgOf(800,1000,'dark')+figure('part','dark',400,430,1.75),'가르마 스타일의 남성 일러스트');
 const heroWide=()=>svg('0 0 1600 800',bgOf(1600,800,'dark')+figure('part','dark',1130,330,1.6),'가르마 스타일의 남성 일러스트');
 
 function salonPlate(sa,v=0){
+  if(sa.image&&v===0)return imgTag(sa.image,sa.name);
   const h=H(sa.id)+v*7,tone=((h%2)===0)!==(v%2===1)?'dark':'light',d=tone==='dark';
   const n=1+((h>>2)%3),mw=n===1?150:n===2?120:92,gap=16,x0=(400-(n*mw+(n-1)*gap))/2;
   const fr=d?'#d9d3c6':'#1b1b1b',chair=d?'#0e0e0e':'#1a1a1a',floor=d?'#0f0f0f':'#b5af9f';
@@ -370,6 +395,7 @@ function salonPlate(sa,v=0){
   return svg('0 0 400 300',bgOf(400,300,tone)+m+`<rect y="252" width="400" height="48" fill="${floor}"/><text x="16" y="282" class="pl-tx" fill="${d?'#e8e2d6':'#1a1a1a'}" opacity=".8">${esc(sa.name)}</text>`,sa.name+' 매장 이미지');
 }
 function prodPlate(p){
+  if(p.image)return imgTag(p.image,p.name);
   const h=H(p.id),tone=h%2?'dark':'light',d=tone==='dark';
   const v=d?'#efeae0':'#151515',lab=d?'#111':'#efeae0',lt=d?'#efeae0':'#111',cap=d?'#c9c3b6':'#3a3a3a';
   const label=(x,y,w,hh)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${lab}"/><text x="${x+w/2}" y="${y+hh/2+4}" text-anchor="middle" class="pl-tx" font-size="10" letter-spacing="2.4" fill="${lt}">${esc(p.code)}</text>`;
@@ -382,6 +408,7 @@ function prodPlate(p){
   return svg('0 0 400 400',bgOf(400,400,tone)+`<ellipse cx="200" cy="334" rx="110" ry="9" fill="#000" opacity=".28"/>`+s,p.name+' 제품 이미지');
 }
 function magPlate(a,wide=false){
+  if(a.image)return imgTag(a.image,a.title);
   const tone=a.tone,d=tone==='dark',en={트렌드:'TREND',가이드:'GUIDE',그루밍:'GROOMING',인터뷰:'INTERVIEW'}[a.cat],fs=Math.min(112,640/en.length);
   return svg('0 0 800 600',bgOf(800,600,tone)+`<rect x="18" y="18" width="764" height="564" fill="none" stroke="${inkOf(tone)}" stroke-opacity=".35"/>`+figure(a.hair,tone,590,270,1)+`<text x="40" y="488" font-family="Bodoni Moda,serif" font-style="italic" font-size="${fs}" fill="${d?'#f1ede4':'#111'}" opacity=".92">${en}</text>`,a.title+' 커버 일러스트');
 }
