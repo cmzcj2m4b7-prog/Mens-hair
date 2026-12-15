@@ -1,0 +1,52 @@
+# MEN'S HAIR product brief
+
+## Brand and purpose
+
+Brand line: **Find Your Own Style.**
+
+MEN'S HAIR is a premium, minimal men's-hair platform, initially focused on Seoul and Gyeonggi. It should help visitors explore hairstyles, find real men's salons and designers, learn grooming and hair-care information, and discover products. It should grow from the existing HTML site in small, useful phases.
+
+## Audience
+
+- Men looking for a new style, salon, stylist, product, or hair-care advice.
+- Men's salon operators seeking an accurate listing and promotion.
+- Begin with Seoul and Gyeonggi; do not imply nationwide coverage before it exists.
+
+## Product areas
+
+- **HOME:** brand introduction, popular styles, approved salon recommendations, popular products, latest magazine, and clear paths to each area.
+- **STYLE:** explore styles such as parting perm, down perm, Ivy League, see-through perm, leaf cut, crop cut, and others. Details can include real photos, description, traits, and care guidance.
+- **SALON:** region search, salon information, price list, designers, real shop photos, address/location, phone, and hours. Begin with discovery; reservations may come later.
+- **PRODUCT:** shampoo, treatment, curl cream, oil, wax, spray, and scalp care, with descriptions, usage guidance, and purchase links.
+- **MAGAZINE:** trends, styling/care, coloring, perms, scalp care, interviews, and relevant news.
+- **MY PAGE:** later phase for sign-up/login, saved styles/salons/products, and settings.
+- **Salon management:** later phase for owners to update their shop, prices, designers, photos, and notices.
+- **Site administration:** later phase for member, salon approval, editorial, product, advertising, reports, and inquiries management.
+
+## Truth and listing policy
+
+- Never invent salons, designers, shop addresses, prices, phone numbers, photos, reviews, approvals, or advertising.
+- Only salons approved by the site operator may appear in public listings or recommendations.
+- Paid placement must be clearly backed by an actual promotion agreement; never fill ad space with invented sponsors.
+- If no approved salons exist, show no recommendation cards and display: “현재 등록된 미용실이 없습니다. 새로운 미용실이 등록되면 이곳에서 확인할 수 있습니다.”
+- Salon applications should collect the shop name, contact person, phone, address, description, and inquiry, then remain hidden until an operator approves them.
+- Treat existing seed/demo salon records as placeholders, not real businesses. Do not present them as genuine listings.
+
+## Design and technology
+
+- Premium, minimal editorial feel; black, white, ivory, and charcoal; clear modern typography.
+- High-quality, authentic hairstyle photography; responsive mobile and desktop layouts; avoid unnecessary decoration.
+- Existing site starts as a single HTML/CSS/JavaScript page. GitHub stores source; Supabase is intended for data, auth, and images; current public site uses GitHub Pages.
+- Do not add a framework or external dependency for a small UI improvement without a clear need.
+
+## Phased roadmap
+
+1. Basic home, style, salon, product, and magazine experiences.
+2. Connect Supabase data; introduce sign-in, persistence, and image uploads.
+3. Add favorites, search/filter, salon details, and My Page.
+4. Add salon-owner and site-admin workflows, including salon review/approval.
+5. Add salon advertising, affiliate products, banners, and paid placement with clear disclosure.
+
+## Autonomous-builder boundaries
+
+The scheduled builder currently may change `index.html` only. It must not pretend that later-phase auth, admin, booking, approval, advertising, or payment features already work. Prefer small reversible UI improvements and accurately represent existing capabilities and data.
