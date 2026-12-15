@@ -1,682 +1,484 @@
-<meta charset="utf-8">
-<title>MEN'S HAIR</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="남성 헤어스타일, 서울·경기 미용실, 헤어 제품, 매거진을 한곳에 모은 남성 전문 헤어 플랫폼 웹사이트 샘플입니다. 스타일 둘러보기, 지역별 미용실 검색, 제품 카테고리, 매거진 기사를 오가며 볼 수 있습니다. 검정, 아이보리, 차콜 색상의 미니멀한 패션 매거진 분위기입니다. 헤어 살롱 예약 플랫폼이나 남성 그루밍 매거진과 비슷합니다.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
-<style>
-/* Layout: 매거진형 단일 컬럼 흐름. 모바일은 큰 이미지 카드와 가로 레일, 960px 이상은 5열 그리드와 상단 내비게이션.
-   모든 모서리는 직각, 구분은 1px 라인과 여백으로만 처리. */
-:root{
-  --bg:#f1ede4; --bg2:#e6e1d5; --fg:#121212; --mute:#5a5953; --line:#cbc5b7;
-  --ink:#121212; --ink-fg:#f1ede4; --char:#2b2b2b;
-  --foot:#151515; --foot-fg:#e9e4d9; --foot-mute:#8f8c84;
-  --f-disp:'Bodoni Moda','Noto Serif KR','Times New Roman',serif;
-  --f-body:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-  --f-util:'Jost','Noto Sans KR',system-ui,sans-serif;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f0f0f; --bg2:#1a1a1a; --fg:#ece7dc; --mute:#a09d94; --line:#313131;
-  --ink:#ece7dc; --ink-fg:#0f0f0f; --foot:#1b1b1b; color-scheme:dark;}}
-:root[data-theme="dark"]{
-  --bg:#0f0f0f; --bg2:#1a1a1a; --fg:#ece7dc; --mute:#a09d94; --line:#313131;
-  --ink:#ece7dc; --ink-fg:#0f0f0f; --foot:#1b1b1b; color-scheme:dark;}
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f3f3">
+  <meta name="description" content="모바일 신분증과 디지털 증명을 한곳에서 확인하는 데모 화면입니다.">
+  <title>MY ID — 디지털 지갑</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f2f2f2;
+      --surface: #fff;
+      --text: #171719;
+      --muted: #929296;
+      --line: #e7e7e9;
+      --accent: #5549df;
+      --brand: #3832b9;
+      --danger: #ed4255;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
 
-*{box-sizing:border-box}
-html{scroll-behavior:auto}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:inherit;border-radius:0}
-button{cursor:pointer}
-h1,h2,h3,p,ul,ol,dl{margin:0}
-ul,ol{padding:0;list-style:none}
-:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-main:focus{outline:none}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body { background: var(--page); color: var(--text); }
+    button, input { color: inherit; font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #766ef1; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .app { position: relative; width: min(100%, 480px); min-height: 100vh; min-height: 100dvh; margin: 0 auto; overflow: hidden; background: var(--page); }
 
-/* header */
-.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
-.logo{font-family:var(--f-disp);font-weight:600;font-size:17px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
-.logo i{font-weight:400}
-.nav{display:none}
-.hright{display:flex;align-items:center}
-.hbtn{width:44px;height:44px;display:grid;place-items:center;background:none;border:0}
-.hbtn svg{display:block}
-.menu{position:fixed;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 57px);background:var(--bg);z-index:15;overflow:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
-.menu a{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);font-family:var(--f-disp);font-size:32px;letter-spacing:.04em;line-height:1.2}
-.menu a small{font-family:var(--f-body);font-size:13px;color:var(--mute);letter-spacing:0}
-.menu a[aria-current="page"]{font-style:italic}
-@media(min-width:960px){
-  .nav{display:flex;gap:40px}
-  .nav a{font-family:var(--f-util);font-size:12px;letter-spacing:.24em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent}
-  .nav a:hover,.nav a[aria-current="page"]{border-color:var(--fg)}
-  .hbtn.mb{display:none}
-}
+    .top-safe-area { height: calc(69px + env(safe-area-inset-top)); background: var(--page); }
 
-/* type helpers */
-.eyebrow{font-family:var(--f-util);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
-.meta{font-family:var(--f-util);font-size:11px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
-.sm{font-size:13px;color:var(--mute);line-height:1.6}
-.pl-tx{font-family:var(--f-util);font-size:11px;letter-spacing:.3em}
+    .home { min-height: calc(100dvh - 69px - env(safe-area-inset-top)); padding: 15px 21px 110px; background: #f8f8f8; }
+    .topline { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; gap: 3px; align-items: center; color: white; }
+    .brand span { display: grid; width: 29px; height: 31px; place-items: center; border-radius: 3px; background: var(--brand); font-size: 21px; font-weight: 800; line-height: 1; }
+    .icon-button { display: grid; width: 44px; height: 44px; padding: 0; place-items: center; border: 0; background: transparent; }
+    .icon-button svg { width: 26px; height: 26px; }
+    .greeting { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: -13px 0 -5px; }
+    .greeting p { font-size: clamp(20px, 5vw, 25px); letter-spacing: -.055em; white-space: nowrap; }
+    .greeting strong { font-weight: 750; }
+    .greeting span { color: #747478; }
+    .history { flex: 0 0 auto; padding: 0; border: 0; background: none; font-size: 16px; font-weight: 600; letter-spacing: -.04em; }
+    .history b { padding-left: 3px; font-size: 22px; font-weight: 400; vertical-align: -1px; }
 
-/* hero */
-.hero-img{position:relative;background:#161616;color:#f1ede4;aspect-ratio:4/5;overflow:hidden}
-.hero-img svg{position:absolute;inset:0;width:100%;height:100%}
-.hp-w{display:none}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.88),rgba(10,10,10,0) 58%)}
-.hero-copy{position:absolute;left:0;right:0;bottom:0;padding-bottom:52px}
-.hero-copy .eyebrow{color:rgba(241,237,228,.72)}
-.hero h1{font-family:var(--f-disp);font-weight:500;font-size:clamp(46px,13vw,124px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase;margin:10px 0 14px}
-.hero .lede{max-width:34ch;font-size:14px;color:rgba(241,237,228,.84)}
-@media(min-width:960px){
-  .hero-img{aspect-ratio:2/1;max-height:640px}
-  .hp-p{display:none}.hp-w{display:block}
-  .hero-shade{background:linear-gradient(to right,rgba(10,10,10,.9),rgba(10,10,10,0) 62%)}
-  .hero-copy{top:0;display:flex;align-items:center;padding-bottom:28px}
-  .hero-copy .wrap{width:100%}
-  .hero .lede{font-size:15px}
-}
-.search{position:relative;z-index:3;margin-top:-28px;display:flex;background:var(--bg);border:1px solid var(--fg);max-width:720px}
-.search input{flex:1;min-width:0;height:56px;border:0;background:transparent;padding:0 14px;font-size:16px}
-.search input:focus-visible{outline-offset:-3px}
-.search button{border:0;background:var(--ink);color:var(--ink-fg);padding:0 24px;font-family:var(--f-util);font-size:13px;letter-spacing:.2em}
-.sugg{position:absolute;left:-1px;right:-1px;top:100%;background:var(--bg);border:1px solid var(--fg);border-top:0;max-height:60vh;overflow:auto}
-.sugg a{display:flex;justify-content:space-between;gap:12px;padding:13px 14px;border-top:1px solid var(--line)}
-.sugg a:hover,.sugg a:focus-visible{background:var(--bg2)}
-.sugg small{color:var(--mute);white-space:nowrap}
-.pop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:14px}
-.pop .eyebrow{margin-right:4px}
+    .services { display: grid; gap: 15px; }
+    .service {
+      display: flex;
+      width: 100%;
+      min-height: 107px;
+      align-items: center;
+      gap: 20px;
+      padding: 19px 18px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface);
+      text-align: left;
+      box-shadow: 0 1px 2px #10101808;
+    }
+    .service-icon { display: grid; flex: 0 0 46px; width: 46px; height: 46px; place-items: center; color: #16161a; }
+    .service-icon svg { width: 38px; height: 38px; }
+    .service-copy { min-width: 0; }
+    .service-title { display: block; font-size: 19px; font-weight: 750; letter-spacing: -.06em; }
+    .service-note { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; letter-spacing: -.045em; line-height: 1.4; }
+    .service-side { margin-left: auto; align-self: flex-start; color: #a9a2a3; font-size: 13px; white-space: nowrap; }
+    .service:active { background: #fbfbfd; }
 
-/* sections */
-.sec{padding-block:56px}
-.sec+.sec{padding-top:8px}
-.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
-.sec-h h2{font-family:var(--f-disp);font-weight:500;font-size:clamp(26px,6vw,38px);line-height:1.2;margin-top:4px}
-.more{font-family:var(--f-util);font-size:12px;letter-spacing:.18em;border-bottom:1px solid var(--fg);padding-bottom:2px;white-space:nowrap}
-.rail-ctl{display:flex;gap:6px}
-.rail-ctl button{width:40px;height:40px;border:1px solid var(--line);background:none}
-.sec-r{display:flex;align-items:center;gap:16px}
-@media(min-width:960px){.rail-ctl{display:none}}
+    .bottom-nav {
+      position: fixed;
+      z-index: 3;
+      right: 0;
+      bottom: 0;
+      left: 50%;
+      display: grid;
+      width: min(100%, 480px);
+      height: calc(92px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(3, 1fr);
+      padding: 9px 5px calc(17px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      border-top: 1px solid #e8e8ea;
+      background: #fff;
+    }
+    .nav-item { display: grid; justify-items: center; gap: 4px; padding: 0; border: 0; background: none; color: #9c9ca0; font-size: 13px; font-weight: 650; }
+    .nav-item svg { width: 25px; height: 25px; }
+    .nav-item.active { color: var(--text); }
+    .nav-item .benefit-mark { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: #b9b9bd; color: #fff; font-family: Georgia, serif; font-size: 13px; }
+    .home-indicator { position: fixed; z-index: 5; bottom: max(6px, env(safe-area-inset-bottom)); left: 50%; width: 108px; height: 4px; border-radius: 99px; background: #171719; transform: translateX(-50%); pointer-events: none; }
 
-/* cards */
-.g{display:grid;gap:30px 16px;grid-template-columns:repeat(var(--cm,1),minmax(0,1fr))}
-@media(min-width:640px){.g{grid-template-columns:repeat(var(--ct,2),minmax(0,1fr))}}
-@media(min-width:960px){.g{grid-template-columns:repeat(var(--cd,3),minmax(0,1fr));gap:36px 20px}}
-.card{display:block;min-width:0}
-.ph{position:relative;overflow:hidden;background:#222}
-.ph svg{display:block;width:100%;height:100%}
-.r45{aspect-ratio:4/5}.r43{aspect-ratio:4/3}.r11{aspect-ratio:1}.r169{aspect-ratio:16/9}
-.card .ph svg{transition:transform .7s ease}
-.card:hover .ph svg{transform:scale(1.035)}
-@media(prefers-reduced-motion:reduce){.card .ph svg{transition:none}.card:hover .ph svg{transform:none}}
-.card-b{padding-top:12px;display:grid;gap:2px}
-.card h3{font-family:var(--f-disp);font-weight:600;font-size:18px;line-height:1.35}
-.card .en{font-family:var(--f-util);font-style:italic;font-size:13px;color:var(--mute);letter-spacing:.04em}
-.price{font-family:var(--f-util);font-size:14px;letter-spacing:.04em;margin-top:4px;font-variant-numeric:tabular-nums}
-.price span{color:var(--mute);font-size:12px;margin-left:6px}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:66%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0}
-.rail::-webkit-scrollbar{display:none}
-.rail>*{scroll-snap-align:start;min-width:0}
-@media(min-width:640px){.rail{grid-auto-columns:34%}}
-@media(min-width:960px){.rail{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;gap:20px}}
-.rk{font-family:var(--f-util);font-size:11px;letter-spacing:.24em;color:var(--mute)}
-.ser{font-family:var(--f-disp);font-weight:600;line-height:1.35}
-.pagehead .search{margin-top:22px}
+    .overlay { position: fixed; z-index: 10; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; background: #0007; }
+    .settings {
+      display: flex;
+      width: min(100%, 440px);
+      max-height: min(84dvh, 900px);
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 25px;
+      background: #fff;
+      box-shadow: 0 18px 70px #0002;
+      transform: translateY(46px);
+    }
+    .settings-head { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; padding: 19px 22px 10px; }
+    .settings-head h1 { margin: 0; font-size: 21px; letter-spacing: -.06em; }
+    .settings-scroll { overflow: auto; padding: 0 22px 22px; overscroll-behavior: contain; }
+    .settings-form { display: grid; gap: 13px; }
+    .field { display: grid; gap: 8px; min-width: 0; font-size: 14px; font-weight: 700; letter-spacing: -.04em; }
+    .field input, .field .read-value {
+      width: 100%;
+      min-height: 50px;
+      padding: 0 15px;
+      border: 1.5px solid #dfe0e4;
+      border-radius: 15px;
+      background: white;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .field .read-value { display: flex; align-items: center; }
+    .field input::placeholder { color: #a5a5a9; }
+    .two-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .profile-placeholder { display: grid; width: 78px; height: 94px; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: #f5f5f7; color: #a4a4ab; }
+    .profile-placeholder svg { width: 42px; height: 42px; }
+    .privacy-note { margin: 2px 0 0; color: #77777c; font-size: 13px; line-height: 1.5; }
+    .settings-actions { display: grid; grid-template-columns: 1fr; gap: 12px; padding-top: 4px; }
+    .action { min-height: 53px; border: 1.5px solid #dfe0e4; border-radius: 15px; background: white; font-size: 17px; font-weight: 750; letter-spacing: -.04em; }
+    .action.primary { border-color: #171719; background: #171719; color: white; }
 
-/* chips, filters */
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:none;padding:8px 14px;font-size:13px;line-height:1.4;display:inline-block}
-.chip:hover{border-color:var(--fg)}
-.chip[aria-pressed="true"],.chip[aria-current="page"]{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
-.filters{display:grid;gap:12px;padding-block:22px}
-.fld{display:grid;gap:4px;font-size:12px;color:var(--mute);min-width:0}
-.fld select,.fld input{height:46px;width:100%;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;color:var(--fg)}
-.seg{display:flex}
-.seg button{flex:1;height:46px;border:1px solid var(--line);background:none;margin-left:-1px;font-size:14px}
-.seg button:first-child{margin-left:0}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
-@media(min-width:960px){.filters{grid-template-columns:260px 190px 190px 1fr;align-items:end}}
-.count{font-size:13px;color:var(--mute);padding-bottom:16px}
+    .full-screen {
+      position: fixed;
+      z-index: 8;
+      inset: calc(69px + env(safe-area-inset-top)) 0 0;
+      display: flex;
+      flex-direction: column;
+      background: white;
+    }
+    .full-head { display: flex; flex: 0 0 auto; height: 70px; align-items: center; justify-content: center; padding: 0 18px; }
+    .full-head .brand span { width: 27px; height: 30px; background: var(--brand); font-size: 20px; }
+    .close-full { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 16px; width: 42px; height: 42px; border: 0; background: none; font-size: 36px; font-weight: 300; line-height: 1; }
+    .pin-main { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 0; padding: clamp(70px, 15vh, 148px) 18px 8px; text-align: center; }
+    .pin-title { max-width: 320px; margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -.075em; line-height: 1.35; }
+    .pin-dots { display: flex; gap: 14px; margin: 24px 0 0; }
+    .pin-dot { width: 17px; height: 17px; border: 2px solid #aaaab0; border-radius: 50%; background: transparent; }
+    .pin-dot.filled { border-color: var(--accent); background: var(--accent); }
+    .qr-button { display: flex; min-width: 194px; min-height: 65px; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(55px, 14vh, 138px); border: 2px solid #dedee1; border-radius: 24px; background: white; font-size: 21px; font-weight: 750; letter-spacing: -.06em; }
+    .qr-button svg { width: 30px; height: 30px; }
+    .pin-disclaimer { margin: auto 0 0; padding-top: 15px; color: #858589; font-size: 13px; text-align: center; }
+    .keypad { display: grid; flex: 0 0 auto; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 7px 5px calc(9px + env(safe-area-inset-bottom)); background: #dedee0; }
+    .key { display: grid; min-height: clamp(54px, 6.6vh, 72px); place-items: center; border: 0; border-radius: 8px; background: #fff; font-size: 25px; font-weight: 550; }
+    .key.blank { background: transparent; }
+    .key.delete, .key.submit { grid-column: span 2; }
+    .key.delete { color: #73737a; font-size: 21px; }
+    .key.submit { background: #ee4055; color: white; font-size: 18px; font-weight: 750; }
+    .toast { position: fixed; z-index: 30; right: 20px; bottom: calc(94px + env(safe-area-inset-bottom)); left: 20px; width: fit-content; max-width: min(400px, calc(100% - 40px)); margin: 0 auto; padding: 12px 17px; border-radius: 12px; background: #26262a; color: #fff; font-size: 14px; text-align: center; box-shadow: 0 4px 18px #0002; }
 
-/* inner pages */
-.pagehead{padding-block:44px 26px;border-bottom:1px solid var(--line)}
-.pagehead h1{font-family:var(--f-disp);font-weight:500;font-size:clamp(40px,11vw,84px);line-height:1;letter-spacing:.02em;margin:8px 0 12px}
-.pagehead .lede{max-width:46ch;color:var(--mute)}
-.crumb{font-family:var(--f-util);font-size:11px;letter-spacing:.2em;color:var(--mute);padding-block:20px 0;text-transform:uppercase}
-.crumb a{border-bottom:1px solid var(--line)}
-.detail{display:grid;gap:28px;padding-block:20px 8px}
-@media(min-width:960px){.detail{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}}
-.detail h1{font-family:var(--f-disp);font-weight:500;font-size:clamp(34px,8vw,60px);line-height:1.1;margin:8px 0 4px}
-.detail .en{font-family:var(--f-util);font-style:italic;letter-spacing:.06em;color:var(--mute)}
-.detail .tag{font-size:17px;margin:14px 0 22px;font-family:var(--f-disp)}
-.facts{display:grid;grid-template-columns:auto 1fr;column-gap:22px;margin:0}
-.facts dt,.facts dd{margin:0;padding:12px 0;border-top:1px solid var(--line)}
-.facts dt{color:var(--mute);font-size:13px}
-.blk{padding-block:40px 8px}
-.blk h2{font-family:var(--f-disp);font-weight:500;font-size:24px;margin-bottom:16px}
-.blk p+p{margin-top:12px}
-.two{display:grid;gap:8px 56px}
-@media(min-width:960px){.two{grid-template-columns:1fr 1fr}}
-.steps{counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;padding:14px 0;border-top:1px solid var(--line)}
-.steps li::before{content:counter(s);font-family:var(--f-disp);font-size:22px;line-height:1.3}
-.asks li{padding:14px 0 14px 18px;border-top:1px solid var(--line);position:relative}
-.asks li::before{content:"";position:absolute;left:0;top:26px;width:8px;height:1px;background:var(--fg)}
-.ptable{width:100%;border-collapse:collapse}
-.ptable td{padding:14px 0;border-top:1px solid var(--line)}
-.ptable td:last-child{text-align:right;font-family:var(--f-util);font-variant-numeric:tabular-nums;white-space:nowrap}
-.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.gal .ph:first-child{grid-column:1/-1}
-.dz{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.mono{width:64px;height:64px;background:var(--char);color:#f1ede4;display:grid;place-items:center;font-family:var(--f-disp);font-size:24px}
-.dz h3{font-family:var(--f-disp);font-size:17px}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 28px;border:1px solid var(--ink);background:var(--ink);color:var(--ink-fg);font-family:var(--f-util);font-size:13px;letter-spacing:.2em}
-.btn.ghost{background:none;color:var(--fg)}
-.cta{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
-.ai-consult{max-width:760px;margin:0 auto}
-.ai-consult textarea{display:block;width:100%;min-height:180px;border:1px solid var(--line);background:var(--bg);padding:14px;font:inherit;resize:vertical}
-.ai-answer{margin-top:32px;padding:24px;border:1px solid var(--line);white-space:pre-wrap}
-.ai-answer h2{font-family:var(--f-disp);font-size:20px;margin-bottom:12px}
-.ai-consult button:disabled{opacity:.55;cursor:wait}
-.specs{display:grid;gap:4px;margin-top:8px}
-.sp{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);gap:8px}
-.meter{display:inline-flex;gap:3px}
-.meter i{width:13px;height:5px;background:var(--line)}
-.meter i.on{background:var(--fg)}
+    .qr-panel { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+    .qr-art { display: grid; width: 190px; height: 190px; margin: 25px auto; place-items: center; border: 10px solid #f5f5f7; border-radius: 12px; color: var(--brand); }
+    .qr-art svg { width: 152px; height: 152px; }
+    .qr-panel h1 { margin: 0; font-size: 24px; letter-spacing: -.06em; }
+    .qr-panel p { margin: 10px 0 0; color: #828287; font-size: 15px; }
+    .qr-panel .demo-pattern { width: min(68vw, 270px); aspect-ratio: 1; }
+    .demo-pattern {
+      --pattern-ink: #3832b9;
+      position: relative;
+      display: grid;
+      overflow: hidden;
+      place-items: center;
+      border: 8px solid white;
+      border-radius: 14px;
+      background-color: #f4f4f8;
+      background-image: repeating-linear-gradient(0deg, transparent 0 7px, var(--pattern-ink) 7px 12px, transparent 12px 17px), repeating-linear-gradient(90deg, transparent 0 9px, var(--pattern-ink) 9px 14px, transparent 14px 19px);
+      box-shadow: 0 2px 10px #17171918;
+    }
+    .demo-pattern::after { padding: 8px 13px; border: 2px solid var(--pattern-ink); background: #fff; color: var(--pattern-ink); content: "DEMO"; font-size: 20px; font-weight: 850; letter-spacing: .12em; }
+    .id-screen { background: #f4f5f8; }
+    .id-head { display: grid; flex: 0 0 66px; grid-template-columns: 48px 1fr 48px; align-items: center; padding: 0 14px; background: white; }
+    .id-head h1 { margin: 0; text-align: center; font-size: 22px; letter-spacing: -.07em; }
+    .id-head button { display: grid; width: 42px; height: 42px; place-items: center; border: 0; border-radius: 50%; background: transparent; }
+    .id-head svg { width: 27px; height: 27px; }
+    .id-tabs { display: grid; flex: 0 0 52px; grid-template-columns: repeat(3, 1fr); align-items: stretch; background: white; }
+    .id-tabs button { position: relative; border: 0; background: transparent; color: #85858b; font-size: 14px; font-weight: 700; }
+    .id-tabs button[aria-current="page"] { color: var(--text); }
+    .id-tabs button[aria-current="page"]::after { position: absolute; right: 12px; bottom: 0; left: 12px; height: 3px; border-radius: 4px; background: #171719; content: ""; }
+    .id-main { flex: 1; overflow: auto; padding: 14px 16px 26px; overscroll-behavior: contain; }
+    .ticker { overflow: hidden; height: 29px; border-radius: 22px 22px 0 0; background: #315bbd; color: white; white-space: nowrap; }
+    .ticker-track { display: flex; width: max-content; height: 100%; align-items: center; animation: ticker-scroll 18s linear infinite; }
+    .ticker-track span { padding-right: 36px; font-size: 12px; font-weight: 700; }
+    @keyframes ticker-scroll { to { transform: translateX(-50%); } }
+    .id-card { overflow: hidden; border-radius: 22px; background: white; box-shadow: 0 12px 30px #2222; }
+    .id-card-body { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px 13px 10px; background: radial-gradient(ellipse at 10% 12%,#eef1fb 0,transparent 45%),radial-gradient(ellipse at 88% 82%,#f8f0e9 0,transparent 45%),repeating-linear-gradient(35deg,#f8f8fa 0 10px,#f2f3f8 10px 11px); }
+    .id-person { min-width: 0; }
+    .id-photo { display: grid; width: 100%; aspect-ratio: 4/5; place-items: center; border: 5px solid white; background: linear-gradient(145deg,#e3e5e9,#f7f7f8); color: #a3a5ab; }
+    .id-photo svg { width: 42%; max-width: 78px; }
+    .id-label { margin: 12px 0 4px; color: #7e8087; font-size: 11px; }
+    .id-person h2 { margin: 0; font-size: 21px; letter-spacing: -.06em; }
+    .id-person p:last-child { margin: 10px 0 0; color: #71737a; font-size: 12px; line-height: 1.5; }
+    .id-code-area { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 9px; }
+    .id-code-area .demo-pattern { width: 100%; max-width: 160px; aspect-ratio: 1; border-width: 5px; border-radius: 8px; }
+    .id-code-area .demo-pattern::after { padding: 5px 7px; font-size: 14px; }
+    .countdown { margin: 0; color: #70727a; font-size: 12px; font-weight: 650; }
+    .countdown strong { color: #4667ca; font-size: 16px; }
+    .id-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+    .demo-label { color: #6f7179; font-size: 11px; font-weight: 700; }
+    .code-open { padding: 7px 0 7px 10px; border: 0; background: none; font-size: 13px; font-weight: 750; white-space: nowrap; }
+    .id-card-more { width: 100%; min-height: 60px; border: 0; border-top: 1px solid #eeeef0; background: #fafafa; font-size: 17px; font-weight: 750; }
+    .id-secondary { margin-top: 18px; }
+    .id-secondary button { width: 100%; min-height: 68px; border: 0; border-radius: 15px 15px 0 0; background: #202024; color: #fff; font-size: 17px; font-weight: 750; }
+    .id-links { display: grid; grid-template-columns: repeat(3, 1fr); background: white; }
+    .id-links button { min-height: 53px; border: 1px solid #eeeef0; background: white; color: var(--text); font-size: 13px; font-weight: 650; }
+    .barcode-pattern { width: min(78vw, 310px); height: 105px; border: 6px solid white; background: repeating-linear-gradient(90deg,#171719 0 3px,white 3px 6px,#171719 6px 8px,white 8px 13px,#171719 13px 18px,white 18px 21px); }
+    @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
-/* magazine */
-.feat{display:grid;gap:22px}
-@media(min-width:960px){.feat{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px}}
-.feat h3{font-family:var(--f-disp);font-weight:600;font-size:clamp(22px,5vw,30px);line-height:1.35;margin:6px 0}
-.row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
-.row h3{font-size:16px;margin:2px 0}
-.article{max-width:720px;margin:0 auto}
-.article h1{font-family:var(--f-disp);font-weight:500;font-size:clamp(30px,7vw,48px);line-height:1.25;margin:10px 0 14px;text-wrap:balance}
-.article .dek{font-size:17px;color:var(--mute);margin-bottom:24px}
-.art-body p{font-size:16px;line-height:1.95;margin:0 0 1.3em}
-.art-top{padding-block:12px 28px}
+    @media (min-width: 700px) {
+      body { display: grid; min-height: 100vh; place-items: center; padding: 20px 0; background: #e5e5e7; }
+      .app { min-height: min(960px, calc(100vh - 40px)); border-radius: 27px; box-shadow: 0 12px 55px #0001; }
+      .home { min-height: min(926px, calc(100vh - 109px)); }
+      .bottom-nav { position: absolute; bottom: 0; left: 0; transform: none; }
+      .home-indicator { position: absolute; bottom: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-safe-area" aria-hidden="true"></div>
 
-/* empty / toast / footer */
-.empty{padding:56px 0;text-align:center;color:var(--mute)}
-.empty .chips{justify-content:center;margin-top:16px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--ink-fg);padding:12px 18px;z-index:50;font-size:14px;max-width:calc(100% - 32px);text-align:center}
-.foot{background:var(--foot);color:var(--foot-fg);margin-top:64px}
-.foot .wrap{display:grid;gap:32px;padding-block:48px 36px}
-.foot .logo{font-size:20px}
-.foot p{color:var(--foot-mute);font-size:13px}
-.foot h4{margin:0 0 10px;font-family:var(--f-util);font-weight:400;font-size:11px;letter-spacing:.26em;color:var(--foot-mute)}
-.foot li a{display:block;padding:5px 0;font-family:var(--f-util);font-size:13px;letter-spacing:.16em}
-@media(min-width:960px){.foot .wrap{grid-template-columns:1.4fr 1fr 1fr}}
-.foot .legal{border-top:1px solid #333;padding-top:20px;grid-column:1/-1}
-</style>
+    <main class="home" id="home">
+      <header class="topline">
+        <a class="brand" href="#" aria-label="MY ID 홈"><span>M</span><span>Y</span><span>I</span><span>D</span></a>
+        <button class="icon-button" id="settingsOpen" aria-label="설정 열기">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.5 3.5h5l.8 3.1a10 10 0 0 1 2.2.9l2.8-1.6 3.5 3.5-1.6 2.8a10 10 0 0 1 .9 2.2l3.1.8v5l-3.1.8a10 10 0 0 1-.9 2.2l1.6 2.8-3.5 3.5-2.8-1.6a10 10 0 0 1-2.2.9l-.8 3.1h-5l-.8-3.1a10 10 0 0 1-2.2-.9l-2.8 1.6-3.5-3.5 1.6-2.8a10 10 0 0 1-.9-2.2l-3.1-.8v-5l3.1-.8a10 10 0 0 1 .9-2.2L4.2 9.4l3.5-3.5 2.8 1.6a10 10 0 0 1 2.2-.9z" transform="translate(1 0) scale(.93)"/><circle cx="16" cy="16" r="4"/></svg>
+        </button>
+      </header>
+      <div class="greeting">
+        <p><strong>안녕하세요.</strong> <span>반가워요</span></p>
+        <button class="history" data-message="인증 내역은 데모에서 제공되지 않습니다.">인증 내역 <b>›</b></button>
+      </div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<linearGradient id="bgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3b3b"/><stop offset="1" stop-color="#171717"/></linearGradient>
-<linearGradient id="bgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3ded2"/><stop offset="1" stop-color="#c3bdae"/></linearGradient>
-<linearGradient id="skinD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4ded1"/><stop offset="1" stop-color="#a39c8e"/></linearGradient>
-<linearGradient id="skinL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#aaa396"/><stop offset="1" stop-color="#777165"/></linearGradient>
-<linearGradient id="hairG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1d1d"/><stop offset="1" stop-color="#050505"/></linearGradient>
-<radialGradient id="spot" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
-<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
-</defs></svg>
+      <section class="services" aria-label="디지털 인증 서비스">
+        <button class="service" id="pinOpen">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H8a4 4 0 0 0-4 4v4m32-8h4a4 4 0 0 1 4 4v4M4 35v4a4 4 0 0 0 4 4h4m32-8v4a4 4 0 0 1-4 4h-4"/><path d="M5 24h38" stroke="#6758eb"/></svg></span>
+          <span class="service-copy"><span class="service-title">QR 확인 미리보기</span><span class="service-note">인증 기능이 연결되지 않은 데모 화면입니다.</span></span>
+        </button>
+        <button class="service" data-message="인증서 관리 기능은 데모 화면입니다.">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 41 10v12c0 11-7 18-17 23C14 40 7 33 7 22V10z"/><path d="m16 24 6 6 11-13" stroke="#6758eb"/></svg></span>
+          <span class="service-copy"><span class="service-title">인증서 관리</span><span class="service-note">디지털 인증서를 안전하게 관리하세요.</span></span><span class="service-side">준비 중</span>
+        </button>
+        <button class="service" id="idOpen">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><rect x="7" y="5" width="34" height="38" rx="6"/><circle cx="24" cy="18" r="5" stroke="#6758eb"/><path d="M15 34c1-5 4-8 9-8s8 3 9 8" stroke="#6758eb"/></svg></span>
+          <span class="service-copy"><span class="service-title">모바일 신분증</span><span class="service-note">신분 정보를 편리하게 확인하세요.</span></span>
+        </button>
+        <button class="service" data-message="디지털 지갑은 데모 화면입니다.">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14.5 34 8a3 3 0 0 1 4 3v4"/><rect x="6" y="15" width="36" height="28" rx="4"/><path d="M32 24h10v9H32a4.5 4.5 0 0 1 0-9Z"/><circle cx="34" cy="28.5" r="1" fill="#6758eb" stroke="none"/></svg></span>
+          <span class="service-copy"><span class="service-title">디지털 지갑</span><span class="service-note">증명서와 자격 정보를 한곳에 보관하세요.</span></span>
+        </button>
+      </section>
+    </main>
 
-<header class="hdr">
-  <div class="wrap">
-    <a class="logo" href="#home" aria-label="MEN'S HAIR 홈">MEN’S <i>HAIR</i></a>
-    <nav class="nav" id="nav" aria-label="주 메뉴"></nav>
-    <div class="hright">
-      <a class="hbtn" href="#search" aria-label="검색"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></a>
-      <button class="hbtn mb" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><svg width="22" height="14" viewBox="0 0 22 14" stroke="currentColor" stroke-width="1.4"><path d="M0 1h22M0 13h22"/></svg></button>
-    </div>
+    <nav class="bottom-nav" aria-label="하단 메뉴">
+      <button class="nav-item active" aria-current="page" data-message="홈 화면입니다.">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 13 11-9 11 9v11h-8v-7h-6v7H3z"/></svg><span>홈</span>
+      </button>
+      <button class="nav-item" data-message="혜택 메뉴는 데모 화면입니다."><span class="benefit-mark">W</span><span>혜택</span></button>
+      <button class="nav-item" data-message="전체 메뉴는 데모 화면입니다.">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h20M4 14h20M4 21h20"/></svg><span>전체</span>
+      </button>
+    </nav>
+    <div class="home-indicator" aria-hidden="true"></div>
   </div>
-</header>
-<div class="menu" id="menu" hidden><div class="wrap" id="menuList"></div></div>
-<main id="app" tabindex="-1"></main>
-<div class="toast" id="toast" role="status" hidden></div>
 
-<script>
-/* =====================================================================
-   DATA LAYER  (Supabase 연결 지점)
-   지금은 아래 SAMPLE 배열을 사용합니다. Supabase를 붙일 때는 `api` 객체의 함수만
-   교체하면 화면 코드는 그대로 동작합니다. 필드 이름은 테이블 컬럼과 같게 맞춰 두었습니다.
-   권장 테이블: styles, salons(+prices, designers JSON 또는 별도 테이블), products, articles
-   예)  api.styles = async () => {
-          const { data, error } = await sb.from('styles').select('*').order('rank');
-          if (error) throw error; return data.map(withKey);
-        };
-   이미지는 각 행의 image_url 컬럼을 두고, 값이 있으면 <img>로, 없으면 아래 일러스트를 씁니다.
-   ===================================================================== */
-const STYLES=[
-{id:'ivy-league',rank:1,cat:'컷',name:'아이비리그컷',en:'Ivy League Cut',hair:'ivy',tone:'dark',tagline:'단정함의 기준이 되는 클래식 숏컷',length:'숏',time:'약 40분',care:'쉬움',price:'30,000 – 45,000원',face:'계란형 · 각진형 · 긴 얼굴형',tags:['숏컷','클래식','출근룩','단정'],
- desc:['옆과 뒤는 짧게 정리하고 윗머리는 2~4cm 남겨 옆으로 넘기는 클래식 스타일입니다. 이마가 드러나 인상이 깔끔하고 정장과 캐주얼 모두에 잘 어울립니다.','가르마 방향을 쉽게 바꿀 수 있어 처음 숏컷에 도전하는 분께도 부담이 적습니다. 3~4주에 한 번 옆선을 정리하면 모양이 유지됩니다.'],
- ask:['옆과 뒷머리는 짧게, 윗머리는 3cm 안팎으로 남겨 주세요.','평소 쓰는 가르마 방향으로 자연스럽게 잡아 주세요.','앞머리 끝은 가볍게 쳐서 이마선이 도드라지지 않게 해 주세요.'],
- steps:['젖은 머리를 가르마 반대 방향부터 드라이어로 말립니다.','왁스를 손바닥에 얇게 펴 바르고 뿌리부터 결을 따라 빗어 넘깁니다.','윗머리 끝만 손끝으로 잡아 질감을 살립니다.'],products:['matte-clay','light-oil']},
-{id:'leaf-cut',rank:2,cat:'컷',name:'리프컷',en:'Leaf Cut',hair:'leaf',tone:'light',tagline:'이마를 부드럽게 덮는 잎사귀 앞머리',length:'숏–미디엄',time:'약 50분',care:'보통',price:'35,000 – 50,000원',face:'각진형 · 긴 얼굴형',tags:['앞머리','내추럴','캐주얼','부드러운'],
- desc:['앞머리 끝을 잎사귀처럼 뾰족하게 잘라 이마 위로 자연스럽게 흘러내리게 하는 컷입니다. 각진 이마나 턱선을 부드럽게 보이게 합니다.','펌 없이도 결이 살아 있어 손질이 간단합니다. 앞머리 길이가 눈썹 위에서 변하기 쉬워 4주 안팎으로 다듬어 주세요.'],
- ask:['앞머리는 눈썹 위에서 끝나도록, 끝은 뾰족하게 층을 내 주세요.','옆머리는 귀를 살짝 덮는 길이로 남겨 주세요.','정수리는 너무 짧지 않게 볼륨을 남겨 주세요.'],
- steps:['앞머리를 아래로 내려 뿌리까지 충분히 말립니다.','가벼운 크림을 손끝에 덜어 앞머리 끝에만 바릅니다.','앞머리 몇 가닥을 비틀어 이마 위에 자연스러운 틈을 만듭니다.'],products:['curl-cream','light-oil']},
-{id:'see-through',rank:3,cat:'펌',name:'시스루펌',en:'See-through Perm',hair:'see',tone:'dark',tagline:'피부가 비쳐 보이는 가벼운 앞머리 펌',length:'미디엄',time:'약 2시간',care:'보통',price:'100,000 – 140,000원',face:'둥근형 · 각진형',tags:['펌','앞머리','가벼운','봄'],
- desc:['앞머리를 얇게 덜어 내고 약한 컬을 넣어 이마가 살짝 비치게 만드는 펌입니다. 머리가 무거워 보이는 분이나 답답한 인상을 풀고 싶은 분께 알맞습니다.','모량이 많으면 효과가 크고, 가는 모발은 컬이 빨리 풀릴 수 있어 상담에서 모질을 먼저 확인합니다. 유지 기간은 2~3개월입니다.'],
- ask:['앞머리는 눈썹 위로 얇게, 컬은 약하게 넣어 주세요.','이마가 너무 드러나지 않을 정도로 숱을 정리해 주세요.','옆머리는 컬 없이 가볍게 눌러 주세요.'],
- steps:['샴푸 후 앞머리에 물기를 남기고 타월 드라이합니다.','컬 크림을 소량 덜어 앞머리를 손으로 쥐어 컬을 살립니다.','드라이어 약풍으로 모양을 고정하고 오일을 끝에만 바릅니다.'],products:['curl-cream','wave-cream']},
-{id:'parting-perm',rank:4,cat:'펌',name:'가르마펌',en:'Parting Perm',hair:'part',tone:'light',tagline:'한쪽으로 넘겨 깔끔하게 정리되는 웨이브',length:'미디엄',time:'약 2시간 30분',care:'보통',price:'110,000 – 150,000원',face:'계란형 · 둥근형',tags:['펌','가르마','볼륨','클래식'],
- desc:['앞머리를 한쪽으로 넘기도록 방향을 잡고 윗머리에 웨이브를 넣는 펌입니다. 가르마가 처지지 않아 아침 손질이 짧아집니다.','가르마 위치는 6대4, 7대3처럼 비율로 정하는 것이 쉽습니다. 이마 모양과 평소 습관에 맞춰 위치를 잡아야 자연스럽습니다.'],
- ask:['6대4 가르마, 볼륨은 약하게 부탁드립니다.','귀 옆은 눌러 주고 윗머리에만 웨이브를 넣어 주세요.','정면과 측면 참고 사진을 함께 보여 주세요.'],
- steps:['젖은 상태에서 가르마를 먼저 나누고 그 방향으로 드라이합니다.','왁스나 로션을 손바닥에 펴 바르고 윗머리에 가볍게 바릅니다.','가르마 라인을 빗으로 정리하고 마무리 바람으로 고정합니다.'],products:['shine-pomade','matte-clay']},
-{id:'down-perm',rank:5,cat:'펌',name:'다운펌',en:'Down Perm',hair:'down',tone:'dark',tagline:'뜨는 옆머리를 눌러 주는 정돈 펌',length:'숏',time:'약 1시간',care:'쉬움',price:'45,000 – 70,000원',face:'둥근형 · 마름모형',tags:['펌','옆머리','정돈','관리쉬움'],
- desc:['옆머리와 뒷머리의 뜨는 부분을 약제로 눌러 차분하게 정리하는 시술입니다. 숏컷과 함께 받으면 실루엣이 한결 단정해집니다.','유지 기간은 모질에 따라 한 달 반에서 두 달입니다. 시술 후 하루 동안은 머리를 젖은 채로 두지 않는 것이 좋습니다.'],
- ask:['옆과 뒷머리 위주로 눌러 주세요.','윗머리 볼륨은 그대로 남겨 주세요.','두피가 예민한 편이라 약제를 순한 것으로 부탁드립니다.'],
- steps:['시술 다음 날부터 드라이는 위에서 아래로 바람을 보냅니다.','헤어 오일을 손바닥에 얇게 펴 옆머리를 쓸어내립니다.','윗머리만 왁스로 세워 대비를 줍니다.'],products:['light-oil','matte-clay']}
-];
-const SALONS=[];
-const CAT={wax:'왁스',curl:'컬크림',oil:'헤어오일',shampoo:'샴푸',scalp:'두피관리'};
-const PRODUCTS=[
-{id:'matte-clay',rank:1,cat:'wax',name:'매트 클레이 왁스',brand:'NOIR LAB',price:18000,volume:'80g',code:'MATTE CLAY',desc:'광택 없이 단단하게 고정되는 클레이 타입. 짧은 머리의 질감 연출에 알맞습니다.',specs:[['유지력',5],['광택',1]]},
-{id:'shine-pomade',rank:4,cat:'wax',name:'워터 포마드',brand:'IVORY STUDIO',price:22000,volume:'100g',code:'POMADE',desc:'물로 쉽게 씻기는 수성 포마드. 가르마 스타일에 윤기를 더합니다.',specs:[['유지력',4],['광택',5]]},
-{id:'curl-cream',rank:3,cat:'curl',name:'소프트 컬 크림',brand:'NOIR LAB',price:16000,volume:'150ml',code:'CURL CREAM',desc:'펌 컬을 촉촉하게 정리해 주는 가벼운 크림. 끈적임이 적습니다.',specs:[['컬 정의',4],['보습',3]]},
-{id:'wave-cream',rank:7,cat:'curl',name:'웨이브 에센스 크림',brand:'IVORY STUDIO',price:19000,volume:'120ml',code:'WAVE ESSENCE',desc:'시스루펌과 가르마펌의 결을 자연스럽게 살립니다.',specs:[['컬 정의',3],['보습',4]]},
-{id:'light-oil',rank:2,cat:'oil',name:'라이트 헤어 오일',brand:'CHARCOAL',price:24000,volume:'50ml',code:'LIGHT OIL',desc:'한두 방울이면 충분한 가벼운 오일. 마무리 윤기와 정전기 완화에 씁니다.',specs:[['윤기',4],['가벼움',5]]},
-{id:'argan-oil',rank:8,cat:'oil',name:'아르간 케어 오일',brand:'IVORY STUDIO',price:28000,volume:'80ml',code:'ARGAN OIL',desc:'건조한 모발을 위한 보습 오일. 샤워 후 타월 드라이한 머리에 바릅니다.',specs:[['윤기',5],['가벼움',3]]},
-{id:'daily-shampoo',rank:5,cat:'shampoo',name:'데일리 클렌징 샴푸',brand:'NOIR LAB',price:15000,volume:'400ml',code:'DAILY WASH',desc:'왁스와 유분을 말끔히 씻어내는 매일용 샴푸.',specs:[['세정력',4],['순함',3]]},
-{id:'volume-shampoo',rank:9,cat:'shampoo',name:'볼륨 업 샴푸',brand:'CHARCOAL',price:17000,volume:'400ml',code:'VOLUME UP',desc:'가늘고 힘없는 머리의 모근을 세워 주는 샴푸.',specs:[['세정력',3],['볼륨',4]]},
-{id:'scalp-tonic',rank:6,cat:'scalp',name:'쿨링 스칼프 토닉',brand:'NOIR LAB',price:21000,volume:'100ml',code:'SCALP TONIC',desc:'샴푸 후 두피에 뿌려 청량감을 주는 토닉.',specs:[['청량감',5],['진정',3]]},
-{id:'scalp-scrub',rank:10,cat:'scalp',name:'딥 스칼프 스크럽',brand:'IVORY STUDIO',price:23000,volume:'200ml',code:'SCALP SCRUB',desc:'주 1회 각질 관리용 스크럽. 입자가 부드러워 자극이 적습니다.',specs:[['각질 케어',4],['저자극',4]]}
-];
-const ARTICLES=[
-{id:'spring-2027-light-hair',cat:'트렌드',title:'2027 봄, 남자 헤어는 가벼워진다',dek:'무거운 볼륨 대신 가벼운 질감으로. 올봄 미용실에서 가장 많이 나올 키워드를 정리했습니다.',date:'2026.12.12',read:'5분',hair:'see',tone:'dark',styles:['see-through','leaf-cut'],products:['light-oil'],
- body:['다음 시즌 남성 헤어의 중심은 가벼움입니다. 이마를 살짝 덮는 시스루 앞머리와 옆선을 정돈한 실루엣이 함께 제안되고 있습니다.','볼륨을 크게 만들기보다 모근 쪽만 살리고 끝은 흩어지게 두는 방식이 늘고 있습니다. 그래서 컷의 층이 얼마나 정교한지가 완성도를 좌우합니다.','집에서는 드라이 단계가 전부입니다. 80% 정도 말린 뒤 가벼운 크림이나 오일을 소량만 쓰면 무게감 없이 모양이 유지됩니다.']},
-{id:'parting-perm-guide',cat:'가이드',title:'가르마펌 처음이라면, 미용실에서 이렇게 말하세요',dek:'길이, 가르마 위치, 볼륨 정도. 세 가지만 정해 가면 상담이 훨씬 쉬워집니다.',date:'2026.12.10',read:'4분',hair:'part',tone:'light',styles:['parting-perm'],products:['shine-pomade'],
- body:['가르마펌은 앞머리를 한쪽으로 넘겨 정리하는 펌입니다. 평소 가르마 방향과 이마 모양을 기준으로 위치를 잡아야 자연스럽습니다.','상담에서는 “6대4 가르마, 볼륨은 약하게”처럼 비율과 강도로 말하면 전달이 정확합니다. 참고 사진은 정면과 측면 두 장이면 충분합니다.','시술 후 2~3일은 강하게 묶거나 젖은 채로 자는 것을 피하세요. 첫 샴푸는 하루 이상 지난 뒤가 좋습니다.']},
-{id:'down-perm-care',cat:'그루밍',title:'다운펌 주기와 관리, 정확히 알려드립니다',dek:'옆머리가 뜨는 시점이 다시 받을 때입니다. 유지 기간을 늘리는 습관을 모았습니다.',date:'2026.12.08',read:'4분',hair:'down',tone:'dark',styles:['down-perm'],products:['light-oil','daily-shampoo'],
- body:['다운펌의 유지 기간은 모질에 따라 다르지만 보통 한 달 반에서 두 달 사이입니다. 옆머리가 다시 들뜨기 시작하면 재시술 시기입니다.','시술 직후에는 머리를 위로 쓸어 올리는 습관을 피하는 것이 좋습니다. 드라이할 때는 위에서 아래로 바람을 보내 결을 눌러 주세요.','두피가 예민하다면 시술 전 상담에서 꼭 알려 주세요. 약제 선택과 방치 시간이 달라질 수 있습니다.']},
-{id:'seongsu-designer-talk',cat:'인터뷰',title:'성수동 디자이너와 나눈 좋은 컷의 기준',dek:'컷은 꾸미기보다 설계에 가깝다는 이야기를 정리했습니다.',date:'2026.12.05',read:'6분',hair:'leaf',tone:'light',styles:['leaf-cut'],products:['curl-cream'],
- body:['성수동에서 남성 컷을 하는 디자이너는 좋은 컷의 시작을 두상 읽기라고 말합니다. 정수리 높이와 옆선의 각도를 먼저 보고 길이를 정한다는 설명입니다.','유행하는 사진을 가져와도 같은 결과가 나오지 않는 이유는 모량과 모질이 다르기 때문입니다. 그래서 사진은 방향을 알려 주는 용도로 쓰고 세부는 상담에서 조정합니다.','마지막 질문은 관리였습니다. 자기 전에 모양을 확인하고 한 달에 한 번 끝선만 정리하는 것이 가장 경제적이라는 답이 돌아왔습니다.']},
-{id:'wax-guide',cat:'가이드',title:'왁스 고르는 법, 유지력과 광택의 균형',dek:'매트냐 광택이냐. 스타일과 모질에 맞는 왁스를 고르는 기준입니다.',date:'2026.12.02',read:'4분',hair:'ivy',tone:'dark',styles:['ivy-league','parting-perm'],products:['matte-clay','shine-pomade'],
- body:['왁스는 유지력과 광택 두 가지로 나눠 보면 쉽습니다. 단정한 출근 스타일에는 광택이 낮은 클레이 타입, 클래식한 포마드 스타일에는 광택이 높은 타입이 어울립니다.','모량이 많고 굵은 머리는 유지력이 높은 제품이, 가늘고 힘이 없는 머리는 가벼운 제품이 맞습니다. 처음에는 콩알 크기만 덜어 쓰세요.','손바닥에서 충분히 데워 편 뒤 뿌리부터 결을 따라 발라야 뭉치지 않습니다. 저녁에는 샴푸로 꼼꼼히 씻어내야 두피 부담이 줄어듭니다.']},
-{id:'winter-scalp-routine',cat:'그루밍',title:'두피가 먼저다, 겨울철 두피 루틴',dek:'건조한 계절에는 두피 컨디션이 스타일을 좌우합니다.',date:'2026.11.28',read:'5분',hair:'ivy',tone:'light',styles:['down-perm'],products:['scalp-tonic','scalp-scrub'],
- body:['겨울에는 난방과 찬 공기 때문에 두피가 건조해져 각질과 가려움이 생기기 쉽습니다. 머리를 감는 물 온도를 조금 낮추는 것부터 시작해 보세요.','주 1회 스크럽으로 각질을 정리하고, 샴푸는 손끝으로 두피를 문지르듯 사용합니다. 헹굼은 샴푸 시간의 두 배 정도로 충분히 하는 것이 좋습니다.','증상이 계속되거나 붉게 올라온다면 제품을 바꾸기보다 피부과 상담을 권합니다.']}
-];
+  <section class="full-screen" id="pinScreen" aria-label="보안 입력 화면 미리보기" hidden>
+    <header class="full-head"><a class="brand" href="#" aria-label="MY ID"><span>M</span><span>Y</span><span>I</span><span>D</span></a><button class="close-full" data-close aria-label="닫기">×</button></header>
+    <div class="pin-main">
+      <h1 class="pin-title">보안 입력 화면<br>미리보기</h1>
+      <div class="pin-dots" aria-hidden="true"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
+      <button class="qr-button" id="qrOpen"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10 3H7a4 4 0 0 0-4 4v3m22-7h3a4 4 0 0 1 4 4v3M3 22v3a4 4 0 0 0 4 4h3m22-7v3a4 4 0 0 1-4 4h-3"/><path d="M4 16h24" stroke="#6758eb"/></svg>QR 화면 미리보기</button>
+      <p class="pin-disclaimer">실제 비밀번호 입력이나 인증은 지원하지 않습니다.</p>
+    </div>
+    <div class="keypad" aria-hidden="true">
+      <span class="key number">9</span><span class="key blank"></span><span class="key number">6</span><span class="key number">5</span>
+      <span class="key blank"></span><span class="key number">2</span><span class="key number">8</span><span class="key number">3</span>
+      <span class="key number">4</span><span class="key number">7</span><span class="key number">1</span><span class="key number">0</span>
+      <span class="key delete"><svg width="34" height="28" viewBox="0 0 34 28"><path d="M11 3h19a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H11L1 14z" fill="#85858a"/><path d="m17 10 8 8m0-8-8 8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="key submit">입력 미지원</span>
+    </div>
+  </section>
 
-const norm=s=>String(s).toLowerCase().replace(/\s+/g,'');
-const searchByKey=(items,query)=>{const q=norm(query);return q?items.filter(item=>item._k.includes(q)):items};
-const key=(...p)=>norm(p.flat().join(' '));
-function setKeys(D){
-  const nm=Object.fromEntries(D.STYLES.map(x=>[x.id,x.name]));
-  D.STYLES.forEach(s=>s._k=key(s.name,s.en,s.tagline,s.tags,s.face,s.cat,s.length));
-  D.SALONS.forEach(s=>s._k=key(s.name,s.region,s.district,s.area,s.blurb,s.styles.map(i=>nm[i]||'')));
-  D.PRODUCTS.forEach(p=>p._k=key(p.name,CAT[p.cat],p.brand,p.desc));
-  D.ARTICLES.forEach(a=>a._k=key(a.title,a.dek,a.cat));
-  return D;
-}
-const SAMPLE=setKeys({STYLES,SALONS,PRODUCTS,ARTICLES});
+  <section class="full-screen id-screen" id="idScreen" aria-label="모바일 신분 확인 데모" hidden>
+    <header class="id-head">
+      <button data-close aria-label="뒤로"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4 7 14l10 10M8 14h17"/></svg></button>
+      <h1>MY ID</h1>
+      <button data-message="설정은 데모 화면입니다." aria-label="화면 설정">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></svg>
+      </button>
+    </header>
+    <nav class="id-tabs" aria-label="미리보기 분류">
+      <button aria-current="page">신분 카드</button>
+      <button data-message="다른 증명 서비스는 데모에서 제공되지 않습니다.">증명 안내</button>
+      <button data-message="티켓 서비스는 데모에서 제공되지 않습니다.">이용권</button>
+    </nav>
+    <main class="id-main">
+      <div class="ticker" aria-label="데모 화면이며 실제 신분증이나 인증용으로 사용할 수 없습니다.">
+        <div class="ticker-track" aria-hidden="true">
+          <span>데모 화면 · 실제 신분증이 아니며 인증·결제·법적 확인에 사용할 수 없습니다 ·</span>
+          <span>데모 화면 · 실제 신분증이 아니며 인증·결제·법적 확인에 사용할 수 없습니다 ·</span>
+        </div>
+      </div>
+      <article class="id-card">
+        <div class="id-card-body">
+          <div class="id-person">
+            <div class="id-photo" aria-label="프로필 이미지 없음">
+              <svg viewBox="0 0 64 72" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="22" r="13"/><path d="M7 68c2-17 11-27 25-27s23 10 25 27"/></svg>
+            </div>
+            <p class="id-label">신분 확인 화면 · 데모</p>
+            <h2>예시 사용자</h2>
+            <p>개인 식별 정보는<br>표시하지 않습니다.</p>
+          </div>
+          <div class="id-code-area">
+            <div class="demo-pattern" data-cycle="0" aria-label="스캔할 수 없는 장식용 코드 패턴"><span class="sr">데모 패턴</span></div>
+            <p class="countdown" role="timer" aria-live="off">화면 변경 <strong data-seconds>30</strong>초 후</p>
+          </div>
+        </div>
+        <div class="id-card-footer">
+          <span class="demo-label">DEMO · 실물 신분증 아님</span>
+          <button class="code-open" id="barcodeOpen">코드 모양 보기</button>
+        </div>
+        <button class="id-card-more" id="idQrOpen">코드 미리보기</button>
+      </article>
+      <section class="id-secondary" aria-label="추가 메뉴 미리보기">
+        <button data-message="결제 기능은 연결되지 않았습니다.">결제 메뉴 미리보기</button>
+        <div class="id-links">
+          <button data-message="이용처 정보는 데모에서 제공되지 않습니다.">이용 안내</button>
+          <button data-message="내역은 데모에서 제공되지 않습니다.">내역</button>
+          <button data-message="설정은 데모 화면입니다.">설정</button>
+        </div>
+      </section>
+    </main>
+  </section>
 
-/* ---- Supabase (읽기 전용, 공개 키) -------------------------------------
-   프로젝트: mens-hair (ap-northeast-2). 아래 키는 publishable 키라 브라우저에 두어도 됩니다.
-   RLS가 켜져 있어 select만 허용됩니다. 연결에 실패하면 위 SAMPLE 데이터로 자동 전환됩니다. */
-const SB={url:'https://ntroibxitnpeyspephjs.supabase.co',key:'sb_publishable_Gm5UB-EewZogG89CJOle7A_NUMbz84s'};
-const rest=async(t,qs='select=*')=>{const r=await fetch(`${SB.url}/rest/v1/${t}?${qs}`,{headers:{apikey:SB.key,Authorization:'Bearer '+SB.key}});if(!r.ok)throw new Error(t+' '+r.status);return r.json()};
-const mapStyle=r=>({id:r.id,rank:r.rank,cat:r.cat,name:r.name,en:r.en,hair:r.hair,tone:r.tone,tagline:r.tagline,length:r.length,time:r.duration,care:r.care,price:r.price_range,face:r.face,tags:r.tags||[],desc:r.description||[],ask:r.ask||[],steps:r.steps||[],products:r.product_ids||[],image:r.image_url});
-const mapSalon=r=>({id:r.id,featured:r.featured,approvalStatus:r.approval_status||'pending',name:r.name,region:r.region,district:r.district,area:r.area,blurb:r.blurb,intro:r.intro,hours:r.hours,closed:r.closed,parking:r.parking,styles:r.style_ids||[],base:r.base_price,designers:r.designers||[],prices:r.prices||[],image:r.image_url});
-const isApprovedSalon=s=>Boolean(s)&&s.approvalStatus==='approved';
-const approvedSalons=list=>Array.isArray(list)?list.filter(isApprovedSalon):[];
-const mapProduct=r=>({id:r.id,rank:r.rank,cat:r.cat,name:r.name,brand:r.brand,price:r.price,volume:r.volume,code:r.code,desc:r.description,specs:r.specs||[],image:r.image_url});
-const mapArticle=r=>({id:r.id,cat:r.cat,title:r.title,dek:r.dek,date:String(r.published_on).replace(/-/g,'.'),read:r.read_time,hair:r.hair,tone:r.tone,styles:r.style_ids||[],products:r.product_ids||[],body:r.body||[],image:r.image_url});
-let remote=null;
-const load=()=>remote||(remote=(async()=>{
-  try{
-    const [s,sa,p,a]=await Promise.all([rest('styles','select=*&order=rank'),rest('salons','select=*&order=name'),rest('products','select=*&order=rank'),rest('articles','select=*&order=published_on.desc')]);
-    if(!s.length)throw new Error('empty');
-    return setKeys({STYLES:s.map(mapStyle),SALONS:approvedSalons(sa.map(mapSalon)),PRODUCTS:p.map(mapProduct),ARTICLES:a.map(mapArticle)});
-  }catch(e){console.warn('Supabase 연결 실패, 샘플 데이터를 사용합니다.',e);return SAMPLE}
-})());
-const api={
-  styles:async()=>(await load()).STYLES,
-  style:async id=>(await load()).STYLES.find(s=>s.id===id)||null,
-  salons:async()=>approvedSalons((await load()).SALONS),
-  salon:async id=>approvedSalons((await load()).SALONS).find(s=>s.id===id)||null,
-  products:async cat=>{const l=(await load()).PRODUCTS;return cat?l.filter(p=>p.cat===cat):l},
-  articles:async()=>(await load()).ARTICLES,
-  article:async id=>(await load()).ARTICLES.find(a=>a.id===id)||null,
-  search:async q=>{const D=await load(),n=norm(q);const f=l=>n?l.filter(x=>x._k.includes(n)):[];return{styles:f(D.STYLES),salons:f(approvedSalons(D.SALONS)),products:f(D.PRODUCTS),articles:f(D.ARTICLES)}}
-};
+  <section class="full-screen" id="qrScreen" aria-label="코드 모양 미리보기" hidden>
+    <header class="full-head"><a class="brand" href="#" aria-label="MY ID"><span>M</span><span>Y</span><span>I</span><span>D</span></a><button class="close-full" data-close aria-label="닫기">×</button></header>
+    <div class="qr-panel">
+      <h1>코드 모양 미리보기</h1>
+      <div class="demo-pattern" data-cycle="0" aria-label="30초 주기로 색상만 바뀌는 장식 패턴"><span class="sr">실제 스캔 불가 데모 패턴</span></div>
+      <p class="countdown" role="timer" aria-live="off">다음 화면 변경까지 <strong data-seconds>30</strong>초</p>
+      <div class="barcode-pattern" aria-hidden="true"></div>
+      <p>장식용 데모 패턴입니다.<br>QR 정보나 인증 데이터는 포함되지 않습니다.</p>
+      <button class="action primary" type="button" data-close>닫기</button>
+    </div>
+  </section>
 
-/* =====================================================================
-   ILLUSTRATIONS  (실제 사진이 생기기 전까지 쓰는 이미지 자리표시)
-   ===================================================================== */
-const $=(s,r=document)=>r.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const won=n=>n.toLocaleString('ko-KR')+'원';
-const H=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
-const svg=(vb,inner,label)=>`<svg class="plate" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label)}">${inner}</svg>`;
+  <div class="overlay" id="settingsOverlay" hidden>
+    <section class="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <header class="settings-head"><h1 id="settingsTitle">설정</h1><button class="icon-button" data-close aria-label="설정 닫기" style="font-size:30px">×</button></header>
+      <div class="settings-scroll">
+        <div class="settings-form">
+          <label class="field">홈 화면 이름<input value="사용자" readonly autocomplete="off"></label>
+          <label class="field">표시 이름<input value="홍길동 (예시)" readonly autocomplete="off"></label>
+          <div class="two-fields">
+            <label class="field">생년월일<input value="YYYY.MM.DD" readonly></label>
+            <label class="field">식별 번호<input value="******-*******" readonly aria-label="가려진 식별 번호"></label>
+          </div>
+          <label class="field">주소<div class="read-value">주소 미등록</div></label>
+          <label class="field">상세 주소<div class="read-value">개인정보는 표시하지 않습니다.</div></label>
+          <label class="field">증명 종류<div class="read-value">모바일 신분 확인 · 데모</div></label>
+          <label class="field">프로필 이미지<div class="profile-placeholder" aria-label="등록된 사진 없음"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="17" r="8"/><path d="M8 42c1-10 7-16 16-16s15 6 16 16"/></svg></div></label>
+          <div class="field">비밀번호 관리<div class="read-value">실제 변경 기능 없음</div></div>
+          <p class="privacy-note">이 데모는 입력값을 수집하거나 저장하지 않습니다. 실제 신원 확인이나 비밀번호 변경 기능은 제공하지 않습니다.</p>
+          <div class="settings-actions"><button class="action primary" type="button" data-close>확인</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-function hairShape(k){
-  const f='fill="url(#hairG)"';
-  const hl=(d,w=3,o=.5)=>`<path d="${d}" fill="none" stroke="#777" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
-  const side=`<path d="M-99 -20 L-95 36 L-87 26 L-88 -10Z M99 -20 L95 36 L87 26 L88 -10Z" ${f}/>`;
-  let b='';
-  if(k==='ivy')b=`<path d="M-108 -12 C-122 -122 -62 -180 4 -178 C74 -176 122 -122 108 -12 C102 -56 84 -88 42 -102 C14 -110 -8 -110 -34 -98 C-72 -82 -98 -54 -108 -12Z" ${f}/>`+hl('M-32 -98 C-22 -126 -6 -150 12 -170',3,.7)+hl('M-60 -124 C-30 -152 10 -162 50 -154');
-  if(k==='leaf')b=`<path d="M-108 -10 C-122 -120 -60 -178 6 -176 C76 -174 124 -120 108 -10 C100 -40 92 -58 70 -66 L52 -40 L34 -66 L12 -34 L-8 -64 L-30 -30 L-50 -58 L-74 -34 L-98 -30Z" ${f}/>`+hl('M-40 -150 C-10 -166 30 -166 62 -148');
-  if(k==='see'){
-    b=`<path d="M-108 -12 C-122 -122 -62 -180 4 -178 C74 -176 122 -122 108 -12 C100 -58 70 -84 0 -90 C-70 -84 -98 -58 -108 -12Z" ${f}/>`;
-    for(let i=0;i<9;i++){const x=-76+i*19,e=x+(i-4)*1.6,y=-44-(i%3)*10;b+=`<path d="M${x} -92 C${x} -78 ${e} -62 ${e} ${y}" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" opacity=".82"/>`}
-  }
-  if(k==='part')b=`<path d="M-110 -6 C-132 -130 -44 -186 14 -178 C96 -168 134 -110 110 -6 C106 -54 84 -86 44 -104 C10 -82 -44 -56 -104 -34Z" ${f}/>`+hl('M24 -172 C-20 -152 -66 -120 -100 -60',3,.6)+hl('M44 -150 C6 -134 -40 -104 -78 -66',2.5,.5)+hl('M26 -174 C30 -150 34 -126 42 -104',2,.8);
-  if(k==='down')b=`<path d="M-106 -14 C-112 -112 -62 -140 0 -140 C62 -140 112 -112 106 -14 C98 -66 62 -92 0 -94 C-62 -92 -98 -66 -106 -14Z" ${f}/>`+hl('M-50 -128 C-20 -136 20 -136 50 -128');
-  return side+b;
-}
-function figure(kind,tone,cx,cy,s){
-  const d=tone==='dark',skin=d?'url(#skinD)':'url(#skinL)',shirt=d?'#ece6da':'#161616';
-  return `<g transform="translate(${cx} ${cy}) scale(${s})"><path d="M-310 420 C-310 306 -160 262 -66 236 L66 236 C160 262 310 306 310 420Z" fill="${shirt}"/><path d="M-52 104 L-52 246 C-30 266 30 266 52 246 L52 104Z" fill="${skin}"/><path d="M-52 150 C-20 178 20 178 52 150 L52 110 L-52 110Z" fill="#000" opacity=".2"/><ellipse cx="-103" cy="10" rx="12" ry="24" fill="${skin}"/><ellipse cx="103" cy="10" rx="12" ry="24" fill="${skin}"/><ellipse rx="100" ry="128" fill="${skin}"/>${hairShape(kind)}</g>`;
-}
-const bgOf=(w,h,tone)=>`<rect width="${w}" height="${h}" fill="url(#bg${tone==='dark'?'D':'L'})"/><rect width="${w}" height="${h}" fill="url(#spot)"/>`;
-const inkOf=t=>t==='dark'?'#e8e2d6':'#1a1a1a';
+  <script>
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const pinScreen = $("#pinScreen");
+    const idScreen = $("#idScreen");
+    const qrScreen = $("#qrScreen");
+    const settingsOverlay = $("#settingsOverlay");
+    const toast = $("#toast");
+    let toastTimer;
+    let cycleTimer = null;
+    let cycleSeconds = 30;
+    let cycleNumber = 0;
+    let returnToId = false;
+    const patternColors = ["#3832b9", "#315bbd", "#7751a6", "#346b5d", "#a14f5d"];
 
-function imgTag(u,alt){return `<img src="${esc(u)}" alt="${esc(alt)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`}
-function stylePlate(s,tone=s.tone){
-  if(s.image)return imgTag(s.image,s.name);
-  return svg('0 0 400 500',bgOf(400,500,tone)+figure(s.hair,tone,200,236,.92)+`<text x="20" y="36" class="pl-tx" fill="${inkOf(tone)}" opacity=".7">${esc(s.en.toUpperCase())}</text>`,s.name+' 스타일 일러스트');
-}
-const heroPortrait=()=>svg('0 0 800 1000',bgOf(800,1000,'dark')+figure('part','dark',400,430,1.75),'가르마 스타일의 남성 일러스트');
-const heroWide=()=>svg('0 0 1600 800',bgOf(1600,800,'dark')+figure('part','dark',1130,330,1.6),'가르마 스타일의 남성 일러스트');
+    function showToast(message) {
+      toast.textContent = message;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2500);
+    }
 
-function salonPlate(sa,v=0){
-  if(sa.image&&v===0)return imgTag(sa.image,sa.name);
-  const h=H(sa.id)+v*7,tone=((h%2)===0)!==(v%2===1)?'dark':'light',d=tone==='dark';
-  const n=1+((h>>2)%3),mw=n===1?150:n===2?120:92,gap=16,x0=(400-(n*mw+(n-1)*gap))/2;
-  const fr=d?'#d9d3c6':'#1b1b1b',chair=d?'#0e0e0e':'#1a1a1a',floor=d?'#0f0f0f':'#b5af9f';
-  let m='';
-  for(let i=0;i<n;i++){const x=x0+i*(mw+gap),c=x+mw/2;
-    m+=`<line x1="${c}" y1="0" x2="${c}" y2="10" stroke="${fr}" stroke-width="1.5"/><circle cx="${c}" cy="14" r="5" fill="${fr}"/><rect x="${x}" y="26" width="${mw}" height="136" fill="url(#glass)" stroke="${fr}" stroke-width="3"/><rect x="${c-25}" y="140" width="50" height="62" fill="${chair}"/><rect x="${c-35}" y="202" width="70" height="16" fill="${chair}"/><rect x="${c-5}" y="218" width="10" height="22" fill="${chair}"/><rect x="${c-27}" y="240" width="54" height="7" fill="${chair}"/>`}
-  return svg('0 0 400 300',bgOf(400,300,tone)+m+`<rect y="252" width="400" height="48" fill="${floor}"/><text x="16" y="282" class="pl-tx" fill="${d?'#e8e2d6':'#1a1a1a'}" opacity=".8">${esc(sa.name)}</text>`,sa.name+' 매장 이미지');
-}
-function prodPlate(p){
-  if(p.image)return imgTag(p.image,p.name);
-  const h=H(p.id),tone=h%2?'dark':'light',d=tone==='dark';
-  const v=d?'#efeae0':'#151515',lab=d?'#111':'#efeae0',lt=d?'#efeae0':'#111',cap=d?'#c9c3b6':'#3a3a3a';
-  const label=(x,y,w,hh)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${lab}"/><text x="${x+w/2}" y="${y+hh/2+4}" text-anchor="middle" class="pl-tx" font-size="10" letter-spacing="2.4" fill="${lt}">${esc(p.code)}</text>`;
-  let s='';
-  if(p.cat==='wax')s=`<rect x="110" y="200" width="180" height="120" fill="${v}"/><rect x="104" y="168" width="192" height="36" fill="${cap}"/>${label(130,236,140,56)}<rect x="110" y="200" width="180" height="120" fill="url(#shine)"/>`;
-  if(p.cat==='curl')s=`<path d="M132 112 L268 112 L254 330 L146 330Z" fill="${v}"/><rect x="132" y="96" width="136" height="16" fill="${cap}"/><rect x="150" y="330" width="100" height="28" fill="${cap}"/>${label(158,190,84,70)}<path d="M132 112 L268 112 L254 330 L146 330Z" fill="url(#shine)"/>`;
-  if(p.cat==='oil')s=`<rect x="150" y="170" width="100" height="160" fill="${v}"/><rect x="185" y="132" width="30" height="40" fill="${v}"/><rect x="178" y="88" width="44" height="46" fill="${cap}"/>${label(160,214,80,76)}<rect x="150" y="170" width="100" height="160" fill="url(#shine)"/>`;
-  if(p.cat==='shampoo')s=`<rect x="120" y="160" width="160" height="170" fill="${v}"/><rect x="180" y="138" width="40" height="24" fill="${cap}"/><rect x="174" y="116" width="52" height="22" fill="${cap}"/><rect x="226" y="118" width="48" height="10" fill="${cap}"/>${label(136,208,128,80)}<rect x="120" y="160" width="160" height="170" fill="url(#shine)"/>`;
-  if(p.cat==='scalp')s=`<rect x="160" y="184" width="80" height="146" fill="${v}"/><rect x="186" y="152" width="28" height="34" fill="${v}"/><rect x="176" y="108" width="48" height="46" fill="${cap}"/>${label(166,226,68,64)}<rect x="160" y="184" width="80" height="146" fill="url(#shine)"/>`;
-  return svg('0 0 400 400',bgOf(400,400,tone)+`<ellipse cx="200" cy="334" rx="110" ry="9" fill="#000" opacity=".28"/>`+s,p.name+' 제품 이미지');
-}
-function magPlate(a,wide=false){
-  if(a.image)return imgTag(a.image,a.title);
-  const tone=a.tone,d=tone==='dark',en={트렌드:'TREND',가이드:'GUIDE',그루밍:'GROOMING',인터뷰:'INTERVIEW'}[a.cat],fs=Math.min(112,640/en.length);
-  return svg('0 0 800 600',bgOf(800,600,tone)+`<rect x="18" y="18" width="764" height="564" fill="none" stroke="${inkOf(tone)}" stroke-opacity=".35"/>`+figure(a.hair,tone,590,270,1)+`<text x="40" y="488" font-family="Bodoni Moda,serif" font-style="italic" font-size="${fs}" fill="${d?'#f1ede4':'#111'}" opacity=".92">${en}</text>`,a.title+' 커버 일러스트');
-}
+    function openPin() {
+      pinScreen.hidden = false;
+    }
 
-/* =====================================================================
-   VIEWS
-   ===================================================================== */
-const NAV=[['home','HOME','홈'],['style','STYLE','스타일'],['salon','SALON','미용실'],['product','PRODUCT','제품'],['magazine','MAGAZINE','매거진'],['consult','AI STUDIO','AI 제작 도우미']];
-const EMPTY_SALON_MESSAGE='현재 등록된 미용실이 없습니다. 새로운 미용실이 등록되면 이곳에서 확인할 수 있습니다.';
-const state={q:'',styleCat:'전체',salon:{region:'전체',dist:'전체',style:'전체',q:''},productQ:'',sort:'rank',magCat:'전체',magQ:''};
-const grid=(cm,ct,cd,items)=>`<div class="g" style="--cm:${cm};--ct:${ct};--cd:${cd}">${items.join('')}</div>`;
-const secH=(eb,t,more,extra='')=>`<div class="sec-h"><div><p class="eyebrow">${eb}</p><h2>${t}</h2></div><div class="sec-r">${extra}${more||''}</div></div>`;
-const more=(href,label='전체 보기')=>`<a class="more" href="${href}">${label} →</a>`;
-const meter=(l,v)=>`<span class="sp"><span>${esc(l)}</span><span class="meter" role="img" aria-label="${esc(l)} 5점 중 ${v}점">${[1,2,3,4,5].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</span></span>`;
+    function updateDemoPattern() {
+      document.querySelectorAll(".demo-pattern").forEach(pattern => {
+        pattern.dataset.cycle = String(cycleNumber);
+        pattern.style.setProperty("--pattern-ink", patternColors[cycleNumber % patternColors.length]);
+      });
+      document.querySelectorAll("[data-seconds]").forEach(label => {
+        label.textContent = String(cycleSeconds);
+      });
+    }
 
-const styleCard=s=>`<a class="card" href="#style-${s.id}"><div class="ph r45">${stylePlate(s)}</div><div class="card-b"><span class="rk">NO.${s.rank}</span><h3>${esc(s.name)}</h3><p class="en">${esc(s.en)}</p><p class="sm">${esc(s.tagline)}</p></div></a>`;
-const lowest=sa=>Math.min(...sa.prices.map(p=>p.price));
-const salonCard=(sa,sm)=>`<a class="card" href="#salon-${sa.id}"><div class="ph r43">${salonPlate(sa)}</div><div class="card-b"><p class="meta">${esc(sa.region)} · ${esc(sa.district)}</p><h3>${esc(sa.name)}</h3><p class="sm">${esc(sa.blurb)}</p><p class="sm">${sa.styles.map(i=>esc(sm[i].name)).join(' · ')}</p><p class="price">컷 ${lowest(sa).toLocaleString('ko-KR')}원~</p></div></a>`;
-const prodInner=(p,full)=>`<div class="ph r11">${prodPlate(p)}</div><div class="card-b"><p class="meta">${CAT[p.cat]} · ${esc(p.brand)}</p><h3>${esc(p.name)}</h3>${full?`<p class="sm">${esc(p.desc)}</p><div class="specs">${p.specs.map(s=>meter(s[0],s[1])).join('')}</div>`:''}<p class="price">${won(p.price)}<span>${esc(p.volume)}</span></p></div>`;
-const prodLink=p=>`<a class="card" href="#product-${p.cat}">${prodInner(p,false)}</a>`;
-const prodFull=p=>`<article class="card">${prodInner(p,true)}</article>`;
-const artCard=a=>`<a class="card" href="#magazine-${a.id}"><div class="ph r43">${magPlate(a)}</div><div class="card-b"><p class="meta">${esc(a.cat)} · ${a.date}</p><h3>${esc(a.title)}</h3><p class="sm">${esc(a.dek)}</p></div></a>`;
-const artRow=a=>`<a class="row" href="#magazine-${a.id}"><div class="ph r43">${magPlate(a)}</div><div><p class="meta">${esc(a.cat)} · ${a.date}</p><h3 class="ser">${esc(a.title)}</h3></div></a>`;
-const POP=['아이비리그컷','가르마펌','시스루펌','강남','경기','왁스'];
-const popChips=()=>POP.map(w=>`<button class="chip" data-q="${w}">${w}</button>`).join('');
-const searchForm=(val='')=>`<form class="search" role="search" autocomplete="off"><label class="sr" for="q-input">스타일, 지역, 제품 검색</label><input id="q-input" name="q" type="search" value="${esc(val)}" placeholder="스타일, 지역, 제품 검색 (예: 가르마펌, 강남)" enterkeyhint="search"><button type="submit">검색</button><div class="sugg" hidden></div></form>`;
-const notFound=()=>({html:`<div class="wrap"><div class="empty"><p class="eyebrow">404</p><h2 style="font-family:var(--f-disp);font-weight:500;font-size:30px;margin:8px 0">페이지를 찾을 수 없습니다</h2><p>주소가 바뀌었거나 삭제된 페이지예요.</p><p style="margin-top:20px"><a class="btn" href="#home">홈으로</a></p></div></div>`});
+    function startDemoTimer(reset = false) {
+      if (reset) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+        cycleSeconds = 30;
+        cycleNumber = 0;
+      }
+      if (cycleTimer) return;
+      updateDemoPattern();
+      cycleTimer = setInterval(() => {
+        cycleSeconds -= 1;
+        if (cycleSeconds === 0) {
+          cycleSeconds = 30;
+          cycleNumber += 1;
+        }
+        updateDemoPattern();
+      }, 1000);
+    }
 
-async function viewHome(){
-  const [styles,salons,products,articles]=await Promise.all([api.styles(),api.salons(),api.products(),api.articles()]);
-  const sm=Object.fromEntries(styles.map(s=>[s.id,s]));
-  const top=[...styles].sort((a,b)=>a.rank-b.rank),approved=approvedSalons(salons),fs=approved.filter(s=>s.featured).slice(0,3),tp=[...products].sort((a,b)=>a.rank-b.rank).slice(0,4);
-  const [f,...rest]=articles;
-  return{html:`
-<section class="hero"><div class="hero-img">
-  <div class="hp-p">${heroPortrait()}</div><div class="hp-w">${heroWide()}</div><div class="hero-shade"></div>
-  <div class="hero-copy"><div class="wrap"><p class="eyebrow">2027 S/S · HAIR EDIT</p><h1>Find<br>your style</h1><p class="lede">서울·경기 남성을 위한 헤어스타일 가이드. 어울리는 스타일을 찾고, 잘하는 미용실을 만나 보세요.</p></div></div>
-</div>
-<div class="wrap">${searchForm()}<div class="pop"><span class="eyebrow">인기 검색어</span>${popChips()}</div></div></section>
-<section class="sec"><div class="wrap">${secH('Popular Style','인기 헤어스타일',more('#style'),'<div class="rail-ctl"><button data-rail="-1" aria-label="이전 스타일">←</button><button data-rail="1" aria-label="다음 스타일">→</button></div>')}
-  <div class="rail" tabindex="0" aria-label="인기 헤어스타일 목록">${top.map(styleCard).join('')}</div></div></section>
-<section class="sec"><div class="wrap">${secH('Recommended Salon','추천 미용실',more('#salon'))}${fs.length?grid(1,2,3,fs.map(s=>salonCard(s,sm))):`<div class="empty"><p>${approved.length? '등록된 미용실 중 추천 매장이 아직 없습니다.':EMPTY_SALON_MESSAGE}</p></div>`}</div></section>
-<section class="sec"><div class="wrap">${secH('Best Product','인기 헤어 제품',more('#product'))}${grid(2,4,4,tp.map(prodLink))}</div></section>
-<section class="sec"><div class="wrap">${secH('Latest Magazine','최신 헤어 매거진',more('#magazine'))}
-  <div class="feat"><a class="card" href="#magazine-${f.id}"><div class="ph r43">${magPlate(f)}</div><div class="card-b"><p class="meta">${esc(f.cat)} · ${f.date} · ${f.read}</p><h3 class="ser" style="font-size:clamp(22px,5vw,30px)">${esc(f.title)}</h3><p class="sm">${esc(f.dek)}</p></div></a><div>${rest.slice(0,3).map(artRow).join('')}</div></div></div></section>`,
-  mount(){bindSearch($('.search'))}};
-}
+    function openIdPreview() {
+      closeScreens();
+      idScreen.hidden = false;
+      startDemoTimer(true);
+    }
 
-async function viewStyles(){
-  const styles=[...await api.styles()].sort((a,b)=>a.rank-b.rank);
-  const cats=['전체','컷','펌'];
-  const draw=()=>{const l=styles.filter(s=>state.styleCat==='전체'||s.cat===state.styleCat);$('#results').innerHTML=grid(2,3,5,l.map(styleCard));$('#count').textContent=`스타일 ${l.length}개`;};
-  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Style Guide</p><h1>STYLE</h1><p class="lede">얼굴형과 모질, 관리 시간에 맞춰 고르는 남성 헤어스타일. 스타일마다 미용실에서 쓰는 요청 문구와 집에서 하는 스타일링을 정리했습니다.</p></div>
-  <div class="filters"><div class="chips" role="group" aria-label="스타일 분류">${cats.map(c=>`<button class="chip" data-sc="${c}" aria-pressed="${c===state.styleCat}">${c}</button>`).join('')}</div></div>
-  <p class="count" id="count" aria-live="polite"></p><div id="results"></div></div>`,
-  mount(){draw();$('.filters').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;state.styleCat=b.dataset.sc;document.querySelectorAll('[data-sc]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();})}};
-}
+    function openCodePreview() {
+      returnToId = !idScreen.hidden;
+      pinScreen.hidden = true;
+      idScreen.hidden = true;
+      qrScreen.hidden = false;
+      startDemoTimer(!cycleTimer);
+    }
 
-async function viewStyle(id){
-  const s=await api.style(id);if(!s)return notFound();
-  const [salons,products,styles]=await Promise.all([api.salons(),api.products(),api.styles()]);
-  const sm=Object.fromEntries(styles.map(x=>[x.id,x]));
-  const sl=salons.filter(x=>x.styles.includes(id)).slice(0,3),pr=s.products.map(i=>products.find(p=>p.id===i)).filter(Boolean),ot=styles.filter(x=>x.id!==id).slice(0,4);
-  return{html:`<div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#style">Style</a> / ${esc(s.en)}</nav>
-  <div class="detail"><div class="ph r45">${stylePlate(s)}</div><div>
-    <p class="eyebrow">NO.${s.rank} · ${esc(s.cat)}</p><h1>${esc(s.name)}</h1><p class="en">${esc(s.en)}</p><p class="tag">${esc(s.tagline)}</p>
-    <dl class="facts"><dt>길이</dt><dd>${esc(s.length)}</dd><dt>소요 시간</dt><dd>${esc(s.time)}</dd><dt>관리 난이도</dt><dd>${esc(s.care)}</dd><dt>예상 비용</dt><dd>${esc(s.price)}</dd><dt>어울리는 얼굴형</dt><dd>${esc(s.face)}</dd></dl>
-    <div class="cta"><a class="btn" href="#salon">이 스타일 잘하는 미용실</a></div></div></div>
-  <div class="blk two"><div><h2>스타일 소개</h2>${s.desc.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div><h2>미용실에서 이렇게 요청하세요</h2><ul class="asks">${s.ask.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div>
-  <div class="blk"><h2>집에서 스타일링하기</h2><ol class="steps">${s.steps.map(a=>`<li><span>${esc(a)}</span></li>`).join('')}</ol></div>
-  <div class="blk">${secH('With','함께 쓰기 좋은 제품',more('#product'))}${grid(2,4,4,pr.map(prodLink))}</div>
-  <div class="blk">${secH('Salon',`${esc(s.name)} 잘하는 미용실`,more('#salon'))}${sl.length?grid(1,2,3,sl.map(x=>salonCard(x,sm))):'<p class="sm">등록된 미용실이 아직 없습니다.</p>'}</div>
-  <div class="blk">${secH('More','다른 스타일',more('#style'))}${grid(2,4,4,ot.map(styleCard))}</div></div>`};
-}
+    function closeScreens() {
+      pinScreen.hidden = true;
+      idScreen.hidden = true;
+      qrScreen.hidden = true;
+      settingsOverlay.hidden = true;
+      clearInterval(cycleTimer);
+      cycleTimer = null;
+      returnToId = false;
+    }
 
-function salonFilter(all){
-  const f=state.salon,k=norm(f.q);
-  return approvedSalons(all).filter(s=>(f.region==='전체'||s.region===f.region)&&(f.dist==='전체'||s.district===f.dist)&&(f.style==='전체'||s.styles.includes(f.style))&&(!k||s._k.includes(k)));
-}
-async function viewSalons(){
-  const [salons,styles]=await Promise.all([api.salons(),api.styles()]);
-  const sm=Object.fromEntries(styles.map(s=>[s.id,s])),f=state.salon;
-  const dists=()=>['전체',...new Set(salons.filter(s=>f.region==='전체'||s.region===f.region).map(s=>s.district))];
-  const drawDist=()=>{if(!dists().includes(f.dist))f.dist='전체';$('#fDist').innerHTML=dists().map(d=>`<option ${d===f.dist?'selected':''}>${d}</option>`).join('')};
-  const draw=()=>{const l=salonFilter(salons);$('#count').textContent=`미용실 ${l.length}곳`;$('#results').innerHTML=l.length?grid(1,2,3,l.map(s=>salonCard(s,sm))):salons.length?`<div class="empty"><p>조건에 맞는 미용실이 없습니다.</p><div class="chips"><button class="chip" data-reset="1">필터 초기화</button></div></div>`:`<div class="empty"><p>${EMPTY_SALON_MESSAGE}</p></div>`};
-  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Seoul · Gyeonggi</p><h1>SALON</h1><p class="lede">서울과 경기의 남성 헤어 전문 미용실. 지역과 스타일로 찾고 가격표와 디자이너를 미리 확인하세요.</p></div>
-  <div class="filters">
-    <div class="fld"><span>지역</span><div class="seg" role="group" aria-label="지역">${['전체','서울','경기'].map(r=>`<button data-rg="${r}" aria-pressed="${r===f.region}">${r}</button>`).join('')}</div></div>
-    <label class="fld">세부 지역<select id="fDist"></select></label>
-    <label class="fld">스타일<select id="fStyle"><option>전체</option>${styles.map(s=>`<option value="${s.id}" ${s.id===f.style?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
-    <label class="fld">검색<input id="fQ" type="search" value="${esc(f.q)}" placeholder="미용실 이름, 동네"></label></div>
-  <p class="count" id="count" aria-live="polite"></p><div id="results"></div></div>`,
-  mount(){
-    drawDist();draw();
-    document.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{f.region=b.dataset.rg;document.querySelectorAll('[data-rg]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawDist();draw()});
-    $('#fDist').onchange=e=>{f.dist=e.target.value;draw()};
-    $('#fStyle').onchange=e=>{f.style=e.target.value;draw()};
-    $('#fQ').oninput=e=>{f.q=e.target.value;draw()};
-    $('#results').addEventListener('click',e=>{if(e.target.closest('[data-reset]')){Object.assign(f,{region:'전체',dist:'전체',style:'전체',q:''});route(true)}});
-  }};
-}
-
-async function viewSalon(id){
-  const s=await api.salon(id);if(!s)return notFound();
-  const styles=await api.styles(),sm=Object.fromEntries(styles.map(x=>[x.id,x]));
-  return{html:`<div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#salon">Salon</a> / ${esc(s.name)}</nav>
-  <div class="detail"><div class="gal"><div class="ph r43">${salonPlate(s,0)}</div><div class="ph r43">${salonPlate(s,1)}</div><div class="ph r43">${salonPlate(s,2)}</div></div><div>
-    <p class="eyebrow">${esc(s.region)} · ${esc(s.district)}</p><h1>${esc(s.name)}</h1><p class="tag">${esc(s.blurb)}</p><p>${esc(s.intro)}</p>
-    <dl class="facts" style="margin-top:20px"><dt>위치</dt><dd>${esc(s.region)} ${esc(s.area)}<br><span class="sm">상세 주소는 예약 시 안내됩니다.</span></dd><dt>영업시간</dt><dd>${esc(s.hours)}</dd><dt>휴무</dt><dd>${esc(s.closed)}</dd><dt>주차</dt><dd>${esc(s.parking)}</dd></dl>
-    <div class="cta"><button class="btn" data-toast="예약 기능은 준비 중입니다. 곧 연결됩니다.">예약 문의</button></div></div></div>
-  <div class="blk two"><div><h2>가격표</h2><table class="ptable"><caption class="sr">${esc(s.name)} 가격표</caption><tbody>${s.prices.map(p=>`<tr><td>${esc(p.item)}</td><td>${p.price.toLocaleString('ko-KR')}원~</td></tr>`).join('')}</tbody></table><p class="sm" style="margin-top:10px">모발 길이와 숱에 따라 달라질 수 있습니다. 임시 데이터입니다.</p></div>
-  <div><h2>디자이너</h2>${s.designers.map(d=>`<div class="dz"><div class="mono" aria-hidden="true">${esc(d.name[0])}</div><div><h3>${esc(d.name)} <span class="sm">${esc(d.title)}</span></h3><p class="sm">${esc(d.spec)} · 경력 ${d.years}년</p></div></div>`).join('')}</div></div>
-  <div class="blk"><h2>대표 스타일</h2><div class="chips">${s.styles.map(i=>`<a class="chip" href="#style-${i}">${esc(sm[i].name)}</a>`).join('')}</div></div></div>`};
-}
-
-async function viewProducts(cat){
-  if(cat!=='all'&&!CAT[cat])return notFound();
-  const all=await api.products(cat==='all'?null:cat);
-  const tabs=[['all','전체'],...Object.entries(CAT)];
-  const draw=()=>{const filtered=searchByKey(all,state.productQ),l=[...filtered].sort((a,b)=>state.sort==='low'?a.price-b.price:state.sort==='high'?b.price-a.price:a.rank-b.rank);$('#count').textContent=`제품 ${l.length}개`;$('#results').innerHTML=l.length?grid(2,3,4,l.map(prodFull)):`<div class="empty"><p>${all.length?'검색 결과가 없습니다.':cat==='all'?'등록된 제품이 없습니다.':'해당 분류에 등록된 제품이 없습니다.'}</p>${all.length?'<div class="chips"><button class="chip" data-product-reset>검색 초기화</button></div>':''}</div>`};
-  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Grooming</p><h1>PRODUCT</h1><p class="lede">스타일을 완성하는 왁스, 컬크림, 헤어오일, 샴푸, 두피관리 제품. 유지력과 사용감을 한눈에 비교하세요.</p></div>
-  <div class="filters" style="grid-template-columns:1fr"><nav class="chips" aria-label="제품 분류">${tabs.map(t=>`<a class="chip" href="#${t[0]==='all'?'product':'product-'+t[0]}" ${t[0]===cat?'aria-current="page"':''}>${t[1]}</a>`).join('')}</nav>
-  <div class="filters" style="grid-template-columns:minmax(0,1fr) minmax(180px,220px);padding:0"><label class="fld">제품 검색<input id="productQ" type="search" value="${esc(state.productQ)}" placeholder="제품명, 브랜드, 특징"></label>
-  <label class="fld">정렬<select id="sort">${[['rank','인기순'],['low','낮은 가격순'],['high','높은 가격순']].map(o=>`<option value="${o[0]}" ${o[0]===state.sort?'selected':''}>${o[1]}</option>`).join('')}</select></label></div></div>
-  <p class="count" id="count" aria-live="polite"></p><div id="results"></div></div>`,
-  mount(){draw();$('#sort').onchange=e=>{state.sort=e.target.value;draw()};$('#productQ').oninput=e=>{state.productQ=e.target.value;draw()};$('#results').addEventListener('click',e=>{if(!e.target.closest('[data-product-reset]'))return;state.productQ='';$('#productQ').value='';draw();$('#productQ').focus()})}};
-}
-
-async function viewMagazine(){
-  const all=await api.articles(),cats=['전체','트렌드','가이드','그루밍','인터뷰'];
-  const draw=()=>{const scoped=all.filter(a=>state.magCat==='전체'||a.cat===state.magCat),l=searchByKey(scoped,state.magQ);const [f,...r]=l;
-    $('#magCount').textContent=`기사 ${l.length}개`;
-    $('#results').innerHTML=f?`<div class="feat" style="margin-bottom:40px"><a class="card" href="#magazine-${f.id}"><div class="ph r43">${magPlate(f)}</div></a><div><p class="meta">${esc(f.cat)} · ${f.date} · ${f.read}</p><h3 class="ser" style="font-family:var(--f-disp);font-weight:600;font-size:clamp(24px,5vw,34px);line-height:1.35;margin:8px 0"><a href="#magazine-${f.id}">${esc(f.title)}</a></h3><p class="sm" style="font-size:15px">${esc(f.dek)}</p><div class="cta"><a class="btn ghost" href="#magazine-${f.id}">읽어 보기</a></div></div></div>${r.length?grid(1,2,3,r.map(artCard)):''}`:`<div class="empty"><p>${scoped.length?'검색 결과가 없습니다.':all.length?'이 분류에 등록된 기사가 없습니다.':'등록된 기사가 없습니다.'}</p>${scoped.length?'<div class="chips"><button class="chip" data-mag-reset>검색 초기화</button></div>':''}</div>`};
-  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Journal</p><h1>MAGAZINE</h1><p class="lede">트렌드와 가이드, 그루밍 팁을 담은 남성 헤어 매거진.</p></div>
-  <div class="filters" style="grid-template-columns:1fr"><div class="chips" role="group" aria-label="기사 분류">${cats.map(c=>`<button class="chip" data-mc="${c}" aria-pressed="${c===state.magCat}">${c}</button>`).join('')}</div>
-  <label class="fld" style="max-width:440px">매거진 검색<input id="magQ" type="search" value="${esc(state.magQ)}" placeholder="제목, 요약, 분류"></label></div><p class="count" id="magCount" aria-live="polite"></p><div id="results"></div></div>`,
-  mount(){
-    draw();
-    $('.filters').addEventListener('click',e=>{
-      const b=e.target.closest('[data-mc]');
-      if(!b)return;
-      state.magCat=b.dataset.mc;
-      document.querySelectorAll('[data-mc]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-      draw();
+    $("#pinOpen").addEventListener("click", openPin);
+    $("#idOpen").addEventListener("click", openIdPreview);
+    $("#settingsOpen").addEventListener("click", () => {
+      settingsOverlay.hidden = false;
+      $(".settings-scroll").scrollTop = 0;
+      $(".settings-head button").focus();
     });
-    $('#results').addEventListener('click',e=>{
-      if(!e.target.closest('[data-mag-reset]'))return;
-      state.magQ='';state.magCat='전체';$('#magQ').value='';
-      document.querySelectorAll('[data-mc]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mc==='전체'));
-      draw();$('#magQ').focus();
+    $("#qrOpen").addEventListener("click", openCodePreview);
+    $("#idQrOpen").addEventListener("click", openCodePreview);
+    $("#barcodeOpen").addEventListener("click", openCodePreview);
+    document.addEventListener("click", event => {
+      const close = event.target.closest("[data-close]");
+      if (close && close.closest("#qrScreen") && returnToId) {
+        qrScreen.hidden = true;
+        idScreen.hidden = false;
+        returnToId = false;
+      } else if (close) {
+        closeScreens();
+      }
+      const message = event.target.closest("[data-message]");
+      if (message) showToast(message.dataset.message);
+      if (event.target === settingsOverlay) closeScreens();
     });
-    $('#magQ').oninput=e=>{state.magQ=e.target.value;draw()};
-  }};
-}
-
-function viewConsult(){
-  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Claude × GPT</p><h1>AI STUDIO</h1><p class="lede">사이트에 추가하고 싶은 기능이나 개선할 점을 적어 주세요. Claude가 초안을 만들고 GPT가 실행 가능한 제안과 예시 코드를 정리합니다.</p></div>
-  <section class="ai-consult" aria-labelledby="consult-title"><h2 id="consult-title" class="sr">사이트 제작 제안</h2>
-    <form id="consultForm"><label class="fld" for="consultQuestion">어떤 부분을 함께 만들까요?<textarea id="consultQuestion" name="question" maxlength="1000" required placeholder="예: 모바일에서 스타일을 비교하고 찜할 수 있게 해줘. 화면 구성, 바뀔 파일, 예시 코드도 제안해줘."></textarea></label>
-      <p class="sm" style="margin-top:10px">질문은 답변 생성을 위해 Anthropic과 OpenAI로 전송됩니다. 이 도구는 제안과 코드 예시만 제공하며 사이트 파일을 직접 수정하거나 배포하지 않습니다. 접속 IP는 요청 제한을 위해 해시 처리됩니다.</p>
-      <div class="cta"><button class="btn" type="submit">Claude × GPT에 제안 요청</button></div>
-    </form>
-    <p id="consultStatus" class="sm" role="status" aria-live="polite" style="margin-top:16px"></p>
-    <section id="consultAnswer" class="ai-answer" aria-live="polite" hidden><h2>제작 제안</h2><p id="consultAnswerText"></p></section>
-  </section></div>`,
-  mount(){bindConsult($('#consultForm'))}};
-}
-function bindConsult(form){
-  if(!form)return;
-  const button=$('button[type="submit"]',form),status=$('#consultStatus'),answer=$('#consultAnswer'),answerText=$('#consultAnswerText');
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();
-    const question=$('#consultQuestion',form).value.trim();
-    if(!question)return;
-    button.disabled=true;status.textContent='Claude가 초안을 만들고 GPT가 개선안을 정리하고 있습니다.';answer.hidden=true;
-    try{
-      const response=await fetch(`${SB.url}/functions/v1/ai-consult`,{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},body:JSON.stringify({question})});
-      const data=await response.json();
-      if(!response.ok)throw new Error(response.status===429?'요청이 많습니다. 잠시 후 다시 시도해 주세요.':(typeof data.error==='string'?data.error:'AI 제작 제안에 실패했습니다. 잠시 후 다시 시도해 주세요.'));
-      if(typeof data.answer!=='string'||!data.answer.trim())throw new Error('제안 결과를 읽을 수 없습니다. 잠시 후 다시 시도해 주세요.');
-      answerText.textContent=data.answer;answer.hidden=false;status.textContent='Claude와 GPT가 함께 정리한 제작 제안입니다.';
-    }catch(error){
-      status.textContent=error instanceof Error?error.message:'AI 제작 제안에 실패했습니다. 잠시 후 다시 시도해 주세요.';
-    }finally{button.disabled=false}
-  });
-}
-
-async function viewArticle(id){
-  const a=await api.article(id);if(!a)return notFound();
-  const [articles,styles,products]=await Promise.all([api.articles(),api.styles(),api.products()]);
-  const i=articles.indexOf(a),next=articles[(i+1)%articles.length];
-  const rs=a.styles.map(x=>styles.find(s=>s.id===x)).filter(Boolean),rp=a.products.map(x=>products.find(p=>p.id===x)).filter(Boolean);
-  return{html:`<div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="#magazine">Magazine</a> / ${esc(a.cat)}</nav>
-  <article class="article art-top"><p class="meta">${esc(a.cat)} · ${a.date} · 읽는 시간 ${a.read}</p><h1>${esc(a.title)}</h1><p class="dek">${esc(a.dek)}</p>
-  <div class="ph r169" style="margin-bottom:28px">${magPlate(a)}</div><div class="art-body">${a.body.map(p=>`<p>${esc(p)}</p>`).join('')}</div></article>
-  <div class="blk"><h2>관련 스타일</h2>${grid(2,4,4,rs.map(styleCard))}</div>
-  ${rp.length?`<div class="blk"><h2>관련 제품</h2>${grid(2,4,4,rp.map(prodLink))}</div>`:''}
-  <div class="blk">${secH('Next','다음 기사')}<div style="max-width:420px">${artCard(next)}</div></div></div>`};
-}
-
-async function viewSearch(){
-  const q=state.q.trim(),r=await api.search(q),n=r.styles.length+r.salons.length+r.products.length+r.articles.length;
-  const [styles]=[await api.styles()],sm=Object.fromEntries(styles.map(s=>[s.id,s]));
-  const grp=(t,items,html)=>items.length?`<div class="blk"><h2>${t} <span class="sm">${items.length}</span></h2>${html}</div>`:'';
-  return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Search</p><h1>SEARCH</h1>${searchForm(q)}<div class="pop"><span class="eyebrow">인기 검색어</span>${popChips()}</div></div>
-  ${!q?'<div class="empty"><p>검색어를 입력하면 스타일, 미용실, 제품, 매거진을 함께 찾아 드립니다.</p></div>':n===0?`<div class="empty"><p>‘${esc(q)}’에 대한 결과가 없습니다. 다른 검색어를 입력해 보세요.</p></div>`:`<p class="count" style="padding-top:18px" aria-live="polite">‘${esc(q)}’ 검색 결과 ${n}건</p>`
-   +grp('스타일',r.styles,grid(2,3,5,r.styles.map(styleCard)))+grp('미용실',r.salons,grid(1,2,3,r.salons.map(s=>salonCard(s,sm))))+grp('제품',r.products,grid(2,3,4,r.products.map(prodFull)))+grp('매거진',r.articles,grid(1,2,3,r.articles.map(artCard)))}</div>`,
-  mount(){bindSearch($('.search'))}};
-}
-
-/* =====================================================================
-   SEARCH BOX, ROUTER, GLOBAL EVENTS
-   ===================================================================== */
-function goSearch(q){state.q=q;if(location.hash==='#search')route();else location.hash='#search'}
-function bindSearch(form){
-  if(!form)return;
-  const input=$('input',form),box=$('.sugg',form);let t=0;
-  form.addEventListener('submit',e=>{e.preventDefault();box.hidden=true;goSearch(input.value)});
-  input.addEventListener('input',async()=>{
-    const v=input.value.trim(),my=++t;if(!v){box.hidden=true;return}
-    const r=await api.search(v);if(my!==t)return;
-    const it=[...r.styles.slice(0,3).map(s=>[`#style-${s.id}`,s.name,'스타일']),...r.salons.slice(0,2).map(s=>[`#salon-${s.id}`,s.name,'미용실']),...r.products.slice(0,2).map(p=>[`#product-${p.cat}`,p.name,'제품'])];
-    box.innerHTML=it.map(x=>`<a href="${x[0]}">${esc(x[1])}<small>${x[2]}</small></a>`).join('')+`<a href="#search" data-q="${esc(v)}">‘${esc(v)}’ 전체 검색 결과 보기<small>→</small></a>`;
-    box.hidden=false;
-  });
-  form.addEventListener('focusout',e=>{if(!form.contains(e.relatedTarget))setTimeout(()=>{box.hidden=true},120)});
-}
-
-const app=$('#app');let seq=0,lastHash=null;
-async function route(keepScroll){
-  const my=++seq,h=(location.hash||'#home').slice(1)||'home',sec=h.split('-')[0],rest=h.slice(sec.length+1);
-  let v;
-  try{
-    if(h==='home')v=await viewHome();
-    else if(h==='search')v=await viewSearch();
-    else if(h==='consult')v=viewConsult();
-    else if(sec==='style')v=rest?await viewStyle(rest):await viewStyles();
-    else if(sec==='salon')v=rest?await viewSalon(rest):await viewSalons();
-    else if(sec==='product')v=await viewProducts(rest||'all');
-    else if(sec==='magazine')v=rest?await viewArticle(rest):await viewMagazine();
-    else v=notFound();
-  }catch(err){console.error(err);v={html:'<div class="wrap"><div class="empty"><p>페이지를 불러오지 못했습니다.</p><p style="margin-top:16px"><a class="btn" href="#home">홈으로</a></p></div></div>'}}
-  if(my!==seq)return;
-  app.innerHTML=v.html+footer();
-  if(v.mount)v.mount();
-  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===sec)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  closeMenu();
-  if(!keepScroll&&h!==lastHash){window.scrollTo({top:0,behavior:'instant'});app.focus({preventScroll:true})}
-  lastHash=h;
-}
-function footer(){return `<footer class="foot"><div class="wrap"><div><a class="logo" href="#home">MEN’S <i>HAIR</i></a><p style="margin-top:12px;max-width:34ch">서울·경기 남성을 위한 헤어스타일, 미용실, 제품, 매거진 플랫폼.</p></div><nav aria-label="푸터 메뉴"><h4>MENU</h4><ul>${NAV.map(n=>`<li><a href="#${n[0]}">${n[1]}</a></li>`).join('')}</ul></nav><div><h4>SERVICE AREA</h4><p>서울 · 경기</p><p style="margin-top:8px">문의 · 제휴 안내는 준비 중입니다.</p></div><div class="legal"><p>© 2026 MEN’S HAIR. 본 페이지의 스타일, 미용실, 가격, 제품, 기사는 임시 샘플 데이터이며 이미지는 일러스트 자리표시입니다.</p></div></div></footer>`}
-
-/* nav + menu */
-$('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav="${n[0]}">${n[1]}</a>`).join('');
-$('#menuList').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav="${n[0]}">${n[1]}<small>${n[2]}</small></a>`).join('');
-const menu=$('#menu'),mbtn=$('#menuBtn');
-function closeMenu(){menu.hidden=true;mbtn.setAttribute('aria-expanded','false');mbtn.setAttribute('aria-label','메뉴 열기')}
-mbtn.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;mbtn.setAttribute('aria-expanded',String(open));mbtn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기')});
-matchMedia('(min-width:960px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
-
-let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},2600)}
-document.addEventListener('click',e=>{
-  const q=e.target.closest('[data-q]');if(q){e.preventDefault();goSearch(q.dataset.q);return}
-  const t=e.target.closest('[data-toast]');if(t){toast(t.dataset.toast);return}
-  const r=e.target.closest('[data-rail]');if(r){const rl=$('.rail');rl.scrollBy({left:Number(r.dataset.rail)*rl.clientWidth*.7,behavior:'smooth'})}
-});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeMenu();document.querySelectorAll('.sugg').forEach(b=>b.hidden=true)}
-  if(e.target.classList&&e.target.classList.contains('rail')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*e.target.clientWidth*.7,behavior:'smooth'})}
-});
-addEventListener('hashchange',()=>route());
-route();
-</script>
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeScreens();
+    });
+  </script>
+</body>
+</html>
