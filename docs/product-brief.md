@@ -32,6 +32,7 @@ MEN'S HAIR is a premium, minimal men's-hair platform, initially focused on Seoul
 - Enforce approval in both the public UI and Supabase SELECT policy; records without an explicit `approved` status remain hidden. Apply the salon-approval migration to Supabase separately from GitHub Pages deployment.
 - Salon applications should collect the shop name, contact person, phone, address, description, and inquiry, then remain hidden until an operator approves them.
 - Treat existing seed/demo salon records as placeholders, not real businesses. Do not present them as genuine listings.
+- Product pages may show editorial product information, but must not publish purchase or affiliate links or sponsored placements until the destination and commercial agreement are verified.
 
 ## Design and technology
 
