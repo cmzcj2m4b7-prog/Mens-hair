@@ -270,18 +270,7 @@ const STYLES=[
  ask:['옆과 뒷머리 위주로 눌러 주세요.','윗머리 볼륨은 그대로 남겨 주세요.','두피가 예민한 편이라 약제를 순한 것으로 부탁드립니다.'],
  steps:['시술 다음 날부터 드라이는 위에서 아래로 바람을 보냅니다.','헤어 오일을 손바닥에 얇게 펴 옆머리를 쓸어내립니다.','윗머리만 왁스로 세워 대비를 줍니다.'],products:['light-oil','matte-clay']}
 ];
-const mkPrices=b=>[{item:'남성 컷',price:b},{item:'다운펌',price:b+25000},{item:'시스루펌',price:b+90000},{item:'가르마펌',price:b+95000},{item:'두피 스케일링',price:b+35000}];
-const mkD=a=>a.map(x=>({name:x[0],title:x[1],spec:x[2],years:x[3]}));
-const SALONS=[
-{id:'blackline-cheongdam',featured:true,name:'BLACKLINE 청담',region:'서울',district:'강남구',area:'청담동',blurb:'클래식 컷과 가르마펌 전문 스튜디오',intro:'정제된 라인을 만드는 숏컷과 가르마펌에 집중한 1인 1룸 스튜디오입니다. 상담 시간을 길게 잡아 두상과 모질을 먼저 확인합니다.',hours:'매일 10:30 – 20:30',closed:'매월 첫째 월요일',parking:'발레 가능',styles:['ivy-league','parting-perm'],base:40000,designers:mkD([['김도윤','원장','아이비리그컷 · 가르마펌',12],['이서준','실장','클래식 컷',8]])},
-{id:'atelier-seongsu',featured:true,name:'ATELIER 성수',region:'서울',district:'성동구',area:'성수동',blurb:'질감 중심의 리프컷, 시스루펌',intro:'가벼운 질감과 자연스러운 흐름을 만드는 곳입니다. 참고 사진보다 평소 스타일링 습관을 먼저 묻습니다.',hours:'화–일 11:00 – 21:00',closed:'매주 월요일',parking:'인근 공영주차장',styles:['leaf-cut','see-through'],base:38000,designers:mkD([['박민재','원장','리프컷 · 시스루펌',10],['정하준','디자이너','다운펌 · 두피케어',5],['최유찬','디자이너','내추럴 컷',4]])},
-{id:'side-part-hongdae',name:'SIDE PART 홍대',region:'서울',district:'마포구',area:'서교동',blurb:'가르마와 웨이브를 다루는 살롱',intro:'가르마펌과 시스루펌 시술 비중이 높은 살롱입니다. 시술 후 스타일링 방법까지 영상으로 정리해 드립니다.',hours:'매일 11:00 – 21:30',closed:'연중무휴',parking:'주차 불가',styles:['parting-perm','see-through'],base:33000,designers:mkD([['강태오','원장','가르마펌',9],['윤시우','디자이너','시스루펌',4]])},
-{id:'charcoal-jongno',name:'CHARCOAL 종로',region:'서울',district:'종로구',area:'익선동',blurb:'단정한 숏컷과 다운펌',intro:'직장인 고객이 많은 동네 미용실입니다. 빠르게 끝나는 시술과 퇴근 후 예약 시간을 넉넉히 운영합니다.',hours:'월–토 10:00 – 21:00',closed:'매주 일요일',parking:'주차 불가',styles:['ivy-league','down-perm'],base:30000,designers:mkD([['한재혁','원장','숏컷 · 다운펌',15],['오승민','실장','클래식 컷',7]])},
-{id:'ivory-room-jamsil',name:'IVORY ROOM 잠실',region:'서울',district:'송파구',area:'잠실동',blurb:'다운펌과 클래식 컷 전문',intro:'옆선 정리와 다운펌 상담이 많은 곳입니다. 두피 스케일링 메뉴를 함께 운영합니다.',hours:'매일 10:00 – 20:30',closed:'매월 둘째 화요일',parking:'건물 주차 2시간',styles:['down-perm','ivy-league'],base:35000,designers:mkD([['서진우','원장','다운펌',11],['임도현','디자이너','숏컷',5]])},
-{id:'plain-bundang',featured:true,name:'PLAIN 분당',region:'경기',district:'성남시',area:'분당구 정자동',blurb:'가족 단위로 찾는 클래식 컷 살롱',intro:'단정한 컷을 오래 유지할 수 있도록 길이와 층을 설계합니다. 주차가 편해 주말 예약이 일찍 마감됩니다.',hours:'화–일 10:00 – 20:00',closed:'매주 월요일',parking:'무료 주차',styles:['ivy-league','down-perm'],base:32000,designers:mkD([['문지후','원장','클래식 컷',13],['배준영','디자이너','다운펌',6]])},
-{id:'archive-suwon',name:'ARCHIVE 수원',region:'경기',district:'수원시',area:'영통구',blurb:'리프컷과 가르마펌 시술',intro:'컷 사진 아카이브를 기반으로 상담하는 살롱입니다. 이전 시술 기록을 저장해 다음 방문에 이어 사용합니다.',hours:'매일 10:30 – 20:30',closed:'매월 셋째 월요일',parking:'인근 공영주차장',styles:['leaf-cut','parting-perm'],base:30000,designers:mkD([['안성호','원장','리프컷 · 가르마펌',9],['고은찬','디자이너','내추럴 컷',3]])},
-{id:'north-ilsan',name:'NORTH 일산',region:'경기',district:'고양시',area:'일산동구',blurb:'시스루펌과 다운펌 전문점',intro:'모질별로 펌 약제를 나누어 쓰는 곳입니다. 시술 전 두피 상태를 확인하고 필요하면 시술을 미룹니다.',hours:'수–월 10:00 – 20:00',closed:'매주 화요일',parking:'무료 주차',styles:['see-through','down-perm'],base:31000,designers:mkD([['장현석','원장','시스루펌',10],['노기범','디자이너','다운펌',5]])}
-].map(s=>({...s,prices:mkPrices(s.base)}));
+const SALONS=[];
 const CAT={wax:'왁스',curl:'컬크림',oil:'헤어오일',shampoo:'샴푸',scalp:'두피관리'};
 const PRODUCTS=[
 {id:'matte-clay',rank:1,cat:'wax',name:'매트 클레이 왁스',brand:'NOIR LAB',price:18000,volume:'80g',code:'MATTE CLAY',desc:'광택 없이 단단하게 고정되는 클레이 타입. 짧은 머리의 질감 연출에 알맞습니다.',specs:[['유지력',5],['광택',1]]},
@@ -328,7 +317,9 @@ const SAMPLE=setKeys({STYLES,SALONS,PRODUCTS,ARTICLES});
 const SB={url:'https://ntroibxitnpeyspephjs.supabase.co',key:'sb_publishable_Gm5UB-EewZogG89CJOle7A_NUMbz84s'};
 const rest=async(t,qs='select=*')=>{const r=await fetch(`${SB.url}/rest/v1/${t}?${qs}`,{headers:{apikey:SB.key,Authorization:'Bearer '+SB.key}});if(!r.ok)throw new Error(t+' '+r.status);return r.json()};
 const mapStyle=r=>({id:r.id,rank:r.rank,cat:r.cat,name:r.name,en:r.en,hair:r.hair,tone:r.tone,tagline:r.tagline,length:r.length,time:r.duration,care:r.care,price:r.price_range,face:r.face,tags:r.tags||[],desc:r.description||[],ask:r.ask||[],steps:r.steps||[],products:r.product_ids||[],image:r.image_url});
-const mapSalon=r=>({id:r.id,featured:r.featured,name:r.name,region:r.region,district:r.district,area:r.area,blurb:r.blurb,intro:r.intro,hours:r.hours,closed:r.closed,parking:r.parking,styles:r.style_ids||[],base:r.base_price,designers:r.designers||[],prices:r.prices||[],image:r.image_url});
+const mapSalon=r=>({id:r.id,featured:r.featured,approvalStatus:r.approval_status||'pending',name:r.name,region:r.region,district:r.district,area:r.area,blurb:r.blurb,intro:r.intro,hours:r.hours,closed:r.closed,parking:r.parking,styles:r.style_ids||[],base:r.base_price,designers:r.designers||[],prices:r.prices||[],image:r.image_url});
+const isApprovedSalon=s=>Boolean(s)&&s.approvalStatus==='approved';
+const approvedSalons=list=>Array.isArray(list)?list.filter(isApprovedSalon):[];
 const mapProduct=r=>({id:r.id,rank:r.rank,cat:r.cat,name:r.name,brand:r.brand,price:r.price,volume:r.volume,code:r.code,desc:r.description,specs:r.specs||[],image:r.image_url});
 const mapArticle=r=>({id:r.id,cat:r.cat,title:r.title,dek:r.dek,date:String(r.published_on).replace(/-/g,'.'),read:r.read_time,hair:r.hair,tone:r.tone,styles:r.style_ids||[],products:r.product_ids||[],body:r.body||[],image:r.image_url});
 let remote=null;
@@ -336,18 +327,18 @@ const load=()=>remote||(remote=(async()=>{
   try{
     const [s,sa,p,a]=await Promise.all([rest('styles','select=*&order=rank'),rest('salons','select=*&order=name'),rest('products','select=*&order=rank'),rest('articles','select=*&order=published_on.desc')]);
     if(!s.length)throw new Error('empty');
-    return setKeys({STYLES:s.map(mapStyle),SALONS:sa.map(mapSalon),PRODUCTS:p.map(mapProduct),ARTICLES:a.map(mapArticle)});
+    return setKeys({STYLES:s.map(mapStyle),SALONS:approvedSalons(sa.map(mapSalon)),PRODUCTS:p.map(mapProduct),ARTICLES:a.map(mapArticle)});
   }catch(e){console.warn('Supabase 연결 실패, 샘플 데이터를 사용합니다.',e);return SAMPLE}
 })());
 const api={
   styles:async()=>(await load()).STYLES,
   style:async id=>(await load()).STYLES.find(s=>s.id===id)||null,
-  salons:async()=>(await load()).SALONS,
-  salon:async id=>(await load()).SALONS.find(s=>s.id===id)||null,
+  salons:async()=>approvedSalons((await load()).SALONS),
+  salon:async id=>approvedSalons((await load()).SALONS).find(s=>s.id===id)||null,
   products:async cat=>{const l=(await load()).PRODUCTS;return cat?l.filter(p=>p.cat===cat):l},
   articles:async()=>(await load()).ARTICLES,
   article:async id=>(await load()).ARTICLES.find(a=>a.id===id)||null,
-  search:async q=>{const D=await load(),n=norm(q);const f=l=>n?l.filter(x=>x._k.includes(n)):[];return{styles:f(D.STYLES),salons:f(D.SALONS),products:f(D.PRODUCTS),articles:f(D.ARTICLES)}}
+  search:async q=>{const D=await load(),n=norm(q);const f=l=>n?l.filter(x=>x._k.includes(n)):[];return{styles:f(D.STYLES),salons:f(approvedSalons(D.SALONS)),products:f(D.PRODUCTS),articles:f(D.ARTICLES)}}
 };
 
 /* =====================================================================
@@ -422,6 +413,7 @@ function magPlate(a,wide=false){
    VIEWS
    ===================================================================== */
 const NAV=[['home','HOME','홈'],['style','STYLE','스타일'],['salon','SALON','미용실'],['product','PRODUCT','제품'],['magazine','MAGAZINE','매거진'],['consult','AI STUDIO','AI 제작 도우미']];
+const EMPTY_SALON_MESSAGE='현재 등록된 미용실이 없습니다. 새로운 미용실이 등록되면 이곳에서 확인할 수 있습니다.';
 const state={q:'',styleCat:'전체',salon:{region:'전체',dist:'전체',style:'전체',q:''},sort:'rank',magCat:'전체'};
 const grid=(cm,ct,cd,items)=>`<div class="g" style="--cm:${cm};--ct:${ct};--cd:${cd}">${items.join('')}</div>`;
 const secH=(eb,t,more,extra='')=>`<div class="sec-h"><div><p class="eyebrow">${eb}</p><h2>${t}</h2></div><div class="sec-r">${extra}${more||''}</div></div>`;
@@ -444,7 +436,7 @@ const notFound=()=>({html:`<div class="wrap"><div class="empty"><p class="eyebro
 async function viewHome(){
   const [styles,salons,products,articles]=await Promise.all([api.styles(),api.salons(),api.products(),api.articles()]);
   const sm=Object.fromEntries(styles.map(s=>[s.id,s]));
-  const top=[...styles].sort((a,b)=>a.rank-b.rank),fs=salons.filter(s=>s.featured).slice(0,3),tp=[...products].sort((a,b)=>a.rank-b.rank).slice(0,4);
+  const top=[...styles].sort((a,b)=>a.rank-b.rank),approved=approvedSalons(salons),fs=approved.filter(s=>s.featured).slice(0,3),tp=[...products].sort((a,b)=>a.rank-b.rank).slice(0,4);
   const [f,...rest]=articles;
   return{html:`
 <section class="hero"><div class="hero-img">
@@ -454,7 +446,7 @@ async function viewHome(){
 <div class="wrap">${searchForm()}<div class="pop"><span class="eyebrow">인기 검색어</span>${popChips()}</div></div></section>
 <section class="sec"><div class="wrap">${secH('Popular Style','인기 헤어스타일',more('#style'),'<div class="rail-ctl"><button data-rail="-1" aria-label="이전 스타일">←</button><button data-rail="1" aria-label="다음 스타일">→</button></div>')}
   <div class="rail" tabindex="0" aria-label="인기 헤어스타일 목록">${top.map(styleCard).join('')}</div></div></section>
-<section class="sec"><div class="wrap">${secH('Recommended Salon','추천 미용실',more('#salon'))}${grid(1,2,3,fs.map(s=>salonCard(s,sm)))}</div></section>
+<section class="sec"><div class="wrap">${secH('Recommended Salon','추천 미용실',more('#salon'))}${fs.length?grid(1,2,3,fs.map(s=>salonCard(s,sm))):`<div class="empty"><p>${approved.length? '등록된 미용실 중 추천 매장이 아직 없습니다.':EMPTY_SALON_MESSAGE}</p></div>`}</div></section>
 <section class="sec"><div class="wrap">${secH('Best Product','인기 헤어 제품',more('#product'))}${grid(2,4,4,tp.map(prodLink))}</div></section>
 <section class="sec"><div class="wrap">${secH('Latest Magazine','최신 헤어 매거진',more('#magazine'))}
   <div class="feat"><a class="card" href="#magazine-${f.id}"><div class="ph r43">${magPlate(f)}</div><div class="card-b"><p class="meta">${esc(f.cat)} · ${f.date} · ${f.read}</p><h3 class="ser" style="font-size:clamp(22px,5vw,30px)">${esc(f.title)}</h3><p class="sm">${esc(f.dek)}</p></div></a><div>${rest.slice(0,3).map(artRow).join('')}</div></div></div></section>`,
@@ -490,14 +482,14 @@ async function viewStyle(id){
 
 function salonFilter(all){
   const f=state.salon,k=norm(f.q);
-  return all.filter(s=>(f.region==='전체'||s.region===f.region)&&(f.dist==='전체'||s.district===f.dist)&&(f.style==='전체'||s.styles.includes(f.style))&&(!k||s._k.includes(k)));
+  return approvedSalons(all).filter(s=>(f.region==='전체'||s.region===f.region)&&(f.dist==='전체'||s.district===f.dist)&&(f.style==='전체'||s.styles.includes(f.style))&&(!k||s._k.includes(k)));
 }
 async function viewSalons(){
   const [salons,styles]=await Promise.all([api.salons(),api.styles()]);
   const sm=Object.fromEntries(styles.map(s=>[s.id,s])),f=state.salon;
   const dists=()=>['전체',...new Set(salons.filter(s=>f.region==='전체'||s.region===f.region).map(s=>s.district))];
   const drawDist=()=>{if(!dists().includes(f.dist))f.dist='전체';$('#fDist').innerHTML=dists().map(d=>`<option ${d===f.dist?'selected':''}>${d}</option>`).join('')};
-  const draw=()=>{const l=salonFilter(salons);$('#count').textContent=`미용실 ${l.length}곳`;$('#results').innerHTML=l.length?grid(1,2,3,l.map(s=>salonCard(s,sm))):`<div class="empty"><p>조건에 맞는 미용실이 없습니다.</p><div class="chips"><button class="chip" data-reset="1">필터 초기화</button></div></div>`};
+  const draw=()=>{const l=salonFilter(salons);$('#count').textContent=`미용실 ${l.length}곳`;$('#results').innerHTML=l.length?grid(1,2,3,l.map(s=>salonCard(s,sm))):salons.length?`<div class="empty"><p>조건에 맞는 미용실이 없습니다.</p><div class="chips"><button class="chip" data-reset="1">필터 초기화</button></div></div>`:`<div class="empty"><p>${EMPTY_SALON_MESSAGE}</p></div>`};
   return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Seoul · Gyeonggi</p><h1>SALON</h1><p class="lede">서울과 경기의 남성 헤어 전문 미용실. 지역과 스타일로 찾고 가격표와 디자이너를 미리 확인하세요.</p></div>
   <div class="filters">
     <div class="fld"><span>지역</span><div class="seg" role="group" aria-label="지역">${['전체','서울','경기'].map(r=>`<button data-rg="${r}" aria-pressed="${r===f.region}">${r}</button>`).join('')}</div></div>

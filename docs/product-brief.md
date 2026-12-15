@@ -29,6 +29,7 @@ MEN'S HAIR is a premium, minimal men's-hair platform, initially focused on Seoul
 - Only salons approved by the site operator may appear in public listings or recommendations.
 - Paid placement must be clearly backed by an actual promotion agreement; never fill ad space with invented sponsors.
 - If no approved salons exist, show no recommendation cards and display: “현재 등록된 미용실이 없습니다. 새로운 미용실이 등록되면 이곳에서 확인할 수 있습니다.”
+- Enforce approval in both the public UI and Supabase SELECT policy; records without an explicit `approved` status remain hidden. Apply the salon-approval migration to Supabase separately from GitHub Pages deployment.
 - Salon applications should collect the shop name, contact person, phone, address, description, and inquiry, then remain hidden until an operator approves them.
 - Treat existing seed/demo salon records as placeholders, not real businesses. Do not present them as genuine listings.
 
