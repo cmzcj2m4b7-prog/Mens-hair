@@ -33,6 +33,7 @@ MEN'S HAIR is a premium, minimal men's-hair platform, initially focused on Seoul
 - Salon applications should collect the shop name, contact person, phone, address, description, and inquiry, then remain hidden until an operator approves them.
 - Treat existing seed/demo salon records as placeholders, not real businesses. Do not present them as genuine listings.
 - Product pages may show editorial product information, but must not publish purchase or affiliate links or sponsored placements until the destination and commercial agreement are verified.
+- Video guides must link to the original YouTube source, avoid unverified creator claims, and provide product-label and scalp-safety guidance for chemical services without inventing universal mix ratios or processing times.
 
 ## Design and technology
 

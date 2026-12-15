@@ -108,6 +108,8 @@ main:focus{outline:none}
 .ph{position:relative;overflow:hidden;background:#222}
 .ph svg{display:block;width:100%;height:100%}
 .r45{aspect-ratio:4/5}.r43{aspect-ratio:4/3}.r11{aspect-ratio:1}.r169{aspect-ratio:16/9}
+.video-frame{aspect-ratio:9/16;overflow:hidden;background:#111}
+.video-frame iframe{display:block;width:100%;height:100%;border:0}
 .card .ph svg{transition:transform .7s ease}
 .card:hover .ph svg{transform:scale(1.035)}
 @media(prefers-reduced-motion:reduce){.card .ph svg{transition:none}.card:hover .ph svg{transform:none}}
@@ -303,6 +305,11 @@ const ARTICLES=[
 const norm=s=>String(s).toLowerCase().replace(/\s+/g,'');
 const searchByKey=(items,query)=>{const q=norm(query);return q?items.filter(item=>item._k.includes(q)):items};
 const key=(...p)=>norm(p.flat().join(' '));
+const VIDEO_GUIDES=[
+  {id:'diy-dye',category:'셀프 염색',title:'셀프 염색',videoId:'Qh6FK_GThNw',url:'https://youtube.com/shorts/Qh6FK_GThNw',summary:'집에서 염색할 때의 기본 순서를 확인하는 영상입니다.',steps:['제품 설명서의 알레르기 패치 테스트와 가닥 테스트를 먼저 확인합니다.','장갑을 착용하고 피부와 주변을 보호한 뒤 모발을 나누어 준비합니다.','제품 설명서에 적힌 도포 순서와 권장 시간을 그대로 따릅니다.','정해진 시간이 지나면 충분히 헹구고 모발과 두피 상태를 확인합니다.'],safety:'제품마다 성분과 사용법이 다릅니다. 영상의 혼합 비율이나 시간을 그대로 따라 하지 말고 제품 설명서를 우선하세요. 통증, 심한 따가움, 발진이 있으면 즉시 헹구고 중단하세요.'},
+  {id:'diy-bleach',category:'셀프 탈색',title:'셀프 탈색',videoId:'js12IqzvFG4',url:'https://youtube.com/shorts/js12IqzvFG4',summary:'탈색은 손상 위험이 큰 시술입니다. 영상은 작업 흐름 참고용으로만 확인하세요.',steps:['과거 염색·펌·탈색 이력과 모발 손상, 두피 상태를 먼저 확인합니다.','제품 설명서의 알레르기 패치 테스트와 가닥 테스트를 진행합니다.','제품별 설명서에 적힌 방법만 따르고 이미 탈색된 부위에 반복 도포하지 않습니다.','권장 시간을 넘기거나 연속으로 반복하지 말고 충분히 헹군 뒤 상태를 확인합니다.'],safety:'탈색제는 두피 자극과 모발 손상 위험이 큽니다. 이전 시술 이력이 있거나 두피가 민감하면 전문가에게 맡기세요. 화끈거림이나 통증이 생기면 즉시 헹구고 중단하세요.'},
+  {id:'down-perm',category:'다운펌',title:'다운펌 시술 과정',videoId:'wcEDoXE19eg',url:'https://youtube.com/shorts/wcEDoXE19eg',summary:'다운펌 시술 흐름을 보는 참고 영상입니다. 집에서 그대로 따라 하기보다 미용사와 상담하세요.',steps:['시술 전에 두피 민감도와 모발의 염색·펌 이력을 미용사에게 알립니다.','두피와 모발 상태에 맞춰 보호와 약제 도포 범위를 결정합니다.','약제 방치와 중화 과정은 해당 제품 설명서와 전문가의 판단을 따릅니다.','충분히 헹군 뒤 두피 자극이나 모발 손상 여부를 확인합니다.'],safety:'다운펌 약제는 두피 가까이에 사용됩니다. 제품별 혼합·방치 시간을 영상만 보고 따라 하지 마세요. 자극이나 화끈거림이 생기면 즉시 헹구고 시술을 중단하세요.'}
+].map(g=>({...g,_k:key(g.title,g.category,g.summary)}));
 function setKeys(D){
   const nm=Object.fromEntries(D.STYLES.map(x=>[x.id,x.name]));
   D.STYLES.forEach(s=>s._k=key(s.name,s.en,s.tagline,s.tags,s.face,s.cat,s.length));
@@ -340,7 +347,7 @@ const api={
   products:async cat=>{const l=(await load()).PRODUCTS;return cat?l.filter(p=>p.cat===cat):l},
   articles:async()=>(await load()).ARTICLES,
   article:async id=>(await load()).ARTICLES.find(a=>a.id===id)||null,
-  search:async q=>{const D=await load(),n=norm(q);const f=l=>n?l.filter(x=>x._k.includes(n)):[];return{styles:f(D.STYLES),salons:f(approvedSalons(D.SALONS)),products:f(D.PRODUCTS),articles:f(D.ARTICLES)}}
+  search:async q=>{const D=await load(),n=norm(q);const f=l=>n?l.filter(x=>x._k.includes(n)):[];return{styles:f(D.STYLES),salons:f(approvedSalons(D.SALONS)),products:f(D.PRODUCTS),articles:f(D.ARTICLES),videos:f(VIDEO_GUIDES)}}
 };
 
 /* =====================================================================
@@ -430,6 +437,7 @@ const prodLink=p=>`<a class="card" href="#product-${p.cat}">${prodInner(p,false)
 const prodFull=p=>`<article class="card">${prodInner(p,true)}</article>`;
 const artCard=a=>`<a class="card" href="#magazine-${a.id}"><div class="ph r43">${magPlate(a)}</div><div class="card-b"><p class="meta">${esc(a.cat)} · ${a.date}</p><h3>${esc(a.title)}</h3><p class="sm">${esc(a.dek)}</p></div></a>`;
 const artRow=a=>`<a class="row" href="#magazine-${a.id}"><div class="ph r43">${magPlate(a)}</div><div><p class="meta">${esc(a.cat)} · ${a.date}</p><h3 class="ser">${esc(a.title)}</h3></div></a>`;
+const videoGuideCard=g=>`<article class="card video-guide"><div class="video-frame"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${esc(g.videoId)}" title="${esc(g.title)} 영상" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="card-b"><p class="meta">VIDEO GUIDE · ${esc(g.category)}</p><h3>${esc(g.title)}</h3><p class="sm">${esc(g.summary)}</p><ol class="steps">${g.steps.map(step=>`<li><span>${esc(step)}</span></li>`).join('')}</ol><p class="sm"><strong>안전 안내:</strong> ${esc(g.safety)}</p><div class="cta"><a class="btn ghost" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">YouTube 원본 보기 ↗</a></div></div></article>`;
 const POP=['아이비리그컷','가르마펌','시스루펌','강남','경기','왁스'];
 const popChips=()=>POP.map(w=>`<button class="chip" data-q="${w}">${w}</button>`).join('');
 const searchForm=(val='')=>`<form class="search" role="search" autocomplete="off"><label class="sr" for="q-input">스타일, 지역, 제품 검색</label><input id="q-input" name="q" type="search" value="${esc(val)}" placeholder="스타일, 지역, 제품 검색 (예: 가르마펌, 강남)" enterkeyhint="search"><button type="submit">검색</button><div class="sugg" hidden></div></form>`;
@@ -537,9 +545,16 @@ async function viewProducts(cat){
 
 async function viewMagazine(){
   const all=await api.articles(),cats=['전체','트렌드','가이드','그루밍','인터뷰'];
-  const draw=()=>{const scoped=all.filter(a=>state.magCat==='전체'||a.cat===state.magCat),l=searchByKey(scoped,state.magQ);const [f,...r]=l;
-    $('#magCount').textContent=`기사 ${l.length}개`;
-    $('#results').innerHTML=f?`<div class="feat" style="margin-bottom:40px"><a class="card" href="#magazine-${f.id}"><div class="ph r43">${magPlate(f)}</div></a><div><p class="meta">${esc(f.cat)} · ${f.date} · ${f.read}</p><h3 class="ser" style="font-family:var(--f-disp);font-weight:600;font-size:clamp(24px,5vw,34px);line-height:1.35;margin:8px 0"><a href="#magazine-${f.id}">${esc(f.title)}</a></h3><p class="sm" style="font-size:15px">${esc(f.dek)}</p><div class="cta"><a class="btn ghost" href="#magazine-${f.id}">읽어 보기</a></div></div></div>${r.length?grid(1,2,3,r.map(artCard)):''}`:`<div class="empty"><p>${scoped.length?'검색 결과가 없습니다.':all.length?'이 분류에 등록된 기사가 없습니다.':'등록된 기사가 없습니다.'}</p>${scoped.length?'<div class="chips"><button class="chip" data-mag-reset>검색 초기화</button></div>':''}</div>`};
+  const draw=()=>{
+    const scoped=all.filter(a=>state.magCat==='전체'||a.cat===state.magCat),l=searchByKey(scoped,state.magQ);
+    const videoScope=state.magCat==='전체'||state.magCat==='가이드'?VIDEO_GUIDES:[];
+    const videos=searchByKey(videoScope,state.magQ),[f,...r]=l,hasContent=l.length||videos.length;
+    const guideHtml=videos.length?`<section class="blk"><h2>셀프 염색·탈색·다운펌 영상 가이드</h2><p class="sm">사용자가 공유한 YouTube 영상입니다. 영상은 참고용으로 보고 아래 안전 안내와 제품 설명서를 먼저 확인하세요.</p>${grid(1,2,3,videos.map(videoGuideCard))}</section>`:'';
+    const articleHtml=f?`<section class="blk"><h2>관련 가이드·매거진</h2><div class="feat" style="margin-bottom:40px"><a class="card" href="#magazine-${f.id}"><div class="ph r43">${magPlate(f)}</div></a><div><p class="meta">${esc(f.cat)} · ${f.date} · ${f.read}</p><h3 class="ser" style="font-family:var(--f-disp);font-weight:600;font-size:clamp(24px,5vw,34px);line-height:1.35;margin:8px 0"><a href="#magazine-${f.id}">${esc(f.title)}</a></h3><p class="sm" style="font-size:15px">${esc(f.dek)}</p><div class="cta"><a class="btn ghost" href="#magazine-${f.id}">읽어 보기</a></div></div></div>${r.length?grid(1,2,3,r.map(artCard)):''}</section>`:'';
+    const emptyHtml=!hasContent?`<div class="empty"><p>${state.magQ.trim()?'검색 결과가 없습니다.':all.length?'이 분류에 등록된 콘텐츠가 없습니다.':'등록된 콘텐츠가 없습니다.'}</p>${scoped.length||videoScope.length?'<div class="chips"><button class="chip" data-mag-reset>검색 초기화</button></div>':''}</div>`:'';
+    $('#magCount').textContent=`기사 ${l.length}개 · 시술 영상 ${videos.length}개`;
+    $('#results').innerHTML=guideHtml+articleHtml+emptyHtml;
+  };
   return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Journal</p><h1>MAGAZINE</h1><p class="lede">트렌드와 가이드, 그루밍 팁을 담은 남성 헤어 매거진.</p></div>
   <div class="filters" style="grid-template-columns:1fr"><div class="chips" role="group" aria-label="기사 분류">${cats.map(c=>`<button class="chip" data-mc="${c}" aria-pressed="${c===state.magCat}">${c}</button>`).join('')}</div>
   <label class="fld" style="max-width:440px">매거진 검색<input id="magQ" type="search" value="${esc(state.magQ)}" placeholder="제목, 요약, 분류"></label></div><p class="count" id="magCount" aria-live="polite"></p><div id="results"></div></div>`,
@@ -608,12 +623,12 @@ async function viewArticle(id){
 }
 
 async function viewSearch(){
-  const q=state.q.trim(),r=await api.search(q),n=r.styles.length+r.salons.length+r.products.length+r.articles.length;
+  const q=state.q.trim(),r=await api.search(q),n=r.styles.length+r.salons.length+r.products.length+r.articles.length+r.videos.length;
   const [styles]=[await api.styles()],sm=Object.fromEntries(styles.map(s=>[s.id,s]));
   const grp=(t,items,html)=>items.length?`<div class="blk"><h2>${t} <span class="sm">${items.length}</span></h2>${html}</div>`:'';
   return{html:`<div class="wrap"><div class="pagehead"><p class="eyebrow">Search</p><h1>SEARCH</h1>${searchForm(q)}<div class="pop"><span class="eyebrow">인기 검색어</span>${popChips()}</div></div>
-  ${!q?'<div class="empty"><p>검색어를 입력하면 스타일, 미용실, 제품, 매거진을 함께 찾아 드립니다.</p></div>':n===0?`<div class="empty"><p>‘${esc(q)}’에 대한 결과가 없습니다. 다른 검색어를 입력해 보세요.</p></div>`:`<p class="count" style="padding-top:18px" aria-live="polite">‘${esc(q)}’ 검색 결과 ${n}건</p>`
-   +grp('스타일',r.styles,grid(2,3,5,r.styles.map(styleCard)))+grp('미용실',r.salons,grid(1,2,3,r.salons.map(s=>salonCard(s,sm))))+grp('제품',r.products,grid(2,3,4,r.products.map(prodFull)))+grp('매거진',r.articles,grid(1,2,3,r.articles.map(artCard)))}</div>`,
+  ${!q?'<div class="empty"><p>검색어를 입력하면 스타일, 미용실, 제품, 매거진, 시술 영상 가이드를 함께 찾아 드립니다.</p></div>':n===0?`<div class="empty"><p>‘${esc(q)}’에 대한 결과가 없습니다. 다른 검색어를 입력해 보세요.</p></div>`:`<p class="count" style="padding-top:18px" aria-live="polite">‘${esc(q)}’ 검색 결과 ${n}건</p>`
+   +grp('스타일',r.styles,grid(2,3,5,r.styles.map(styleCard)))+grp('미용실',r.salons,grid(1,2,3,r.salons.map(s=>salonCard(s,sm))))+grp('제품',r.products,grid(2,3,4,r.products.map(prodFull)))+grp('매거진',r.articles,grid(1,2,3,r.articles.map(artCard)))+grp('시술 영상 가이드',r.videos,grid(1,2,3,r.videos.map(videoGuideCard)))}</div>`,
   mount(){bindSearch($('.search'))}};
 }
 
